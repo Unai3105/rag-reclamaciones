@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reclamaciones"
+version = "0.1.0"
+description = "RAG de reclamaciones bancarias en español con citas obligatorias y abstención"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "llama-index-core==0.14.26",
+    "llama-index-retrievers-bm25==0.9.0",
+    "langgraph==1.2.25",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "PyYAML==6.0.4",
+    "httpx==0.29.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+# Proveedores locales reales (descargan modelos al primer uso; ver scripts/setup-modelos.ps1).
+# No se instalan en CI ni en los tests: se importan de forma perezosa.
+modelos = [
+    "llama-index-embeddings-huggingface",
+    "sentence-transformers",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

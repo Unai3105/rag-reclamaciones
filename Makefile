@@ -19,3 +19,9 @@ ingest:
 	$(PY) -m reclamaciones.cli ingest
 retrieval:
 	$(PY) eval/retrieval.py
+
+.PHONY: search dictamen
+search:
+	$(PY) -m reclamaciones.cli search "$(Q)"
+dictamen:
+	$(PY) -m reclamaciones.cli dictamen "$(T)"

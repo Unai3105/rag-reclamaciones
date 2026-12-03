@@ -22,8 +22,8 @@ dev = ["pytest==9.2.0", "ruff==0.17.6"]
 # Proveedores locales reales (descargan modelos al primer uso; ver scripts/setup-modelos.ps1).
 # No se instalan en CI ni en los tests: se importan de forma perezosa.
 modelos = [
-    "llama-index-embeddings-huggingface",
-    "sentence-transformers",
+    "llama-index-embeddings-huggingface==0.9.0",
+    "sentence-transformers==6.3.0",
 ]
 
 [tool.setuptools.packages.find]

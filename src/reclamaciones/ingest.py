@@ -24,10 +24,16 @@ HEAD_RE = re.compile(r"^((?:Artículo|Disposición|Anexo|ANEXO)[^.]*)\.\s*(.*)$"
 MIN_DEDUPE_CHARS = 30
 
 PROVENANCE_KEYS = (
-    "boe_id", "norma", "titulo_norma", "url_fuente", "fecha_descarga", "atribucion", "aviso",
+    "boe_id",
+    "norma",
+    "titulo_norma",
+    "url_fuente",
+    "fecha_descarga",
+    "atribucion",
+    "aviso",
 )
 # Solo estos metadatos entran en el texto que se embebe / se enseña al LLM.
-CONTEXT_KEYS = {"norma", "articulo", "seccion"}
+CONTEXT_KEYS = {"norma", "articulo", "articulo_titulo", "seccion"}
 
 
 def _is_derogado(paragraphs: list[dict]) -> bool:
@@ -67,6 +73,7 @@ class BOEReader(BaseReader):
                             "aviso": meta["aviso"],
                             "bloque": b["id"],
                             "articulo": articulo,
+                            "articulo_titulo": m.group(2) if m else "",
                             "encabezado": head,
                             "seccion": seccion,
                             "titulo_seccion": seccion,
@@ -86,6 +93,7 @@ def _meta(doc_meta: dict, nivel: str, **extra: Any) -> dict:
             "nivel": nivel,
             "bloque": doc_meta["bloque"],
             "articulo": doc_meta["articulo"],
+            "articulo_titulo": doc_meta["articulo_titulo"],
             "seccion": doc_meta["seccion"],
             "vigencia": doc_meta["vigencia"],
             "derogado": doc_meta["derogado"],
@@ -200,7 +208,9 @@ def _norm_nodes(docs: list[Document], articles: list[BaseNode]) -> list[BaseNode
         dm = d.metadata
         if dm["boe_id"] not in norms:
             meta = {k: dm[k] for k in PROVENANCE_KEYS}
-            meta.update(nivel="norma", bloque="", articulo="", seccion="", vigencia="")
+            meta.update(
+                nivel="norma", bloque="", articulo="", articulo_titulo="", seccion="", vigencia=""
+            )
             meta["derogado"] = False
             norms[dm["boe_id"]] = _text_node(dm["boe_id"], dm["titulo_norma"], meta)
     for a in articles:

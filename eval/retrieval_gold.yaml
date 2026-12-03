@@ -1,0 +1,29 @@
+# Preguntas de recuperación redactadas a mano (por el autor del repo, no por el corpus) en
+# lenguaje de cliente. `relevantes` = artículos (boe_id#bloque) que contienen la respuesta;
+# la relevancia se mide a nivel de artículo. Revisión humana pendiente (docs/revision-unai.md).
+preguntas:
+  - {q: "¿En cuánto tiempo tiene que terminar el Banco de España el expediente de una reclamación?", relevantes: ["BOE-A-2012-14363#a12"]}
+  - {q: "¿Puedo reclamar al Banco de España sin haber reclamado antes a mi banco?", relevantes: ["BOE-A-2012-14363#a7"]}
+  - {q: "¿Cuándo se inadmite una reclamación porque el asunto ya está en un juzgado?", relevantes: ["BOE-A-2012-14363#a10"]}
+  - {q: "¿Quién puede presentar una reclamación en nombre de otra persona?", relevantes: ["BOE-A-2012-14363#a3"]}
+  - {q: "¿Por qué medios puedo presentar mi reclamación?", relevantes: ["BOE-A-2012-14363#a5"]}
+  - {q: "¿Puedo retirar la reclamación que presenté?", relevantes: ["BOE-A-2012-14363#a15"]}
+  - {q: "¿Qué independencia debe tener el defensor del cliente de un banco?", relevantes: ["BOE-A-2004-5290#a7"]}
+  - {q: "¿Qué entidades están obligadas a tener un servicio de atención al cliente?", relevantes: ["BOE-A-2004-5290#a2"]}
+  - {q: "¿Pueden cobrarme una comisión por un servicio que yo no pedí?", relevantes: ["BOE-A-2011-17015#a3"]}
+  - {q: "¿Las comunicaciones del banco pueden destacar solo lo favorable?", relevantes: ["BOE-A-2011-17015#a8"]}
+  - {q: "¿El banco puede obligarme a contratar otros productos junto con la cuenta?", relevantes: ["BOE-A-2011-17015#a12"]}
+  - {q: "Mi banco ejecutó una orden con retraso o con un error, ¿qué deber de diligencia tiene?", relevantes: ["BOE-A-2011-17015#a13"]}
+  - {q: "¿Con qué frecuencia me tienen que mandar el extracto de la cuenta y es gratis?", relevantes: ["BOE-A-2011-17015#a15"]}
+  - {q: "¿Cuántos días antes de firmar la hipoteca me tienen que entregar la documentación?", relevantes: ["BOE-A-2019-3814#ar-14"]}
+  - {q: "¿Puede el banco cambiar el tipo de interés de mi hipoteca durante el contrato sin mi acuerdo?", relevantes: ["BOE-A-2019-3814#ar-21"]}
+  - {q: "Quiero amortizar mi hipoteca antes de tiempo, ¿qué información me debe dar el banco?", relevantes: ["BOE-A-2019-3814#ar-23"]}
+  - {q: "¿En qué casos puede el banco dar por vencido antes de tiempo mi préstamo hipotecario?", relevantes: ["BOE-A-2019-3814#ar-24"]}
+  - {q: "Me han cargado un pago con tarjeta que yo no hice, ¿cuándo me devuelven el dinero?", relevantes: ["BOE-A-2018-16036#ar-45"]}
+  - {q: "Si me roban la tarjeta, ¿hasta cuántos euros puedo perder?", relevantes: ["BOE-A-2018-16036#ar-46"]}
+  - {q: "¿Cuánto tiempo tengo para avisar al banco de una operación que no reconozco?", relevantes: ["BOE-A-2018-16036#ar-43"]}
+  - {q: "Una transferencia se ejecutó mal o tarde, ¿quién responde ante el cliente?", relevantes: ["BOE-A-2018-16036#ar-60"]}
+  - {q: "¿Qué es una cláusula abusiva para un consumidor?", relevantes: ["BOE-A-2007-20555#a82"]}
+  - {q: "¿En qué consiste el derecho de desistimiento del consumidor?", relevantes: ["BOE-A-2007-20555#a68"]}
+  - {q: "¿Cuándo una condición general no queda incorporada al contrato?", relevantes: ["BOE-A-1998-8789#a7"]}
+  - {q: "¿Cuándo es nula una condición general de la contratación?", relevantes: ["BOE-A-1998-8789#a8"]}

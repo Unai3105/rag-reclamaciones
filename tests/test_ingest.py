@@ -30,21 +30,52 @@ def P(cls, text):
 
 def mini_norm(tmp_path):
     blocks = [
-        {"id": "t1", "tipo": "encabezado", "titulo": "", "vigencia": "20040101",
-         "paragraphs": [P("titulo_num", "TÍTULO I"), P("titulo_tit", "Disposiciones")]},
-        {"id": "a1", "tipo": "precepto", "titulo": "Artículo 1", "vigencia": "20040101",
-         "paragraphs": [P("articulo", "Artículo 1. Objeto."),
-                        P("parrafo", "1. Primer apartado con texto suficiente."),
-                        P("parrafo", "a) Una letra del primero."),
-                        P("parrafo", "2. Segundo apartado con otro texto.")]},
-        {"id": "a2", "tipo": "precepto", "titulo": "Artículo 2", "vigencia": "20040101",
-         "paragraphs": [P("articulo", "Artículo 2. Sin apartados."),
-                        P("parrafo", "Texto único del artículo segundo.")]},
-        {"id": "a3", "tipo": "precepto", "titulo": "Artículo 3", "vigencia": "20040101",
-         "paragraphs": [P("articulo", "Artículo 3. Antiguo."), P("parrafo", "(Derogado)")]},
-        {"id": "a4", "tipo": "precepto", "titulo": "Artículo 4", "vigencia": "20040101",
-         "paragraphs": [P("articulo", "Artículo 4. Repetido."),
-                        P("parrafo", "Texto único del artículo segundo.")]},
+        {
+            "id": "t1",
+            "tipo": "encabezado",
+            "titulo": "",
+            "vigencia": "20040101",
+            "paragraphs": [P("titulo_num", "TÍTULO I"), P("titulo_tit", "Disposiciones")],
+        },
+        {
+            "id": "a1",
+            "tipo": "precepto",
+            "titulo": "Artículo 1",
+            "vigencia": "20040101",
+            "paragraphs": [
+                P("articulo", "Artículo 1. Objeto."),
+                P("parrafo", "1. Primer apartado con texto suficiente."),
+                P("parrafo", "a) Una letra del primero."),
+                P("parrafo", "2. Segundo apartado con otro texto."),
+            ],
+        },
+        {
+            "id": "a2",
+            "tipo": "precepto",
+            "titulo": "Artículo 2",
+            "vigencia": "20040101",
+            "paragraphs": [
+                P("articulo", "Artículo 2. Sin apartados."),
+                P("parrafo", "Texto único del artículo segundo."),
+            ],
+        },
+        {
+            "id": "a3",
+            "tipo": "precepto",
+            "titulo": "Artículo 3",
+            "vigencia": "20040101",
+            "paragraphs": [P("articulo", "Artículo 3. Antiguo."), P("parrafo", "(Derogado)")],
+        },
+        {
+            "id": "a4",
+            "tipo": "precepto",
+            "titulo": "Artículo 4",
+            "vigencia": "20040101",
+            "paragraphs": [
+                P("articulo", "Artículo 4. Repetido."),
+                P("parrafo", "Texto único del artículo segundo."),
+            ],
+        },
     ]
     d = tmp_path / "boe"
     d.mkdir()
@@ -71,7 +102,8 @@ def test_nodos_norma_articulo_apartado(tmp_path):
     assert ap2.text.startswith("2. Segundo")
     assert ap1.relationships[NodeRelationship.PARENT].node_id == art.node_id
     assert {c.node_id for c in art.relationships[NodeRelationship.CHILD]} == {
-        ap1.node_id, ap2.node_id,
+        ap1.node_id,
+        ap2.node_id,
     }
     assert art.relationships[NodeRelationship.PARENT].node_id == "BOE-A-0000-1"
 
@@ -128,3 +160,13 @@ def test_corpus_real_recuento_coherente():
     assert len(aps) > len(arts) // 2
     assert len({n.node_id for n in res.nodes}) == len(res.nodes)
     assert sum(1 for n in arts if n.metadata["derogado"]) >= 10
+
+
+def test_el_titulo_del_articulo_entra_en_el_texto_a_embeber(tmp_path):
+    from llama_index.core.schema import MetadataMode
+
+    nodes = ingest(mini_norm(tmp_path), cache_dir=None).nodes
+    ap = next(n for n in nodes if n.node_id == "BOE-A-0000-1#a1.1")
+    content = ap.get_content(metadata_mode=MetadataMode.EMBED)
+    assert "Objeto." in content and "Norma X" in content
+    assert "url_fuente" not in content and "fecha_descarga" not in content

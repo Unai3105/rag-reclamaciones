@@ -27,7 +27,6 @@ class Settings(BaseSettings):
 
     top_k: int = 5
     candidate_k: int = 20
-    rrf_k: int = 60
 
 
 def get_settings() -> Settings:

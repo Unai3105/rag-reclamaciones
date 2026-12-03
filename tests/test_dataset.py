@@ -13,8 +13,7 @@ CASOS = [
     for linea in (DATA / "reclamaciones_sinteticas.jsonl").read_text("utf-8").splitlines()
 ]
 CRITERIOS = {
-    c["id"]: c
-    for c in yaml.safe_load((DATA / "criterios.yaml").read_text("utf-8"))["criterios"]
+    c["id"]: c for c in yaml.safe_load((DATA / "criterios.yaml").read_text("utf-8"))["criterios"]
 }
 
 

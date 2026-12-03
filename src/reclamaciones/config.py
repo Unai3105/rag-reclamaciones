@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     reranker: Literal["none", "cross-encoder"] = "none"
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
 
+    trace_path: Path = ROOT / ".cache" / "trazas.jsonl"
+
     top_k: int = 5
     candidate_k: int = 20
 

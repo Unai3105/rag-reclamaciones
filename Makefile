@@ -29,3 +29,7 @@ eval:
 	$(PY) eval/run_eval.py $(ARGS)
 tabla:
 	$(PY) eval/tabla.py
+
+.PHONY: api
+api:
+	$(PY) -m uvicorn reclamaciones.api:app --host 127.0.0.1 --port 8000

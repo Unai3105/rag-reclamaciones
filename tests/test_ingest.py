@@ -170,3 +170,27 @@ def test_el_titulo_del_articulo_entra_en_el_texto_a_embeber(tmp_path):
     content = ap.get_content(metadata_mode=MetadataMode.EMBED)
     assert "Objeto." in content and "Norma X" in content
     assert "url_fuente" not in content and "fecha_descarga" not in content
+
+
+def test_criterios_se_ingieren_como_hojas_con_procedencia(tmp_path):
+    crit = tmp_path / "criterios.yaml"
+    crit.write_text(
+        "criterios:\n"
+        "  - id: CR-99\n    tema: comisiones\n    regla: Regla de prueba.\n"
+        "    resultado_si_se_cumple: procede\n"
+        "    fuente: {tipo: bde, titulo: Memoria X, url: 'https://bde.es/x', edicion: M, "
+        "fecha_consulta: '2026-12-03'}\n"
+        "    articulos_boe:\n"
+        "      - {boe_id: BOE-A-0000-1, bloque: a1, articulo: 'Artículo 1'}\n",
+        encoding="utf-8",
+    )
+    res = ingest(mini_norm(tmp_path), criterios_path=crit, cache_dir=None)
+    n = next(x for x in res.nodes if x.node_id == "CR-99")
+    assert n.metadata["nivel"] == "criterio"
+    assert "Regla de prueba." in n.text and "procede" in n.text
+    assert n.metadata["url_fuente"] == "https://bde.es/x"
+    assert n.metadata["articulos_relacionados"] == ["BOE-A-0000-1#a1"]
+    assert n in leaf_nodes(res.nodes)
+    for k in ("boe_id", "norma", "atribucion", "fecha_descarga"):
+        assert n.metadata[k]
+    assert res.counts["criterio"] == 1

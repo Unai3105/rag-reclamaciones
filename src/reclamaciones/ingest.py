@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import yaml
 from llama_index.core import Document
 from llama_index.core.ingestion import IngestionCache, IngestionPipeline
 from llama_index.core.node_parser import NodeParser
@@ -222,7 +223,43 @@ def _norm_nodes(docs: list[Document], articles: list[BaseNode]) -> list[BaseNode
     return list(norms.values())
 
 
-def ingest(boe_dir: str | Path, cache_dir: str | Path | None = None) -> IngestResult:
+def criterio_nodes(path: str | Path) -> list[TextNode]:
+    """Criterios parafraseados (data/criterios.yaml) como hojas recuperables."""
+    nodes = []
+    for c in yaml.safe_load(Path(path).read_text(encoding="utf-8"))["criterios"]:
+        f = c["fuente"]
+        text = (
+            f"{c['id']} ({c['tema']}). {' '.join(c['regla'].split())}\n"
+            f"Consecuencia orientativa para la reclamación: {c['resultado_si_se_cumple']}."
+        )
+        meta = {
+            "boe_id": "CRITERIOS",
+            "norma": "Criterios de buenas prácticas (parafraseados)",
+            "titulo_norma": f"{f['titulo']} ({f['edicion']})",
+            "url_fuente": f["url"],
+            "fecha_descarga": f["fecha_consulta"],
+            "atribucion": f"Parafraseado de: {f['titulo']} (fuente: {f['url']})",
+            "aviso": "Criterio parafraseado, no es texto oficial ni asesoramiento legal",
+            "nivel": "criterio",
+            "bloque": c["id"],
+            "articulo": c["id"],
+            "articulo_titulo": c["tema"],
+            "seccion": "",
+            "vigencia": "",
+            "derogado": False,
+            "tema": c["tema"],
+            "resultado_orientativo": c["resultado_si_se_cumple"],
+            "articulos_relacionados": [f"{a['boe_id']}#{a['bloque']}" for a in c["articulos_boe"]],
+        }
+        nodes.append(_text_node(c["id"], text, meta))
+    return nodes
+
+
+def ingest(
+    boe_dir: str | Path,
+    criterios_path: str | Path | None = None,
+    cache_dir: str | Path | None = None,
+) -> IngestResult:
     docs = BOEReader().load_data(boe_dir)
     cache_path = Path(cache_dir) / "ingestion_cache.json" if cache_dir else None
     cache = (
@@ -237,6 +274,8 @@ def ingest(boe_dir: str | Path, cache_dir: str | Path | None = None) -> IngestRe
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache.persist(str(cache_path))
     nodes = _norm_nodes(docs, parsed) + list(parsed)
+    if criterios_path:
+        nodes += criterio_nodes(criterios_path)
     nodes, removed = _dedupe(nodes)
     for n in nodes:  # los metadatos internos no viajan en los nodos
         n.metadata.pop("_paragraphs", None)

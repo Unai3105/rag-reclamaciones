@@ -59,7 +59,9 @@ def main() -> int:
     args = ap.parse_args()
     s = get_settings()
     questions = yaml.safe_load((ROOT / "eval/retrieval_gold.yaml").read_text("utf-8"))["preguntas"]
-    leaves = leaf_nodes(ingest(s.data_dir / "boe", cache_dir=s.cache_dir).nodes)
+    leaves = leaf_nodes(
+        ingest(s.data_dir / "boe", s.data_dir / "criterios.yaml", cache_dir=s.cache_dir).nodes
+    )
     print(f"{len(questions)} preguntas, {len(leaves)} hojas indexadas\n")
 
     emb_kind = args.embedder or s.embedder

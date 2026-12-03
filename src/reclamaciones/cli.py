@@ -9,7 +9,7 @@ from reclamaciones.ingest import ingest, leaf_nodes
 
 def cmd_ingest(_: argparse.Namespace) -> int:
     s = get_settings()
-    res = ingest(s.data_dir / "boe", cache_dir=s.cache_dir)
+    res = ingest(s.data_dir / "boe", s.data_dir / "criterios.yaml", cache_dir=s.cache_dir)
     print(f"Nodos por nivel: {res.counts}")
     print(f"Hojas recuperables: {len(leaf_nodes(res.nodes))}")
     print(f"Duplicados eliminados: {res.duplicates_removed}")

@@ -77,8 +77,7 @@ def main() -> None:
             }
             path = out / f"{boe_id}.json"
             path.write_text(
-                json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8", newline="
-"
+                json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
             )
             print(f"{boe_id} {corto}: {len(blocks)} bloques -> {path.name}")
 

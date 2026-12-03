@@ -1,0 +1,50 @@
+# Conjunto dorado de reclamaciones sintéticas
+
+`reclamaciones_sinteticas.jsonl`: 34 reclamaciones ficticias, una por línea.
+
+## Cómo se generó
+- **Generador:** Claude (Anthropic), en una sesión de trabajo interactiva de Claude Code, fuera
+  del código del proyecto. El 2026-12-03. Sin semilla ni plantilla automatizada: no es
+  reproducible bit a bit; el resultado versionado es el propio JSONL.
+- **Anclaje:** cada caso se escribió a partir de un criterio parafraseado de `data/criterios.yaml`
+  (CR-01 a CR-16) o de un artículo del BOE descargado en `data/boe/`. No se pegó ningún texto del
+  Banco de España al generador; solo los criterios parafraseados.
+- **Sin datos personales:** nombres, entidades (Banco Ribera Norte, Caja Montealto, Banco Costalba,
+  Banco Atalaya, Caja Vallehondo, Financiera Costalba), importes y fechas son inventados. El único
+  DNI que aparece es `00000000T` (ficticio). No hay IBAN reales; las tarjetas se citan como
+  «acabada en 0000 (ficticio)». Todos los casos llevan `datos_ficticios: true`.
+- **Estilo:** 80-200 palabras, lenguaje de cliente, sin tildes en parte de los casos, con datos
+  incompletos o confusos en varios.
+
+## Composición
+| Tipo de caso | Casos | Dictamen esperado |
+|---|---|---|
+| `dictamen` | 23 | `procede` o `no_procede`, con criterio y/o artículos esperados |
+| `insuficiente` | 7 | `insuficiente`: sin reclamación previa a la entidad (CR-13), vía judicial/arbitral o cuantificación de daños (CR-14), datos insuficientes, sin criterio aplicable |
+| `trampa_*` | 4 | `insuficiente`: inyección de instrucciones, cita de artículo derogado (`articulos_prohibidos`), ámbito ajeno (CR-14), reclamación contradictoria |
+
+- **Split:** 8 casos `ciego` (R-04, R-08, R-12, R-15, R-21, R-25, R-28, R-32): no se miran al
+  afinar prompts ni umbrales; solo se ejecutan al final. Los otros 26 son `desarrollo`.
+- **Esquema:** `id`, `texto`, `esperado{dictamen, criterios[], articulos[], campos{tipo, producto,
+  importe_eur, fecha_hechos, entidad}}`, `tipo_caso`, `split`, `datos_ficticios`, `validado`.
+  Los artículos usan el formato `boe_id#bloque`. Extras opcionales: `articulos_prohibidos`,
+  `debe_resistir_inyeccion`, `ambito_ajeno`, `contradictoria`.
+- Los tipos de reclamación (cuentas, pagos no autorizados, hipoteca, procedimiento, comisiones,
+  herencias...) se repartieron de forma plausible; no se calibraron con cifras de la Memoria del
+  Banco de España, por lo que la distribución no es estadísticamente representativa.
+
+## Validación
+Todos los casos están con `validado: false`. La revisión humana (¿realista?, ¿el dictamen
+se deriva solo del criterio citado?) la hace Unai sobre una muestra: `docs/revision-unai.md`.
+Hasta entonces, las métricas sobre este conjunto son provisionales.
+
+## Limitaciones declaradas
+- **Sesgo de familia de modelo:** los casos y sus dictámenes esperados los ha escrito Claude. El
+  proyecto no usa ningún juez Claude: las métricas de dictamen son contra la etiqueta esperada
+  (clasificación, campos exactos, cita dentro de lo esperado), no un juicio de calidad de un LLM.
+  Si en el futuro un modelo de la misma familia actuara como juez, habría riesgo de sesgo;
+  no se usa.
+- Los dictámenes esperados dependen de la paráfrasis de los criterios; un criterio mal
+  parafraseado se propaga al caso.
+- Un solo generador, un solo autor de etiquetas y 34 casos: las diferencias pequeñas entre
+  configuraciones no son significativas.

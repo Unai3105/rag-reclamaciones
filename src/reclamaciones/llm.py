@@ -1,0 +1,93 @@
+"""Interfaz LLM y proveedores: Ollama (HTTP local), simulado para tests."""
+
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Protocol
+
+import httpx
+
+from reclamaciones.config import Settings
+from reclamaciones.errors import LLMUnavailable
+
+
+@dataclass
+class LLMResponse:
+    text: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    latency_s: float = 0.0
+
+
+class LLM(Protocol):
+    name: str
+
+    def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse: ...
+
+
+class OllamaLLM:
+    """Ollama vía HTTP (localhost:11434). Temperatura 0 y salida JSON."""
+
+    def __init__(
+        self, url: str, model: str, timeout_s: float = 120.0, client: httpx.Client | None = None
+    ):
+        self.name = f"ollama:{model}"
+        self.url, self.model = url.rstrip("/"), model
+        self._client = client or httpx.Client(timeout=timeout_s)
+
+    def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse:
+        body = {
+            "model": self.model,
+            "stream": False,
+            "format": "json",
+            "options": {"temperature": 0, "seed": 0},
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+        }
+        t0 = time.perf_counter()
+        try:
+            r = self._client.post(f"{self.url}/api/chat", json=body)
+            r.raise_for_status()
+            data = r.json()
+        except httpx.HTTPStatusError as e:
+            detail = "modelo no descargado" if e.response.status_code == 404 else str(e)
+            raise LLMUnavailable(f"Ollama respondió {e.response.status_code}: {detail}") from e
+        except httpx.HTTPError as e:
+            raise LLMUnavailable(f"Ollama no responde en {self.url}: {e}") from e
+        return LLMResponse(
+            text=data["message"]["content"],
+            prompt_tokens=int(data.get("prompt_eval_count", 0)),
+            completion_tokens=int(data.get("eval_count", 0)),
+            latency_s=time.perf_counter() - t0,
+        )
+
+
+class FakeLLM:
+    """LLM simulado y determinista para tests: una respuesta (o función) por etapa."""
+
+    name = "fake"
+
+    def __init__(self, responses: dict[str, str | Callable[[str, str], str]]):
+        self.responses = responses
+        self.calls: list[dict] = []
+
+    def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse:
+        self.calls.append({"stage": stage, "system": system, "user": user})
+        r = self.responses[stage]
+        return LLMResponse(text=r(system, user) if callable(r) else r, prompt_tokens=1)
+
+
+def make_llm(s: Settings) -> LLM:
+    if s.llm_provider == "fake":
+        # Solo para humo local: nunca emite veredicto, así que el flujo siempre se abstiene.
+        return FakeLLM(
+            {
+                "clasificar": '{"tipo": "otros"}',
+                "extraer": "{}",
+                "evaluar": '{"relevantes": []}',
+                "dictamen": '{"dictamen": "insuficiente", "razonamiento": "simulado", "citas": []}',
+            }
+        )
+    return OllamaLLM(s.ollama_url, s.llm_model, s.llm_timeout_s)

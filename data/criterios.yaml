@@ -1,0 +1,191 @@
+# Criterios ejecutables PARAFRASEADOS. No contienen texto copiado del Banco de España.
+# Los criterios de origen BdE proceden de: Banco de España, Memoria de Reclamaciones 2025,
+# cap. 3 «Criterios novedosos de 2025 y casos de interés» (© Banco de España; se cita, no se
+# redistribuye). Los de origen BOE se derivan del articulado descargado en data/boe/.
+# `resultado_si_se_cumple` es lo que el criterio implica para la reclamación del cliente.
+# `bloque` referencia el id de bloque en data/boe/<boe_id>.json.
+version: 1
+fecha_elaboracion: "2026-12-03"
+criterios:
+  - id: CR-01
+    tema: comisiones
+    regla: >-
+      Una entidad solo puede cobrar comisiones o repercutir gastos si el cliente pidió en firme
+      o aceptó expresamente el servicio y este se prestó de verdad (o el gasto existió).
+      Si se cobra una comisión sin servicio solicitado o sin servicio efectivo, la actuación
+      no se ajusta a la normativa de transparencia.
+    resultado_si_se_cumple: procede
+    fuente: &boe_eha {tipo: boe, titulo: "Orden EHA/2899/2011", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2011-17015", edicion: "texto consolidado", fecha_consulta: "2026-12-03"}
+    articulos_boe:
+      - {boe_id: BOE-A-2011-17015, bloque: a3, articulo: "Artículo 3"}
+  - id: CR-02
+    tema: prestamos-consumo
+    regla: >-
+      En un préstamo al consumo, la información previa a la firma debe explicar con claridad
+      todas las consecuencias económicas de cancelarlo antes de tiempo, incluida la posible
+      devolución de descuentos obtenidos al financiar un bien. Si hay discusión, la entidad
+      debe probar el perjuicio real sufrido y su importe. Además, tras un reembolso anticipado
+      o un desistimiento, se considera buena práctica devolver la parte proporcional de la
+      comisión de apertura.
+    resultado_si_se_cumple: procede
+    fuente: &bde_mem25 {tipo: bde, titulo: "Banco de España, Memoria de Reclamaciones 2025, cap. 3", url: "https://www.bde.es/f/webbe/Secciones/Publicaciones/PublicacionesAnuales/MemoriaServicioReclamaciones/25/MSR2025_Cap3.pdf", edicion: "Memoria 2025", fecha_consulta: "2026-12-03"}
+    articulos_boe:
+      - {boe_id: BOE-A-2011-17015, bloque: a3-15, articulo: "Artículo 33 ter"}
+  - id: CR-03
+    tema: avales
+    regla: >-
+      Si un aval antiguo sigue vivo aunque la deuda garantizada ya se extinguió, la entidad debe
+      colaborar de forma razonable para cancelarlo. Negarse porque el aval es indefinido, o
+      exigir siempre el original o la conformidad del beneficiario sin admitir alternativas
+      (documento de extinción del beneficiario, declaración responsable del avalado), es
+      contrario a las buenas prácticas.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe: []
+  - id: CR-04
+    tema: cuentas
+    regla: >-
+      Cuando una cuenta sin fondos acumula comisiones devengadas, estas deben reflejarse como
+      saldo negativo, no como saldo cero. Si el cliente pretende cancelar una cuenta con saldo
+      aparente de cero y la entidad se lo impide por comisiones devengadas y no cobradas, la
+      actuación de la entidad es correcta siempre que esa deuda conste y se le comunique con
+      claridad: primero debe liquidarla.
+    resultado_si_se_cumple: no_procede
+    fuente: *bde_mem25
+    articulos_boe:
+      - {boe_id: BOE-A-2011-17015, bloque: a3, articulo: "Artículo 3"}
+  - id: CR-05
+    tema: herencias
+    regla: >-
+      Tras el fallecimiento del titular, entregar el saldo de una cuenta corriente a los
+      herederos no puede condicionarse a liquidar otros productos. Pero si la cuenta está
+      vinculada a otros productos (préstamos, depósitos, inversión), no puede cancelarse hasta
+      terminar la tramitación de esos productos vinculados.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe: []
+  - id: CR-06
+    tema: herencias
+    regla: >-
+      Si se reclama porque la entidad cargó recibos ajenos al mantenimiento de la herencia
+      después del fallecimiento, y la entidad niega haber sido avisada del óbito antes del
+      cargo, quien debe probar que se comunicó el fallecimiento es el reclamante. Sin esa
+      prueba, la actuación de la entidad se considera correcta.
+    resultado_si_se_cumple: no_procede
+    fuente: *bde_mem25
+    articulos_boe: []
+  - id: CR-07
+    tema: herencias
+    regla: >-
+      Cuando los herederos se subrogan por ley en un préstamo hipotecario del fallecido y la
+      entidad exige formalizarlo en nueva escritura (algo admisible por su política de
+      riesgos), todos los gastos de esa operación (notaría, registro, gestoría) corren a
+      cargo de la entidad prestamista.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe: []
+  - id: CR-08
+    tema: pagos-no-autorizados
+    regla: >-
+      Ante una operación de pago no autorizada, el proveedor debe devolver el importe de
+      inmediato y, como tarde, al final del día hábil siguiente a aquel en que la conoció o se
+      le notificó, salvo sospecha razonable de fraude del cliente comunicada por escrito al
+      Banco de España. Si el cliente no actuó con fraude ni negligencia grave, su
+      responsabilidad está limitada y puede alcanzar como máximo 50 euros en caso de pérdida o
+      sustracción del instrumento de pago.
+    resultado_si_se_cumple: procede
+    fuente: &boe_rdl19 {tipo: boe, titulo: "Real Decreto-ley 19/2018", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16036", edicion: "texto consolidado", fecha_consulta: "2026-12-03"}
+    articulos_boe:
+      - {boe_id: BOE-A-2018-16036, bloque: ar-45, articulo: "Artículo 45"}
+      - {boe_id: BOE-A-2018-16036, bloque: ar-46, articulo: "Artículo 46"}
+  - id: CR-09
+    tema: pagos-no-autorizados
+    regla: >-
+      El cliente solo obtiene la rectificación de una operación no autorizada o mal ejecutada
+      si la comunica sin demora injustificada en cuanto la conoce y, en todo caso, dentro de
+      trece meses desde el adeudo. Si pasó ese plazo sin comunicación, no procede la
+      rectificación por esta vía.
+    resultado_si_se_cumple: no_procede
+    fuente: *boe_rdl19
+    articulos_boe:
+      - {boe_id: BOE-A-2018-16036, bloque: ar-43, articulo: "Artículo 43"}
+  - id: CR-10
+    tema: cuentas-remuneradas
+    regla: >-
+      Si el contrato fija una remuneración concreta para periodos determinados, la entidad no
+      puede rebajar el tipo antes de que acaben invocando su facultad general de modificar
+      contratos indefinidos: la mención expresa de periodos y tipos genera la expectativa de
+      que la retribución está garantizada, y reducirla incumple el deber de información clara
+      y transparente.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe:
+      - {boe_id: BOE-A-2011-17015, bloque: a4, articulo: "Artículo 4"}
+      - {boe_id: BOE-A-2011-17015, bloque: a8, articulo: "Artículo 8"}
+  - id: CR-11
+    tema: pymes-financiacion
+    regla: >-
+      La entidad debe avisar a una pyme, con al menos tres meses de antelación y por un medio
+      que deje constancia de la recepción, de que no renovará, extinguirá o reducirá de forma
+      significativa su financiación. Aunque el aviso se enviara en plazo, es contrario a las
+      buenas prácticas si no llegó y no se usó otro medio, o si después se negoció con el
+      cliente sin decirle que la decisión ya estaba tomada.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe: []
+  - id: CR-12
+    tema: cuentas-abandonadas
+    regla: >-
+      Quien reclama el saldo de una cuenta antigua debe aportar documentación que acredite que
+      la cuenta existe y que la entidad reclamada la heredó (por ejemplo tras una absorción).
+      Un documento sin fecha, o una libreta con un único apunte de hace décadas, no basta si
+      la entidad acreditó gestiones de búsqueda y el plazo legal ya transcurrió: la actuación
+      de la entidad es correcta.
+    resultado_si_se_cumple: no_procede
+    fuente: *bde_mem25
+    articulos_boe: []
+  - id: CR-13
+    tema: procedimiento
+    regla: >-
+      Para que el Banco de España admita una reclamación, el cliente debe acreditar que antes
+      la presentó al servicio de atención al cliente o defensor del cliente de la entidad. Solo
+      puede acudir al supervisor si la entidad la denegó o desestimó (total o parcialmente) o
+      si pasaron dos meses desde su presentación sin respuesta. Sin ese paso previo se inadmite.
+    resultado_si_se_cumple: insuficiente
+    fuente: &boe_ecc {tipo: boe, titulo: "Orden ECC/2502/2012", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14363", edicion: "texto consolidado", fecha_consulta: "2026-12-03"}
+    articulos_boe:
+      - {boe_id: BOE-A-2012-14363, bloque: a7, articulo: "Artículo 7"}
+      - {boe_id: BOE-A-2012-14363, bloque: a10, articulo: "Artículo 10"}
+  - id: CR-14
+    tema: procedimiento
+    regla: >-
+      El servicio de reclamaciones no entra en asuntos que ya estén en vía judicial, arbitral o
+      administrativa, ni en hechos cuya prueba solo pueda hacerse ante un juez, ni en la
+      cuantificación económica de daños y perjuicios ni en materias que exijan peritos ajenos
+      a la normativa de transparencia y buenas prácticas. En esos supuestos la reclamación se
+      inadmite por falta de competencia y no hay dictamen sobre el fondo.
+    resultado_si_se_cumple: insuficiente
+    fuente: *boe_ecc
+    articulos_boe:
+      - {boe_id: BOE-A-2012-14363, bloque: a10, articulo: "Artículo 10"}
+  - id: CR-15
+    tema: documentacion
+    regla: >-
+      Si la entidad no puede aportar el contrato correspondiente porque no lo conservó, el
+      supervisor no puede pronunciarse sobre el fondo y esa falta de conservación constituye
+      por sí misma un incumplimiento de la entidad. El titular (y quien acredite su guarda de
+      hecho) conserva su derecho a ser informado sobre la cuenta.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe:
+      - {boe_id: BOE-A-2011-17015, bloque: a7, articulo: "Artículo 7"}
+  - id: CR-16
+    tema: errores-entidad
+    regla: >-
+      Si la entidad reconoce un error propio en la contratación (por ejemplo una fecha de
+      vencimiento mal fijada que adelanta el vencimiento del préstamo) y no lo corrige aunque
+      pudo hacerlo en cualquier fase del procedimiento, su actuación es contraria a las
+      buenas prácticas bancarias.
+    resultado_si_se_cumple: procede
+    fuente: *bde_mem25
+    articulos_boe: []

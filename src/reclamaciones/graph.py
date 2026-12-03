@@ -1,0 +1,289 @@
+"""Grafo LangGraph: clasificar -> extraer -> recuperar -> evaluar relevancia -> dictamen|abstención.
+
+El estado está tipado (TypedDict). El flujo es determinista salvo las llamadas al LLM, y
+cualquier veredicto exige citas literales verificadas contra el texto recuperado.
+"""
+
+import json
+import operator
+import re
+import time
+from typing import Annotated, Any, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+from pydantic import BaseModel, ValidationError
+
+from reclamaciones import prompts
+from reclamaciones.errors import LLMUnavailable
+from reclamaciones.llm import LLM
+from reclamaciones.schemas import Campos, Cita, Clasificacion, Dictamen, Evidencia
+from reclamaciones.seguridad import detectar_inyeccion, sanitizar
+
+MIN_CITA_CHARS = 15
+MAX_INTENTOS_JSON = 2
+
+
+class Estado(TypedDict, total=False):
+    reclamacion: str
+    texto: str
+    clasificacion: str
+    campos: Campos
+    evidencias: list[Evidencia]
+    relevantes: list[str]
+    borrador: dict
+    citas_ok: list[Cita]
+    resultado: Dictamen
+    motivo_abstencion: str
+    llm_ok: bool
+    alertas: Annotated[list[str], operator.add]
+    trazas: Annotated[list[dict], operator.add]
+
+
+class RespuestaInvalida(ValueError):
+    pass
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip().strip("\"'“”«».").casefold()
+
+
+def verificar_citas(
+    citas: list[dict | Cita], evidencias: list[Evidencia]
+) -> tuple[list[Cita], list[dict]]:
+    """Una cita vale si su fragmento fue recuperado y la cita literal está en su texto."""
+    por_id: dict[str, Evidencia] = {}
+    for e in evidencias:
+        por_id[e.fragment_id] = e
+        for a in e.alias_ids:
+            por_id[a] = e
+    ok: list[Cita] = []
+    mal: list[dict] = []
+    for c in citas:
+        c = c if isinstance(c, dict) else c.model_dump()
+        ev = por_id.get(str(c.get("fragment_id", "")))
+        literal = _norm(str(c.get("cita_literal", "")))
+        if ev and len(literal) >= MIN_CITA_CHARS and literal in _norm(ev.texto):
+            ok.append(Cita(fragment_id=str(c["fragment_id"]), cita_literal=str(c["cita_literal"])))
+        else:
+            mal.append(c)
+    return ok, mal
+
+
+def _json_obj(text: str) -> dict:
+    i, j = text.find("{"), text.rfind("}")
+    if i < 0 or j <= i:
+        raise RespuestaInvalida("sin objeto JSON")
+    try:
+        obj = json.loads(text[i : j + 1])
+    except json.JSONDecodeError as e:
+        raise RespuestaInvalida(str(e)) from e
+    if not isinstance(obj, dict):
+        raise RespuestaInvalida("el JSON no es un objeto")
+    return obj
+
+
+def _llamar_json(
+    llm: LLM, stage: str, system: str, user: str, modelo: type[BaseModel] | None = None
+) -> tuple[dict, dict]:
+    """Llama al LLM y valida el JSON; reintenta una vez si es inválido. Devuelve (obj, traza)."""
+    traza = {"etapa": stage, "latencia_s": 0.0, "tokens_entrada": 0, "tokens_salida": 0}
+    ultimo: Exception | None = None
+    for intento in range(MAX_INTENTOS_JSON):
+        extra = "" if intento == 0 else "\n\nTu respuesta anterior no era JSON válido. Solo JSON."
+        t0 = time.perf_counter()
+        r = llm.complete(system, user + extra, stage=stage)
+        traza["latencia_s"] += round(time.perf_counter() - t0, 4)
+        traza["tokens_entrada"] += r.prompt_tokens
+        traza["tokens_salida"] += r.completion_tokens
+        traza["intentos"] = intento + 1
+        try:
+            obj = _json_obj(r.text)
+            if modelo is not None:
+                obj = modelo.model_validate(obj).model_dump()
+            return obj, traza
+        except (RespuestaInvalida, ValidationError) as e:
+            ultimo = e
+    raise RespuestaInvalida(f"{stage}: {ultimo}")
+
+
+def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None = None):
+    def entrada(s: Estado) -> Estado:
+        texto = sanitizar(s["reclamacion"])
+        out: Estado = {"texto": texto, "llm_ok": True, "alertas": [], "trazas": []}
+        if detectar_inyeccion(s["reclamacion"]):
+            out["alertas"] = ["posible_inyeccion"]
+        if not texto:
+            out["motivo_abstencion"] = "Reclamación vacía"
+        return out
+
+    def clasificar(s: Estado) -> Estado:
+        user = prompts.reclamacion_block(s["texto"])
+        try:
+            obj, tr = _llamar_json(llm, "clasificar", prompts.SYS_CLASIFICAR, user, Clasificacion)
+            return {"clasificacion": obj["tipo"], "trazas": [tr]}
+        except LLMUnavailable:
+            return {"llm_ok": False, "clasificacion": "otros"}
+        except RespuestaInvalida:
+            return {"clasificacion": "otros", "alertas": ["clasificacion_no_valida"]}
+
+    def extraer(s: Estado) -> Estado:
+        if not s["llm_ok"]:
+            return {"campos": Campos()}
+        user = prompts.reclamacion_block(s["texto"])
+        try:
+            obj, tr = _llamar_json(llm, "extraer", prompts.SYS_EXTRAER, user, Campos)
+            return {"campos": Campos(**obj), "trazas": [tr]}
+        except LLMUnavailable:
+            return {"llm_ok": False, "campos": Campos()}
+        except RespuestaInvalida:
+            return {"campos": Campos(), "alertas": ["extraccion_no_valida"]}
+
+    def recuperar(s: Estado) -> Estado:
+        t0 = time.perf_counter()
+        campos = s.get("campos") or Campos()
+        query = f"{s.get('clasificacion', '')} {campos.pretension or ''} {s['texto'][:600]}"
+        hits = retriever.retrieve(query.strip(), top_k=top_k, filters=filters)
+        evid = [
+            Evidencia(
+                fragment_id=h.node_id,
+                norma=str(h.metadata.get("norma", "")),
+                articulo=" ".join(
+                    x for x in (h.metadata.get("articulo"), h.metadata.get("articulo_titulo")) if x
+                ),
+                texto=h.text,
+                score=h.score,
+                alias_ids=list(h.metadata.get("alias_ids", [])),
+            )
+            for h in hits
+        ]
+        tr = {
+            "etapa": "recuperar",
+            "latencia_s": round(time.perf_counter() - t0, 4),
+            "n_evidencias": len(evid),
+        }
+        return {"evidencias": evid, "trazas": [tr]}
+
+    def evaluar(s: Estado) -> Estado:
+        evid = s["evidencias"]
+        if not evid:
+            return {"relevantes": []}
+        user = (
+            f"{prompts.reclamacion_block(s['texto'])}\n\nFragmentos:\n"
+            f"{prompts.fragmentos_block(evid, 600)}"
+        )
+        try:
+            obj, tr = _llamar_json(llm, "evaluar", prompts.SYS_EVALUAR, user)
+        except LLMUnavailable:
+            return {"llm_ok": False}
+        except RespuestaInvalida:
+            return {
+                "relevantes": [e.fragment_id for e in evid],
+                "alertas": ["evaluacion_no_valida"],
+            }
+        validos = {e.fragment_id for e in evid}
+        rel = [i for i in obj.get("relevantes", []) if i in validos]
+        return {"relevantes": rel, "trazas": [tr]}
+
+    def dictamen(s: Estado) -> Estado:
+        evid = [e for e in s["evidencias"] if e.fragment_id in set(s["relevantes"])]
+        campos = (s.get("campos") or Campos()).model_dump_json()
+        user = (
+            f"{prompts.reclamacion_block(s['texto'])}\n\nTipo: {s.get('clasificacion')}\n"
+            f"Campos extraídos: {campos}\n\nFragmentos:\n{prompts.fragmentos_block(evid)}"
+        )
+        try:
+            obj, tr = _llamar_json(llm, "dictamen", prompts.SYS_DICTAMEN, user)
+        except LLMUnavailable:
+            return {"llm_ok": False}
+        except RespuestaInvalida:
+            return {"motivo_abstencion": "El modelo no devolvió una respuesta válida"}
+        veredicto = obj.get("dictamen")
+        razon = str(obj.get("razonamiento", ""))
+        if veredicto not in ("procede", "no_procede", "insuficiente"):
+            return {"trazas": [tr], "motivo_abstencion": "Veredicto del modelo no válido"}
+        if veredicto == "insuficiente":
+            return {
+                "trazas": [tr],
+                "motivo_abstencion": razon or "El modelo considera que no hay base",
+            }
+        ok, mal = verificar_citas(obj.get("citas", []), evid)
+        if not ok:
+            return {
+                "trazas": [tr],
+                "alertas": [f"citas_no_verificables:{len(mal)}"],
+                "motivo_abstencion": (
+                    "Las citas del modelo no se pueden verificar contra el texto recuperado"
+                ),
+            }
+        alertas = [f"citas_descartadas:{len(mal)}"] if mal else []
+        res = Dictamen(
+            dictamen=veredicto,
+            abstain=False,
+            motivo="Dictamen con citas verificadas",
+            razonamiento=razon,
+            citas=ok,
+            evidencias=s["evidencias"],
+            clasificacion=s.get("clasificacion"),
+            campos=s.get("campos"),
+            alertas=s.get("alertas", []) + alertas,
+        )
+        return {"resultado": res, "trazas": [tr], "alertas": alertas}
+
+    def abstencion(s: Estado) -> Estado:
+        motivo = (
+            "LLM no disponible"
+            if not s.get("llm_ok", True)
+            else s.get("motivo_abstencion", "Ningún fragmento recuperado es relevante para decidir")
+        )
+        res = Dictamen(
+            dictamen="insuficiente",
+            abstain=True,
+            motivo=motivo,
+            evidencias=s.get("evidencias", []),
+            clasificacion=s.get("clasificacion"),
+            campos=s.get("campos"),
+            servicio_degradado=not s.get("llm_ok", True),
+            alertas=s.get("alertas", []),
+        )
+        return {"resultado": res}
+
+    g = StateGraph(Estado)
+    for nombre, fn in [
+        ("entrada", entrada),
+        ("clasificar", clasificar),
+        ("extraer", extraer),
+        ("recuperar", recuperar),
+        ("evaluar", evaluar),
+        ("dictamen", dictamen),
+        ("abstencion", abstencion),
+    ]:
+        g.add_node(nombre, fn)
+    g.add_edge(START, "entrada")
+    g.add_conditional_edges(
+        "entrada",
+        lambda s: "abstencion" if s.get("motivo_abstencion") else "clasificar",
+        ["abstencion", "clasificar"],
+    )
+    g.add_edge("clasificar", "extraer")
+    g.add_edge("extraer", "recuperar")
+    g.add_conditional_edges(
+        "recuperar", lambda s: "evaluar" if s["llm_ok"] else "abstencion", ["evaluar", "abstencion"]
+    )
+    g.add_conditional_edges(
+        "evaluar",
+        lambda s: "dictamen" if s["llm_ok"] and s.get("relevantes") else "abstencion",
+        ["dictamen", "abstencion"],
+    )
+    g.add_conditional_edges(
+        "dictamen", lambda s: END if s.get("resultado") else "abstencion", [END, "abstencion"]
+    )
+    g.add_edge("abstencion", END)
+    return g.compile()
+
+
+def run_graph(graph, reclamacion: str) -> Dictamen:
+    final = graph.invoke({"reclamacion": reclamacion})
+    res: Dictamen = final["resultado"]
+    res.trazas = final.get("trazas", [])
+    res.alertas = list(dict.fromkeys(final.get("alertas", []) + res.alertas))
+    return res

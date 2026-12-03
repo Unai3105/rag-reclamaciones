@@ -1,4 +1,4 @@
-# Equivalente a Makefile en Windows: .\scripts\tareas.ps1 <setup|test|lint|corpus|ingest|retrieval|search|dictamen> [args]
+# Equivalente a Makefile en Windows: .\scripts\tareas.ps1 <setup|test|lint|corpus|ingest|retrieval|eval|tabla|search|dictamen> [args]
 param(
     [Parameter(Mandatory = $true)][string]$Tarea,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$Resto
@@ -18,6 +18,8 @@ switch ($Tarea) {
     "corpus" { & $py scripts/descargar_corpus.py }
     "ingest" { & $py -m reclamaciones.cli ingest }
     "retrieval" { & $py eval/retrieval.py @Resto }
+    "eval" { & $py eval/run_eval.py @Resto }
+    "tabla" { & $py eval/tabla.py @Resto }
     "search" { & $py -m reclamaciones.cli search @Resto }
     "dictamen" { & $py -m reclamaciones.cli dictamen @Resto }
     default { Write-Error "Tarea desconocida: $Tarea"; exit 2 }

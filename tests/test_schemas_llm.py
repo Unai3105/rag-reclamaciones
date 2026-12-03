@@ -81,3 +81,63 @@ def test_fake_llm_registra_llamadas_por_etapa():
     assert llm.calls[0]["stage"] == "clasificar"
     with pytest.raises(KeyError):
         llm.complete("s", "u", stage="otra")
+
+
+def _ok():
+    return httpx.Response(200, json={"message": {"content": "{}"}})
+
+
+def test_ollama_reintenta_errores_transitorios_y_se_recupera():
+    llamadas = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        llamadas.append(1)
+        return httpx.Response(503) if len(llamadas) == 1 else _ok()
+
+    llm = OllamaLLM(
+        "http://x",
+        "m",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        reintentos=2,
+        espera_s=0,
+    )
+    assert llm.complete("s", "u").text == "{}"
+    assert len(llamadas) == 2
+
+
+def test_ollama_reintentos_acotados_y_luego_llm_no_disponible():
+    llamadas = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        llamadas.append(1)
+        raise httpx.ConnectError("caído")
+
+    llm = OllamaLLM(
+        "http://x",
+        "m",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        reintentos=2,
+        espera_s=0,
+    )
+    with pytest.raises(LLMUnavailable):
+        llm.complete("s", "u")
+    assert len(llamadas) == 3  # 1 intento + 2 reintentos, ni uno más
+
+
+def test_ollama_no_reintenta_404_modelo_no_descargado():
+    llamadas = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        llamadas.append(1)
+        return httpx.Response(404)
+
+    llm = OllamaLLM(
+        "http://x",
+        "m",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        reintentos=2,
+        espera_s=0,
+    )
+    with pytest.raises(LLMUnavailable):
+        llm.complete("s", "u")
+    assert len(llamadas) == 1

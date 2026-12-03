@@ -29,10 +29,17 @@ class OllamaLLM:
     """Ollama vía HTTP (localhost:11434). Temperatura 0 y salida JSON."""
 
     def __init__(
-        self, url: str, model: str, timeout_s: float = 120.0, client: httpx.Client | None = None
+        self,
+        url: str,
+        model: str,
+        timeout_s: float = 120.0,
+        client: httpx.Client | None = None,
+        reintentos: int = 2,
+        espera_s: float = 1.0,
     ):
         self.name = f"ollama:{model}"
         self.url, self.model = url.rstrip("/"), model
+        self.reintentos, self.espera_s = reintentos, espera_s
         self._client = client or httpx.Client(timeout=timeout_s)
 
     def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse:
@@ -47,21 +54,33 @@ class OllamaLLM:
             ],
         }
         t0 = time.perf_counter()
-        try:
-            r = self._client.post(f"{self.url}/api/chat", json=body)
-            r.raise_for_status()
-            data = r.json()
-        except httpx.HTTPStatusError as e:
-            detail = "modelo no descargado" if e.response.status_code == 404 else str(e)
-            raise LLMUnavailable(f"Ollama respondió {e.response.status_code}: {detail}") from e
-        except httpx.HTTPError as e:
-            raise LLMUnavailable(f"Ollama no responde en {self.url}: {e}") from e
+        data = self._post(body)
         return LLMResponse(
             text=data["message"]["content"],
             prompt_tokens=int(data.get("prompt_eval_count", 0)),
             completion_tokens=int(data.get("eval_count", 0)),
             latency_s=time.perf_counter() - t0,
         )
+
+    def _post(self, body: dict) -> dict:
+        """POST con reintentos acotados (1 + `reintentos`) solo para fallos transitorios."""
+        for intento in range(self.reintentos + 1):
+            ultimo = intento == self.reintentos
+            try:
+                r = self._client.post(f"{self.url}/api/chat", json=body)
+                r.raise_for_status()
+                return r.json()
+            except httpx.HTTPStatusError as e:
+                code = e.response.status_code
+                if code == 404:  # modelo sin descargar: reintentar no sirve
+                    raise LLMUnavailable("Ollama respondió 404: modelo no descargado") from e
+                if code < 500 or ultimo:
+                    raise LLMUnavailable(f"Ollama respondió {code}: {e}") from e
+            except httpx.HTTPError as e:
+                if ultimo:
+                    raise LLMUnavailable(f"Ollama no responde en {self.url}: {e}") from e
+            time.sleep(self.espera_s * (2**intento))
+        raise AssertionError("inalcanzable")  # pragma: no cover
 
 
 class FakeLLM:

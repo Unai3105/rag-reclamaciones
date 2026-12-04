@@ -152,10 +152,10 @@ def colapsar(hits) -> list[str]:
     return vistos
 
 
-def medir_recuperacion(retriever, casos) -> dict:
+def medir_recuperacion(retriever, casos, por_criterio=None) -> dict:
     con_ancla = [c for c in casos if ev.relevantes(c)]
     ranked = [colapsar(retriever.retrieve(c["texto"][:600], top_k=20)) for c in con_ancla]
-    return ev.metricas_recuperacion(ranked, con_ancla)
+    return ev.metricas_recuperacion(ranked, con_ancla, por_criterio)
 
 
 def no_disp(motivo: str) -> dict:
@@ -259,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             res["recuperacion"] = {
                 "estado": "medido",
-                "metricas": medir_recuperacion(retriever, casos),
+                "metricas": medir_recuperacion(retriever, casos, por_criterio),
                 "consulta": "aislada: texto[:600], top_k=20, sin LLM",
             }
         if retriever is None or llm is None:
@@ -275,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
                 "estado": "medido",
                 "consulta": f"del grafo, top_k={s.top_k}",
                 "metricas": ev.metricas_recuperacion(
-                    [ranked[i] for i in con], [casos[i] for i in con]
+                    [ranked[i] for i in con], [casos[i] for i in con], por_criterio
                 ),
                 "metricas_aisladas": res["recuperacion"]["metricas"],
             }

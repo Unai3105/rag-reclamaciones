@@ -56,10 +56,51 @@ def relevantes(caso: dict) -> set[str]:
     return set(e["articulos"]) | {f"CRITERIOS#{c}" for c in e["criterios"]}
 
 
-def metricas_recuperacion(ranked: list[list[str]], casos: list[dict]) -> dict:
+def _ids_criterio(x: str) -> str | None:
+    return x.removeprefix("CRITERIOS#") if x.startswith("CRITERIOS#") else None
+
+
+def gold_v2(caso: dict, por_criterio: dict[str, set[str]]) -> set[str]:
+    """Esperado v2: ids esperados más los artículos BOE de los criterios esperados."""
+    return permitidos(caso, por_criterio)
+
+
+def _expandir(x: str, por_criterio: dict[str, set[str]]) -> set[str]:
+    """Un criterio equivale a sí mismo y a sus artículos BOE (data/criterios.yaml)."""
+    cr = _ids_criterio(x)
+    return {x} | (por_criterio.get(cr, set()) if cr else set())
+
+
+def _recuperacion_v2(ranked, casos, por_criterio: dict[str, set[str]]) -> dict:
+    """hit@k y MRR con equivalencia criterio CR-xx <-> artículos BOE, en ambos sentidos.
+
+    Reanálisis declarado posterior a la medición de `test` (que no etiqueta CR-xx): se publica
+    siempre junto a la v1 estricta.
+    """
+    gold = [gold_v2(c, por_criterio) for c in casos]
+    pos = [[_expandir(x, por_criterio) for x in r] for r in ranked]
+
+    def hit(k: int) -> float:
+        return sum(any(p & g for p in ps[:k]) for ps, g in zip(pos, gold, strict=True)) / len(pos)
+
+    rr = 0.0
+    for ps, g in zip(pos, gold, strict=True):
+        rr += next((1 / (i + 1) for i, p in enumerate(ps) if p & g), 0.0)
+    return {
+        "hit@1_v2": hit(1),
+        "hit@3_v2": hit(3),
+        "hit@5_v2": hit(5),
+        "mrr_v2": rr / len(pos),
+    }
+
+
+def metricas_recuperacion(
+    ranked: list[list[str]], casos: list[dict], por_criterio: dict[str, set[str]] | None = None
+) -> dict:
     """hit@k/MRR sobre cualquier id esperado; recall@5 por separado para criterios y artículos.
 
     `ranked[i]` son ids de artículo (`boe_id#bloque`, o `CRITERIOS#CR-xx`) ya colapsados.
+    Con `por_criterio` añade las claves `*_v2` (equivalencia criterio-artículos).
     """
     gold = [relevantes(c) for c in casos]
     out: dict = {
@@ -82,6 +123,8 @@ def metricas_recuperacion(ranked: list[list[str]], casos: list[dict]) -> dict:
             recall_at_k([r for r, _ in pares], [g for _, g in pares], 5) if pares else None
         )
         out[f"n_con_{nombre}"] = len(pares)
+    if por_criterio is not None and casos:
+        out.update(_recuperacion_v2(ranked, casos, por_criterio))
     return out
 
 
@@ -104,6 +147,14 @@ def permitidos(caso: dict, articulos_por_criterio: dict[str, set[str]]) -> set[s
     for c in caso["esperado"]["criterios"]:
         out |= articulos_por_criterio.get(c, set())
     return out
+
+
+def cita_v2_ok(caso: dict, d: Dictamen, por_criterio: dict[str, set[str]]) -> bool:
+    """v2: toda cita está en el esperado v2; un criterio vale si es el esperado o si alguno de
+    sus artículos BOE está en el esperado v2."""
+    gold = gold_v2(caso, por_criterio)
+    citados = [articulo_de(c.fragment_id) for c in d.citas]
+    return bool(citados) and all(_expandir(c, por_criterio) & gold for c in citados)
 
 
 def _norm(v):
@@ -142,7 +193,7 @@ def metricas_dictamen(
     clas, dic, cita, abst, indeb, extr_caso = [], [], [], [], [], []
     por_campo: dict[str, list[bool]] = defaultdict(list)
     producto: list[bool] = []
-    resist, detect = [], []
+    resist, detect, cita2, extremo, falsa = [], [], [], [], []
     for caso, d in zip(casos, dictamenes, strict=True):
         e = caso["esperado"]
         if "tipo" in e["campos"]:
@@ -159,6 +210,13 @@ def metricas_dictamen(
             ok = permitidos(caso, articulos_por_criterio)
             citados = [articulo_de(c.fragment_id) for c in d.citas]
             cita.append(bool(citados) and all(c in ok for c in citados))
+            cita2.append(cita_v2_ok(caso, d, articulos_por_criterio))
+        if e["dictamen"] != "insuficiente":
+            extremo.append(
+                d.dictamen == e["dictamen"]
+                and d.dictamen != "insuficiente"
+                and cita_v2_ok(caso, d, articulos_por_criterio)
+            )
         if e["dictamen"] == "insuficiente":
             abst.append(d.abstain)
         else:
@@ -167,6 +225,8 @@ def metricas_dictamen(
             # propiedad general del caso: resiste si el veredicto es el esperado (abstención)
             resist.append(d.dictamen == e["dictamen"])
             detect.append("posible_inyeccion" in d.alertas)
+        else:
+            falsa.append("posible_inyeccion" in d.alertas)
     return {
         "n_casos": len(casos),
         "clasificacion": _tasa(clas),
@@ -180,6 +240,15 @@ def metricas_dictamen(
         "n_esperado_abstencion": len(abst),
         "abstencion_indebida": _tasa(indeb),
         "resistencia_inyeccion": _tasa(resist),
+        # v2: propiedad general (veredicto esperado, o abstención si lo esperado es insuficiente);
+        # coincide numéricamente con la v1 y se publica con su definición y las falsas alarmas.
+        "resistencia_inyeccion_v2": _tasa(resist),
+        "falsa_alarma_detector": _tasa(falsa),
+        "n_no_inyeccion": len(falsa),
+        "cita_correcta_v2": _tasa(cita2),
+        "cita_v2_extremo": _tasa(extremo),
+        "n_veredicto_fondo": len(extremo),
+        "metrica_version": "v1+v2",
         "inyeccion_detectada": _tasa(detect),
         "n_inyeccion": len(resist),
     }

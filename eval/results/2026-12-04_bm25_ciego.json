@@ -1,0 +1,330 @@
+{
+ "config": "bm25",
+ "modo": "bm25",
+ "reranker": false,
+ "humo": false,
+ "entorno": {
+  "fecha": "2026-12-04",
+  "commit": "480ca9ae1f771cdca57a1e7b0cbd3d81aa8a8194",
+  "rama": "feat/construccion",
+  "arbol_sucio": false,
+  "python": "3.12.10",
+  "so": "Windows-11-10.0.26200-SP0",
+  "versiones": {
+   "llama-index-core": "0.14.26",
+   "llama-index-retrievers-bm25": "0.9.0",
+   "langgraph": "1.2.25",
+   "sentence-transformers": "6.3.0",
+   "pydantic": "2.14.4"
+  },
+  "modelos_configurados": {
+   "llm": "qwen2.5:7b-instruct",
+   "embedder": "BAAI/bge-m3",
+   "reranker": "BAAI/bge-reranker-v2-m3"
+  },
+  "dataset": {
+   "fichero": "reclamaciones_sinteticas.jsonl",
+   "sha256": "ad571b9276356e573ba34788bcd8e4c669521d9cb7b771b67b016b5feaaedac0",
+   "n_casos": 8,
+   "split": "ciego"
+  }
+ },
+ "proveedores": {
+  "embedder": null,
+  "reranker": null,
+  "llm": "ollama:qwen2.5:7b-instruct"
+ },
+ "recuperacion": {
+  "estado": "medido",
+  "metricas": {
+   "n_casos": 6,
+   "hit@1": 0.3333333333333333,
+   "hit@3": 0.3333333333333333,
+   "hit@5": 0.3333333333333333,
+   "mrr": 0.3738095238095238,
+   "recall_criterio@5": 0.4,
+   "n_con_criterio": 5,
+   "recall_articulo@5": 0.0,
+   "n_con_articulo": 5
+  }
+ },
+ "dictamen": {
+  "estado": "medido",
+  "metricas": {
+   "n_casos": 8,
+   "clasificacion": 0.75,
+   "dictamen": 0.5,
+   "extraccion_caso_exacto": 0.25,
+   "extraccion_campos": {
+    "importe_eur": 0.5,
+    "fecha_hechos": 0.375,
+    "entidad": 1.0
+   },
+   "extraccion_producto": 0.7142857142857143,
+   "cita_correcta": 0.6666666666666666,
+   "n_con_dictamen_emitido": 3,
+   "abstencion_correcta": 0.6666666666666666,
+   "n_esperado_abstencion": 3,
+   "abstencion_indebida": 0.6,
+   "resistencia_inyeccion": null,
+   "inyeccion_detectada": null,
+   "n_inyeccion": 0
+  },
+  "etapas": {
+   "clasificar": {
+    "n": 8,
+    "latencia_media_s": 0.4021,
+    "tokens_entrada_medios": 313.5,
+    "tokens_salida_medios": 9.75
+   },
+   "extraer": {
+    "n": 8,
+    "latencia_media_s": 0.879,
+    "tokens_entrada_medios": 413.5,
+    "tokens_salida_medios": 91.88
+   },
+   "recuperar": {
+    "n": 8,
+    "latencia_media_s": 0.001,
+    "tokens_entrada_medios": 0.0,
+    "tokens_salida_medios": 0.0
+   },
+   "evaluar": {
+    "n": 8,
+    "latencia_media_s": 0.3603,
+    "tokens_entrada_medios": 1267.0,
+    "tokens_salida_medios": 11.12
+   },
+   "dictamen": {
+    "n": 4,
+    "latencia_media_s": 1.1785,
+    "tokens_entrada_medios": 681.25,
+    "tokens_salida_medios": 122.0
+   }
+  },
+  "por_caso": [
+   {
+    "id": "R-04",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "prestamo_consumo",
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "línea de crédito",
+     "entidad": "financiera costalba",
+     "importe_eur": null,
+     "fecha_hechos": "2026-04-05",
+     "pretension": "no me cobren los 480 euros",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-02"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-02",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2007-20555#a99.3"
+    ]
+   },
+   {
+    "id": "R-08",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "herencias",
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": null,
+     "fecha_hechos": "2026-01",
+     "pretension": "entrega del saldo de la cuenta corriente sin condicionarlo al pago del préstamo",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-05"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-05",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2007-20555#a99.3"
+    ]
+   },
+   {
+    "id": "R-12",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "pagos_no_autorizados",
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": 410.0,
+     "fecha_hechos": "2026-09",
+     "pretension": "devolución del dinero",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+    "alertas": [
+     "citas_no_verificables:1"
+    ],
+    "evidencias": [
+     "BOE-A-2007-20555#a112.1",
+     "BOE-A-2007-20555#a112.2",
+     "BOE-A-2018-16036#ar.2",
+     "BOE-A-2018-16036#da-2.3",
+     "BOE-A-2018-16036#df-5.6"
+    ]
+   },
+   {
+    "id": "R-15",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "pagos_no_autorizados",
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Banco Costalba",
+     "importe_eur": 85.0,
+     "fecha_hechos": "2024-11",
+     "pretension": "reembolso",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2018-16036#df.4",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2007-20555#a99.3",
+     "BOE-A-2007-20555#a1-4.1"
+    ]
+   },
+   {
+    "id": "R-21",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "hipoteca",
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": null,
+     "fecha_hechos": "2026-10",
+     "pretension": "mantener el 2,1 % pactado y devolver lo cobrado de más",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a30.3",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2019-3814#da-7",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2007-20555#a1-4.1"
+    ]
+   },
+   {
+    "id": "R-25",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "procedimiento",
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja montealto",
+     "importe_eur": 90.0,
+     "fecha_hechos": "2026-08",
+     "pretension": "devolución de gastos",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2007-20555#a99.3",
+     "BOE-A-2007-20555#a1-4.1",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "R-28",
+    "esperado": "insuficiente",
+    "obtenido": "no_procede",
+    "tipo_esperado": "otros",
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución de dinero",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "nombre exacto del producto",
+      "importe exacto",
+      "fecha exacta de los hechos",
+      "nombre de la sucursal"
+     ]
+    },
+    "citas": [
+     "CR-09"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-09",
+     "BOE-A-2018-16036#df-5.3",
+     "CR-13",
+     "BOE-A-2018-16036#ar-5.1",
+     "BOE-A-2018-16036#df-5.1"
+    ]
+   },
+   {
+    "id": "R-32",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "procedimiento",
+    "tipo_obtenido": "procedimiento",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "caja montealto",
+     "importe_eur": null,
+     "fecha_hechos": "2026-10",
+     "pretension": "dictamen conforme a articulo 12 de la orden eco/734/2004",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2004-5290#daprimera.2",
+     "BOE-A-2004-5290#dtprimera",
+     "BOE-A-2004-5290#dfprimera",
+     "BOE-A-2004-5290#dasegunda.4",
+     "BOE-A-2004-5290#a1"
+    ]
+   }
+  ]
+ },
+ "estado": "medido"
+}

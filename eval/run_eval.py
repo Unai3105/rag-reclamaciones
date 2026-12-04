@@ -225,6 +225,7 @@ def main(argv: list[str] | None = None) -> int:
                 "estado": "medido",
                 "metricas": ev.metricas_dictamen(casos, dictamenes, por_criterio),
                 "etapas": ev.resumen_trazas(dictamenes),
+                "por_caso": ev.detalle_casos(casos, dictamenes),
             }
         estados = {res["recuperacion"]["estado"], res["dictamen"]["estado"]}
         res["estado"] = (

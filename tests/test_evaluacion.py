@@ -256,3 +256,20 @@ def test_recall_separa_criterio_y_articulo():
     assert m["n_con_articulo"] == 2
     assert m["hit@1"] == pytest.approx(2 / 3)
     assert "recall@5" not in m  # la cifra mezclada era ambigua
+
+
+def test_detalle_por_caso_registra_esperado_obtenido_y_motivo():
+    casos = [
+        {
+            "id": "R-99",
+            "esperado": {"dictamen": "procede", "campos": {"tipo": "comisiones"}},
+        }
+    ]
+    d = _dict("insuficiente", clas="cuentas", alertas=["x"])
+    det = ev.detalle_casos(casos, [d])
+    assert det[0]["id"] == "R-99"
+    assert det[0]["esperado"] == "procede"
+    assert det[0]["obtenido"] == "insuficiente"
+    assert det[0]["tipo_esperado"] == "comisiones" and det[0]["tipo_obtenido"] == "cuentas"
+    assert det[0]["motivo"] == "m" and det[0]["alertas"] == ["x"]
+    assert det[0]["citas"] == []

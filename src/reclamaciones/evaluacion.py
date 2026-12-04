@@ -153,6 +153,25 @@ def metricas_dictamen(
     }
 
 
+def detalle_casos(casos: list[dict], dictamenes: list[Dictamen]) -> list[dict]:
+    """Resultado por caso (sin el texto de la reclamación): para analizar fallos."""
+    return [
+        {
+            "id": c["id"],
+            "esperado": c["esperado"]["dictamen"],
+            "obtenido": d.dictamen,
+            "tipo_esperado": c["esperado"]["campos"].get("tipo"),
+            "tipo_obtenido": d.clasificacion,
+            "campos_obtenidos": d.campos.model_dump() if d.campos else None,
+            "citas": [x.fragment_id for x in d.citas],
+            "motivo": d.motivo,
+            "alertas": d.alertas,
+            "evidencias": [e.fragment_id for e in d.evidencias],
+        }
+        for c, d in zip(casos, dictamenes, strict=True)
+    ]
+
+
 def resumen_trazas(dictamenes: list[Dictamen]) -> dict[str, dict]:
     acc: dict[str, list[dict]] = defaultdict(list)
     for d in dictamenes:

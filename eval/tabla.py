@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDEN = ["bm25", "base", "hibrida", "hibrida_rerank"]
-REC = ("hit@1", "hit@3", "hit@5", "mrr", "recall@5")
+REC = ("hit@1", "hit@3", "hit@5", "mrr", "recall_criterio@5", "recall_articulo@5")
 DIC = (
     "clasificacion",
     "extraccion_caso_exacto",
@@ -20,7 +20,7 @@ DIC = (
     "abstencion_correcta",
 )
 CAB = [
-    "Configuración", "Estado", "hit@1", "hit@3", "hit@5", "MRR", "recall@5",
+    "Configuración", "Estado", "hit@1", "hit@3", "hit@5", "MRR", "recall crit.@5", "recall art.@5",
     "Clasificación", "Extracción", "Dictamen", "Cita", "Abstención",
 ]  # fmt: skip
 

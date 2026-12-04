@@ -9,6 +9,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from reclamaciones.metrics import hit_at_k, mrr, recall_at_k
 from reclamaciones.schemas import Campos, Dictamen
 
 DETERMINISTAS = ("hash-", "overlap", "fake")
@@ -33,6 +34,35 @@ def relevantes(caso: dict) -> set[str]:
     """Ids esperados para recuperación: artículos y criterios del caso."""
     e = caso["esperado"]
     return set(e["articulos"]) | {f"CRITERIOS#{c}" for c in e["criterios"]}
+
+
+def metricas_recuperacion(ranked: list[list[str]], casos: list[dict]) -> dict:
+    """hit@k/MRR sobre cualquier id esperado; recall@5 por separado para criterios y artículos.
+
+    `ranked[i]` son ids de artículo (`boe_id#bloque`, o `CRITERIOS#CR-xx`) ya colapsados.
+    """
+    gold = [relevantes(c) for c in casos]
+    out: dict = {
+        "n_casos": len(casos),
+        "hit@1": hit_at_k(ranked, gold, 1),
+        "hit@3": hit_at_k(ranked, gold, 3),
+        "hit@5": hit_at_k(ranked, gold, 5),
+        "mrr": mrr(ranked, gold),
+    }
+    for nombre, clave, prefijo in (
+        ("criterio", "criterios", "CRITERIOS#"),
+        ("articulo", "articulos", ""),
+    ):
+        pares = [
+            (r, {prefijo + x for x in c["esperado"][clave]})
+            for r, c in zip(ranked, casos, strict=True)
+            if c["esperado"][clave]
+        ]
+        out[f"recall_{nombre}@5"] = (
+            recall_at_k([r for r, _ in pares], [g for _, g in pares], 5) if pares else None
+        )
+        out[f"n_con_{nombre}"] = len(pares)
+    return out
 
 
 def permitidos(caso: dict, articulos_por_criterio: dict[str, set[str]]) -> set[str]:

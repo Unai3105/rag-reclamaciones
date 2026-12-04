@@ -43,6 +43,12 @@ def test_modo_degradado_sin_llm_devuelve_insuficiente_con_evidencias(settings_si
 
 
 def test_buscar_funciona_sin_modelos(settings_sin_modelos):
+    try:
+        import llama_index.embeddings.huggingface  # noqa: F401
+    except ImportError:
+        pass
+    else:
+        pytest.skip("el extra [modelos] está instalado (cargaría bge-m3 real)")
     hits = Servicio.desde_settings(settings_sin_modelos).buscar(
         "plazo máximo del expediente de reclamación", top_k=3
     )

@@ -31,7 +31,6 @@ from reclamaciones.config import get_settings  # noqa: E402
 from reclamaciones.graph import build_graph, run_graph  # noqa: E402
 from reclamaciones.ingest import ingest, leaf_nodes  # noqa: E402
 from reclamaciones.llm import FakeLLM, OllamaLLM  # noqa: E402
-from reclamaciones.metrics import hit_at_k, mrr, recall_at_k  # noqa: E402
 from reclamaciones.providers import (  # noqa: E402
     CachedEmbedder,
     CrossEncoderReranker,
@@ -121,15 +120,7 @@ def colapsar(hits) -> list[str]:
 def medir_recuperacion(retriever, casos) -> dict:
     con_ancla = [c for c in casos if ev.relevantes(c)]
     ranked = [colapsar(retriever.retrieve(c["texto"][:600], top_k=20)) for c in con_ancla]
-    gold = [ev.relevantes(c) for c in con_ancla]
-    return {
-        "n_casos": len(con_ancla),
-        "hit@1": hit_at_k(ranked, gold, 1),
-        "hit@3": hit_at_k(ranked, gold, 3),
-        "hit@5": hit_at_k(ranked, gold, 5),
-        "mrr": mrr(ranked, gold),
-        "recall@5": recall_at_k(ranked, gold, 5),
-    }
+    return ev.metricas_recuperacion(ranked, con_ancla)
 
 
 def no_disp(motivo: str) -> dict:
@@ -181,10 +172,11 @@ def main(argv: list[str] | None = None) -> int:
             )
         except Exception as e:  # noqa: BLE001 - se registra el motivo, no se sustituye
             motivo_emb = f"embeddings {embed_model} no disponibles: {type(e).__name__}: {e}"
-        try:
-            reranker = CrossEncoderReranker(s.reranker_model)
-        except Exception as e:  # noqa: BLE001
-            motivo_rr = f"reranker {s.reranker_model} no disponible: {type(e).__name__}: {e}"
+        if any(CONFIGS[n][1] for n in (CONFIGS if args.config == "todas" else [args.config])):
+            try:
+                reranker = CrossEncoderReranker(s.reranker_model)
+            except Exception as e:  # noqa: BLE001
+                motivo_rr = f"reranker {s.reranker_model} no disponible: {type(e).__name__}: {e}"
         ok, motivo_llm = ollama_disponible(url, llm_model)
         if ok:
             llm = OllamaLLM(url, llm_model, s.llm_timeout_s)

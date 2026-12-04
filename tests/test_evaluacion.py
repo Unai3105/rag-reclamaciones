@@ -205,7 +205,8 @@ def test_tabla_markdown_desde_json(tmp_path):
                 "hit@3": 0.6,
                 "hit@5": 0.7,
                 "mrr": 0.55,
-                "recall@5": 0.65,
+                "recall_criterio@5": 0.65,
+                "recall_articulo@5": 0.7,
                 "n_casos": 28,
             },
         },
@@ -223,7 +224,7 @@ def test_tabla_markdown_desde_json(tmp_path):
     md = tabla.generar([tmp_path / "2026-12-03_bm25.json", tmp_path / "2026-12-03_base.json"])
     lineas = md.splitlines()
     assert lineas[0].startswith("| Configuración |")
-    assert "| bm25 | parcial | 0.500 | 0.600 | 0.700 | 0.550 | 0.650 |" in md
+    assert "| bm25 | parcial | 0.500 | 0.600 | 0.700 | 0.550 | 0.650 | 0.700 |" in md
     assert "| base | no disponible |" in md
     assert "0.0" not in md.split("| base |")[1]  # sin cifras inventadas para lo no disponible
 
@@ -234,3 +235,24 @@ def test_tabla_rechaza_resultados_de_humo(tmp_path):
     p.write_text(json.dumps({"config": "bm25", "humo": True}), encoding="utf-8")
     with pytest.raises(ValueError, match="humo"):
         tabla.generar([p])
+
+
+def test_recall_separa_criterio_y_articulo():
+    casos = [
+        {"esperado": {"criterios": ["CR-01"], "articulos": ["B#a1", "B#a2"]}},
+        {"esperado": {"criterios": [], "articulos": ["B#a9"]}},
+        {"esperado": {"criterios": ["CR-02"], "articulos": []}},
+    ]
+    ranked = [
+        ["B#a1", "X#a1", "CRITERIOS#CR-01"],  # criterio ok; artículos 1 de 2
+        ["B#a9"],  # solo artículo, acertado
+        ["X#a1"],  # criterio fallado
+    ]
+    m = ev.metricas_recuperacion(ranked, casos)
+    assert m["n_casos"] == 3
+    assert m["recall_criterio@5"] == pytest.approx((1.0 + 0.0) / 2)
+    assert m["n_con_criterio"] == 2
+    assert m["recall_articulo@5"] == pytest.approx((0.5 + 1.0) / 2)
+    assert m["n_con_articulo"] == 2
+    assert m["hit@1"] == pytest.approx(2 / 3)
+    assert "recall@5" not in m  # la cifra mezclada era ambigua

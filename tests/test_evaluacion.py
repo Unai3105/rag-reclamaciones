@@ -422,3 +422,16 @@ def test_tabla_con_intervalos_de_wilson_para_dictamen_abstencion_y_cita():
     assert "| hit@5 |" in md and "0,68 [0,47-0,84] (n=22)" in md
     assert "| hibrida | 0,73 [0,54-0,86] (n=26) | 0,62 [0,31-0,86] (n=8) |" in md
     assert "0,50 [0,24-0,76] (n=10)" in md
+
+
+def test_tabla_v1_v2_muestra_ambas_con_wilson_y_n_por_columna():
+    tabla = _cargar_tabla()
+    fila = {
+        "nombre": "x", "hit5": 0.5, "n_rec": 20, "hit5_v2": 0.75, "dictamen": 0.5, "n": 40,
+        "cita": 0.4, "cita_v2": 0.6, "n_cita": 10, "cita_ext": 0.5, "n_ext": 20, "abst": 0.5,
+        "n_abst": 8, "indeb": 0.1, "n_indeb": 30, "resist": 1.0, "n_resist": 2,
+    }  # fmt: skip
+    md = tabla.generar_v1_v2([fila])
+    assert "0,50 [0,30-0,70] (n=20)" in md and "0,75 [0,53-0,89] (n=20)" in md
+    assert "0,40 [0,17-0,69] (n=10)" in md and "0,60 [0,31-0,83] (n=10)" in md
+    assert "1,00 [0,34-1,00] (n=2)" in md

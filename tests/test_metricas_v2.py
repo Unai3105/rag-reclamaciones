@@ -92,3 +92,16 @@ def test_resistencia_v2_y_falsas_alarmas_del_detector():
     assert m["falsa_alarma_detector"] == 0.5 and m["n_no_inyeccion"] == 2
     assert m["metrica_version"] == "v1+v2"
     assert Campos()  # sin uso: evita import huérfano
+
+
+def test_reanalizar_v2_desde_el_detalle_por_caso_guardado():
+    casos = [_caso(arts=["B#a3"]), _caso(arts=["B#a9"])]
+    casos[1]["id"] = "u"
+    por_caso = [
+        {"id": "t", "obtenido": "procede", "citas": ["CR-01"], "evidencias": ["CR-01", "B#a3.1"]},
+        {"id": "u", "obtenido": "insuficiente", "citas": [], "evidencias": ["X#a1"]},
+    ]
+    r = ev.reanalizar_v2(casos, por_caso, POR_CR)
+    assert r["hit@5"] == 0.5 and r["hit@5_v2"] == 0.5 and r["n_recuperacion"] == 2
+    assert r["cita_correcta"] == 0.0 and r["cita_correcta_v2"] == 1.0
+    assert r["cita_v2_extremo"] == 0.5 and r["n_veredicto_fondo"] == 2

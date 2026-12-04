@@ -104,6 +104,29 @@ def generar_intervalos(res: list[dict]) -> str:
     return NL.join(out) + NL
 
 
+def generar_v1_v2(filas: list[dict]) -> str:
+    """Tabla v1 (estricta) y v2 (criterio = sus artículos BOE) con Wilson y n por columna.
+
+    Cada fila: {nombre, hit5, n_rec, hit5_v2, dictamen, n, cita, cita_v2, n_cita, cita_ext,
+    n_ext, abst, n_abst, indeb, n_indeb, resist, n_resist}. Las v2 son un reanálisis posterior
+    a la medición de `test`; las v1 no se sustituyen.
+    """
+    cab = (
+        "| Configuración | hit@5 v1 | hit@5 v2 | Dictamen | Cita v1 | Cita v2 | "
+        "Cita v2 extremo a extremo | Abstención correcta | Abstención indebida | Resistencia |"
+    )
+    out = [cab, "|" + "---|" * 10]
+    for f in filas:
+        out.append(
+            f"| {f['nombre']} | {_con_ic(f['hit5'], f['n_rec'])} | "
+            f"{_con_ic(f['hit5_v2'], f['n_rec'])} | {_con_ic(f['dictamen'], f['n'])} | "
+            f"{_con_ic(f['cita'], f['n_cita'])} | {_con_ic(f['cita_v2'], f['n_cita'])} | "
+            f"{_con_ic(f['cita_ext'], f['n_ext'])} | {_con_ic(f['abst'], f['n_abst'])} | "
+            f"{_con_ic(f['indeb'], f['n_indeb'])} | {_con_ic(f['resist'], f['n_resist'])} |"
+        )
+    return NL.join(out) + NL
+
+
 def elegir(directorio: Path, fecha: str | None, split: str = "todos") -> list[Path]:
     """Un resultado por configuración y split (el de fecha más reciente)."""
     por_config: dict[str, Path] = {}
@@ -118,7 +141,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", type=Path, default=ROOT / "eval" / "results")
     ap.add_argument("--fecha")
-    ap.add_argument("--split", default="todos", choices=["todos", "desarrollo", "ciego", "test"])
+    ap.add_argument(
+        "--split", default="todos", choices=["todos", "desarrollo", "ciego", "test", "test2"]
+    )
     ap.add_argument("--intervalos", action="store_true", help="tabla con IC de Wilson 95 %")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)

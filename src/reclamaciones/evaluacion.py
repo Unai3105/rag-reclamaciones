@@ -254,6 +254,50 @@ def metricas_dictamen(
     }
 
 
+def reanalizar_v2(casos: list[dict], por_caso: list[dict], por_criterio: dict) -> dict:
+    """Recalcula hit@5 y cita (v1 y v2) desde el `por_caso` guardado de una medición anterior.
+
+    Sirve para el reanálisis post hoc de `test` (que no etiqueta CR-xx) sin volver a ejecutar el
+    sistema: solo usa las evidencias y citas ya registradas.
+    """
+    det = {d["id"]: d for d in por_caso}
+    ranked, con = [], []
+    for c in casos:
+        if not relevantes(c):
+            continue
+        vistos: list[str] = []
+        for f in det[c["id"]]["evidencias"]:
+            a = articulo_de(f)
+            if a not in vistos:
+                vistos.append(a)
+        ranked.append(vistos)
+        con.append(c)
+    rec = metricas_recuperacion(ranked, con, por_criterio) if con else {}
+    c1, c2, ext = [], [], []
+    for c in casos:
+        d = det[c["id"]]
+        emitido = d["obtenido"] != "insuficiente"
+        citados = [articulo_de(f) for f in d["citas"]]
+        ok1 = bool(citados) and all(x in permitidos(c, por_criterio) for x in citados)
+        gold = gold_v2(c, por_criterio)
+        ok2 = bool(citados) and all(_expandir(x, por_criterio) & gold for x in citados)
+        if emitido:
+            c1.append(ok1)
+            c2.append(ok2)
+        if c["esperado"]["dictamen"] != "insuficiente":
+            ext.append(emitido and d["obtenido"] == c["esperado"]["dictamen"] and ok2)
+    return {
+        "n_recuperacion": len(con),
+        "hit@5": rec.get("hit@5"),
+        "hit@5_v2": rec.get("hit@5_v2"),
+        "cita_correcta": _tasa(c1),
+        "cita_correcta_v2": _tasa(c2),
+        "n_con_dictamen_emitido": len(c1),
+        "cita_v2_extremo": _tasa(ext),
+        "n_veredicto_fondo": len(ext),
+    }
+
+
 def detalle_casos(casos: list[dict], dictamenes: list[Dictamen]) -> list[dict]:
     """Resultado por caso (sin el texto de la reclamación): para analizar fallos."""
     return [

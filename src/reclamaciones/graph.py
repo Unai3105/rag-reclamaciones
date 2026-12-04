@@ -324,7 +324,12 @@ def build_graph(
             motivo="Dictamen con citas verificadas",
             razonamiento=razon,
             citas=ok,
-            cita_hechos=str(obj.get("cita_hechos", "")),
+            # solo se devuelve si verifica contra el texto; nunca una cita sin verificar
+            cita_hechos=(
+                str(obj.get("cita_hechos", ""))
+                if hechos_verificados(str(obj.get("cita_hechos", "")), s["texto"])
+                else ""
+            ),
             evidencias=s["evidencias"],
             clasificacion=s.get("clasificacion"),
             campos=s.get("campos"),

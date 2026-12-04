@@ -6,10 +6,12 @@ Derivadas de la Orden ECC/2502/2012 (BOE-A-2012-14363), no de ningún caso:
 - art. 10.1.a y 10.4: no se tramitan reclamaciones sobre una materia pendiente de litigio
   judicial, arbitral o administrativo;
 - art. 10.2.a: tampoco las que omiten datos esenciales (no se concreta el motivo ni la
-  pretensión).
+  pretensión). Regla real: no hay pretensión, producto ni importe extraídos (los tres vacíos).
 
-Los campos son tri-estado (true/false/None = desconocido): solo un «no» o un «en curso»
-EXPLÍCITOS activan la abstención; el dato ausente nunca la provoca. Los motivos son fijos
+Los campos de las dos primeras reglas son tri-estado (true/false/None = desconocido): solo un
+«no» o un «en curso» EXPLÍCITOS las activan; ahí el dato ausente nunca provoca la abstención.
+La tercera regla es distinta: SÍ se activa por ausencia, pero solo cuando faltan a la vez
+pretensión, producto e importe (reclamación sin ningún dato concreto). Los motivos son fijos
 (sin texto libre del modelo).
 """
 

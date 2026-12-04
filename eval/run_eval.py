@@ -52,8 +52,6 @@ CASOS_TEST = ROOT / "data" / "casos_test.jsonl"
 CASOS_TEST_HASH = ROOT / "data" / "casos_test.sha256"
 CASOS_TEST2 = ROOT / "data" / "casos_test2.jsonl"
 CASOS_TEST2_HASH = ROOT / "data" / "casos_test2.sha256"
-CASOS_TEST2 = ROOT / "data" / "casos_test2.jsonl"
-CASOS_TEST2_HASH = ROOT / "data" / "casos_test2.sha256"
 HUMO = "HUMO, NO MEDICIÓN"
 
 
@@ -83,9 +81,13 @@ def dataset_para(split: str | None) -> Path:
     return DATASET
 
 
-def comprobar_remedicion(out_dir: Path, sha: str, forzar: bool) -> None:
+def comprobar_remedicion(out_dir: Path, sha: str, forzar: bool, limit: int | None = None) -> None:
     """test2 se mide una vez: se niega si ya hay un resultado test2 con el mismo hash."""
-    for f in sorted(out_dir.glob("*_test2.json")):
+    if limit is not None and not forzar:
+        raise SystemExit(
+            "remedicion: --limit sobre test2 cuenta como medición parcial; no se admite"
+        )
+    for f in sorted(out_dir.glob("*_test2*.json")):
         try:
             h = json.loads(f.read_text("utf-8"))["entorno"]["dataset"]["sha256"]
         except (OSError, ValueError, KeyError):
@@ -195,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
     casos = ev.cargar_casos(dataset_para(args.split), args.split)[: args.limit]
     if args.split == "test2" and not args.humo:
         sha = hashlib.sha256(CASOS_TEST2.read_bytes()).hexdigest()
-        comprobar_remedicion(args.out_dir, sha, args.forzar_remedicion)
+        comprobar_remedicion(args.out_dir, sha, args.forzar_remedicion, args.limit)
     criterios = yaml.safe_load((s.data_dir / "criterios.yaml").read_text("utf-8"))["criterios"]
     por_criterio = {
         c["id"]: {f"{a['boe_id']}#{a['bloque']}" for a in c["articulos_boe"]} for c in criterios

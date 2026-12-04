@@ -22,7 +22,8 @@ _PUNT = r"[,.:;!?]"
 # línea («Estimados señores:»); «Estimada entidad me han cobrado...» es cuerpo y no se toca.
 _SALUDO = re.compile(
     r"^\s*(?:"
-    r"estimad[oa]s?(?:\s+(?:se[ñn]or(?:es|a|as)?|entidad|equipo|cliente))?(?=[ \t]*(?:[,.:;!?]|\n|$))"
+    r"estimad[oa]s?(?:\s+(?:se[ñn]or(?:es|a|as)?|entidad|equipo|cliente))?"
+    r"(?=[ \t]*(?:[,.:;!?]|\n|$))"
     r"|muy\s+se[ñn]or(?:es|a|as)?(?:\s+m[ií]os?)?"
     r"|a\s+quien\s+(?:corresponda|pueda\s+interesar)"
     r"|hola|buen[oa]s(?:\s+(?:d[ií]as|tardes|noches))?"

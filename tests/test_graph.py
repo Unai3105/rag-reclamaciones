@@ -429,3 +429,11 @@ def test_cita_de_hechos_no_puede_ser_la_reclamacion_entera():
     llm = llm_ok(dictamen=_dictamen_con_hechos(texto.strip()))
     out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), texto.strip())
     assert out.abstain and out.motivo == MOTIVO_HECHOS
+
+
+def test_sin_exigir_hechos_la_api_no_devuelve_una_cita_de_hechos_no_verificada():
+    llm = llm_ok(dictamen=_dictamen_con_hechos("fragmento inventado que no está en la reclamación"))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.dictamen == "procede" and out.cita_hechos == ""
+    llm = llm_ok(dictamen=_dictamen_con_hechos(HECHOS))
+    assert run_graph(build_graph(llm, retriever()), RECLAMACION).cita_hechos == HECHOS

@@ -86,3 +86,25 @@ def test_run_eval_test2_verifica_hash_y_se_niega_a_remedir(tmp_path, monkeypatch
     with pytest.raises(SystemExit, match="remedicion"):
         re_.comprobar_remedicion(out, real, forzar=False)
     re_.comprobar_remedicion(out, real, forzar=True)  # permitido, con constancia en el JSON
+
+
+def test_remedicion_forzada_no_sobrescribe_el_resultado_previo(tmp_path):
+    res = {"config": "hibrida", "proveedores": {}}
+    p1 = ev.escribir_resultado(res, tmp_path, "2026-12-10", "test2")
+    p1.write_text('{"original": true}', "utf-8")
+    p2 = ev.escribir_resultado(res, tmp_path, "2026-12-10", "test2")
+    assert p2 != p1 and p1.read_text("utf-8") == '{"original": true}'
+    assert "test2" in p2.name
+
+
+def test_la_guarda_de_remedicion_cuenta_las_remediciones_y_rechaza_limit(tmp_path):
+    re_ = _cargar_run_eval()
+    sha = "ab" * 32
+    (tmp_path / "2026-12-10_hibrida_test2_remedicion1.json").write_text(
+        json.dumps({"entorno": {"dataset": {"sha256": sha}}}), "utf-8"
+    )
+    with pytest.raises(SystemExit, match="remedicion"):
+        re_.comprobar_remedicion(tmp_path, sha, forzar=False)
+    with pytest.raises(SystemExit, match="limit"):
+        re_.comprobar_remedicion(tmp_path / "vacio", sha, forzar=False, limit=5)
+    re_.comprobar_remedicion(tmp_path / "vacio", sha, forzar=True, limit=5)

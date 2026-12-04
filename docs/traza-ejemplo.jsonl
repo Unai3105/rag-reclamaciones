@@ -1,0 +1,6 @@
+{"ts": "2026-12-04T02:46:06+0100", "id_peticion": "49f6237e55ec", "etapa": "clasificar", "latencia_s": 2.183, "tokens_entrada": 248, "tokens_salida": 9, "intentos": 1}
+{"ts": "2026-12-04T02:46:06+0100", "id_peticion": "49f6237e55ec", "etapa": "extraer", "latencia_s": 0.8122, "tokens_entrada": 348, "tokens_salida": 90, "intentos": 1}
+{"ts": "2026-12-04T02:46:06+0100", "id_peticion": "49f6237e55ec", "etapa": "recuperar", "latencia_s": 1.3033, "n_evidencias": 5}
+{"ts": "2026-12-04T02:46:06+0100", "id_peticion": "49f6237e55ec", "etapa": "evaluar", "latencia_s": 0.3605, "tokens_entrada": 1205, "tokens_salida": 11, "intentos": 1}
+{"ts": "2026-12-04T02:46:06+0100", "id_peticion": "49f6237e55ec", "etapa": "dictamen", "latencia_s": 1.4202, "tokens_entrada": 563, "tokens_salida": 149, "intentos": 1}
+{"ts": "2026-12-04T02:46:06+0100", "id_peticion": "49f6237e55ec", "etapa": "resultado", "dictamen": "procede", "abstain": false, "motivo": "Dictamen con citas verificadas", "alertas": [], "servicio_degradado": false, "latencia_total_s": 6.0873}

@@ -1,7 +1,6 @@
 """Fachada: ingesta + recuperación + LLM + grafo, con degradación definida sin modelos."""
 
 from reclamaciones.config import Settings, get_settings
-from reclamaciones.errors import ModelUnavailable
 from reclamaciones.graph import build_graph, run_graph
 from reclamaciones.ingest import ingest, leaf_nodes
 from reclamaciones.llm import LLM, make_llm
@@ -24,13 +23,13 @@ class Servicio:
         try:
             embedder = make_embedder(s)
             mode = "hybrid"
-        except ModelUnavailable:
+        except Exception:  # noqa: BLE001 - extra sin instalar, modelo sin descargar o sin red
             embedder, mode = None, "bm25"
             alertas.append("recuperacion_solo_bm25")  # embeddings reales no disponibles
         reranker = None
         try:
             reranker = make_reranker(s)
-        except ModelUnavailable:
+        except Exception:  # noqa: BLE001
             alertas.append("reranker_no_disponible")
         if embedder is None:  # el modo bm25 no usa el embedder; se pasa uno nulo
             from reclamaciones.providers import HashEmbedder
@@ -40,6 +39,10 @@ class Servicio:
             leaves, embedder, reranker=reranker, mode=mode, candidate_k=s.candidate_k
         )
         return cls(retriever, make_llm(s), s.top_k, alertas)
+
+    def llm_disponible(self) -> bool:
+        ping = getattr(self.llm, "disponible", None)
+        return True if ping is None else bool(ping())
 
     def buscar(self, consulta: str, top_k: int | None = None) -> list[Hit]:
         return self.retriever.retrieve(consulta, top_k=top_k or self.top_k)

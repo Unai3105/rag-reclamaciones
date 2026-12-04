@@ -62,6 +62,16 @@ class OllamaLLM:
             latency_s=time.perf_counter() - t0,
         )
 
+    def disponible(self) -> bool:
+        """Ollama responde y el modelo configurado está descargado (sin generar texto)."""
+        try:
+            r = self._client.get(f"{self.url}/api/tags", timeout=3.0)
+            r.raise_for_status()
+            nombres = {m.get("name", "") for m in r.json().get("models", [])}
+        except (httpx.HTTPError, ValueError):
+            return False
+        return self.model in nombres or f"{self.model}:latest" in nombres
+
     def _post(self, body: dict) -> dict:
         """POST con reintentos acotados (1 + `reintentos`) solo para fallos transitorios."""
         for intento in range(self.reintentos + 1):

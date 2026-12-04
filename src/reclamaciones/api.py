@@ -73,8 +73,10 @@ def create_app(servicio: Any | None = None, trace_path: Path | None = None) -> F
     @app.get("/salud")
     def salud() -> dict[str, Any]:
         srv = estado["servicio"]
+        llm_ok = srv.llm_disponible()
         return {
-            "estado": "ok" if not srv.alertas else "degradado",
+            "estado": "ok" if llm_ok and not srv.alertas else "degradado",
+            "llm_disponible": llm_ok,
             "recuperacion": srv.retriever.mode,
             "llm": srv.llm.name,
             "alertas": srv.alertas,

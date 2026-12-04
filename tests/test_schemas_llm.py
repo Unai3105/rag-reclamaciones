@@ -147,3 +147,19 @@ def test_campos_acepta_datos_faltantes_null_del_modelo():
     from reclamaciones.schemas import Campos
 
     assert Campos.model_validate({"datos_faltantes": None}).datos_faltantes == []
+
+
+def test_ollama_disponible_comprueba_el_modelo_sin_generar():
+    def handler(req: httpx.Request) -> httpx.Response:
+        assert req.url.path == "/api/tags"
+        return httpx.Response(200, json={"models": [{"name": "m:latest"}]})
+
+    cliente = httpx.Client(transport=httpx.MockTransport(handler))
+    assert OllamaLLM("http://x", "m", client=cliente).disponible() is True
+    assert OllamaLLM("http://x", "otro", client=cliente).disponible() is False
+
+    def caido(req):
+        raise httpx.ConnectError("x")
+
+    c2 = httpx.Client(transport=httpx.MockTransport(caido))
+    assert OllamaLLM("http://x", "m", client=c2).disponible() is False

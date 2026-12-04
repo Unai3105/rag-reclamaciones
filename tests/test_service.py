@@ -53,3 +53,30 @@ def test_buscar_funciona_sin_modelos(settings_sin_modelos):
         "plazo máximo del expediente de reclamación", top_k=3
     )
     assert len(hits) == 3
+
+
+def test_fallo_cualquiera_al_cargar_embeddings_degrada_a_bm25(settings_sin_modelos, monkeypatch):
+    import reclamaciones.service as svc
+
+    def roto(_s):
+        raise OSError("sin red: no se pudo descargar el modelo")
+
+    monkeypatch.setattr(svc, "make_embedder", roto)
+    srv = Servicio.desde_settings(settings_sin_modelos)
+    assert "recuperacion_solo_bm25" in srv.alertas
+    assert srv.retriever.mode == "bm25"
+
+
+def test_fallo_cualquiera_al_cargar_reranker_se_avisa(settings_sin_modelos, monkeypatch):
+    import reclamaciones.service as svc
+
+    def roto(_s):
+        raise RuntimeError("CUDA out of memory")
+
+    monkeypatch.setattr(
+        svc,
+        "make_embedder",
+        lambda s: __import__("reclamaciones.providers", fromlist=["x"]).HashEmbedder(),
+    )
+    monkeypatch.setattr(svc, "make_reranker", roto)
+    assert "reranker_no_disponible" in Servicio.desde_settings(settings_sin_modelos).alertas

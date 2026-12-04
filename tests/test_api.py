@@ -11,6 +11,9 @@ class ServicioFalso:
     llm = type("L", (), {"name": "fake"})()
     retriever = type("R", (), {"mode": "bm25"})()
 
+    def llm_disponible(self) -> bool:
+        return True
+
     def dictaminar(self, reclamacion: str) -> Dictamen:
         return Dictamen(
             dictamen="procede",
@@ -63,3 +66,23 @@ def test_traza_jsonl_una_linea_por_etapa_con_mismo_id_de_peticion(tmp_path):
     assert lineas[0]["latencia_s"] == 0.5
     assert lineas[-1]["dictamen"] == "procede"
     assert "texto de prueba" not in traza.read_text("utf-8")  # la reclamación no se registra
+
+
+def test_salud_refleja_ollama_caido_como_degradado(tmp_path):
+    class SinLLM(ServicioFalso):
+        def llm_disponible(self) -> bool:
+            return False
+
+    c = TestClient(create_app(servicio=SinLLM(), trace_path=tmp_path / "t.jsonl"))
+    r = c.get("/salud").json()
+    assert r["estado"] == "degradado"
+    assert r["llm_disponible"] is False
+
+
+def test_salud_ok_si_llm_responde(tmp_path):
+    class ConLLM(ServicioFalso):
+        def llm_disponible(self) -> bool:
+            return True
+
+    c = TestClient(create_app(servicio=ConLLM(), trace_path=tmp_path / "t.jsonl"))
+    assert c.get("/salud").json()["estado"] == "ok"

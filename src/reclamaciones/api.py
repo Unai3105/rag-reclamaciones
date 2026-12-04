@@ -20,7 +20,6 @@ from pydantic import BaseModel, Field
 from reclamaciones.config import get_settings
 from reclamaciones.schemas import Dictamen
 
-
 STATIC = Path(__file__).parent / "static"
 # Ejemplos de la interfaz: (id del conjunto sintético, tipo, título). Todos ficticios.
 EJEMPLOS = (

@@ -34,6 +34,7 @@ class Estado(TypedDict, total=False):
     citas_ok: list[Cita]
     resultado: Dictamen
     motivo_abstencion: str
+    razonamiento_modelo: str
     llm_ok: bool
     alertas: Annotated[list[str], operator.add]
     trazas: Annotated[list[dict], operator.add]
@@ -41,6 +42,16 @@ class Estado(TypedDict, total=False):
 
 class RespuestaInvalida(ValueError):
     pass
+
+
+class _Evaluacion(BaseModel):
+    relevantes: list[str]
+
+
+class _BorradorDictamen(BaseModel):
+    dictamen: str
+    razonamiento: str = ""
+    citas: list[Cita] = []
 
 
 def _norm(s: str) -> str:
@@ -172,14 +183,11 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             f"{prompts.fragmentos_block(evid, 600)}"
         )
         try:
-            obj, tr = _llamar_json(llm, "evaluar", prompts.SYS_EVALUAR, user)
+            obj, tr = _llamar_json(llm, "evaluar", prompts.SYS_EVALUAR, user, _Evaluacion)
         except LLMUnavailable:
             return {"llm_ok": False}
         except RespuestaInvalida:
-            return {
-                "relevantes": [e.fragment_id for e in evid],
-                "alertas": ["evaluacion_no_valida"],
-            }
+            return {"relevantes": [], "alertas": ["evaluacion_no_valida"]}
         validos = {e.fragment_id for e in evid}
         rel = [i for i in obj.get("relevantes", []) if i in validos]
         return {"relevantes": rel, "trazas": [tr]}
@@ -192,7 +200,7 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             f"Campos extraídos: {campos}\n\nFragmentos:\n{prompts.fragmentos_block(evid)}"
         )
         try:
-            obj, tr = _llamar_json(llm, "dictamen", prompts.SYS_DICTAMEN, user)
+            obj, tr = _llamar_json(llm, "dictamen", prompts.SYS_DICTAMEN, user, _BorradorDictamen)
         except LLMUnavailable:
             return {"llm_ok": False}
         except RespuestaInvalida:
@@ -202,9 +210,11 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
         if veredicto not in ("procede", "no_procede", "insuficiente"):
             return {"trazas": [tr], "motivo_abstencion": "Veredicto del modelo no válido"}
         if veredicto == "insuficiente":
+            # motivo fijo: el razonamiento libre del modelo no va a motivo ni a las trazas
             return {
                 "trazas": [tr],
-                "motivo_abstencion": razon or "El modelo considera que no hay base",
+                "razonamiento_modelo": razon,
+                "motivo_abstencion": "El modelo considera que no hay base suficiente",
             }
         ok, mal = verificar_citas(obj.get("citas", []), evid)
         if not ok:
@@ -239,6 +249,7 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             dictamen="insuficiente",
             abstain=True,
             motivo=motivo,
+            razonamiento=s.get("razonamiento_modelo", ""),
             evidencias=s.get("evidencias", []),
             clasificacion=s.get("clasificacion"),
             campos=s.get("campos"),

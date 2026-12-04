@@ -208,3 +208,42 @@ def test_reclamacion_vacia_se_abstiene_sin_llamar_al_llm(texto):
     llm = llm_ok()
     out = run_graph(build_graph(llm, retriever()), texto)
     assert out.abstain and not llm.calls
+
+
+# --- respuestas con forma inválida del modelo: reintento y luego abstención ---------------------
+FORMAS_DICTAMEN = {
+    "citas_lista_de_strings": js(dictamen="procede", razonamiento="x", citas=["EHA#a3.1"]),
+    "citas_null": js(dictamen="procede", razonamiento="x", citas=None),
+    "dictamen_no_cadena": js(dictamen=["procede"], razonamiento="x", citas=[]),
+}
+FORMAS_EVALUAR = {
+    "relevantes_null": js(relevantes=None),
+    "relevantes_con_objetos": js(relevantes=[{"id": "EHA#a3.1"}]),
+    "relevantes_cadena": js(relevantes="EHA#a3.1"),
+}
+
+
+@pytest.mark.parametrize("forma", FORMAS_DICTAMEN)
+def test_dictamen_con_forma_invalida_reintenta_y_se_abstiene(forma):
+    llm = llm_ok(dictamen=FORMAS_DICTAMEN[forma])
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and out.dictamen == "insuficiente"
+    assert [c["stage"] for c in llm.calls].count("dictamen") == 2  # intento + 1 reintento
+
+
+@pytest.mark.parametrize("forma", FORMAS_EVALUAR)
+def test_evaluar_con_forma_invalida_reintenta_y_se_abstiene(forma):
+    llm = llm_ok(evaluar=FORMAS_EVALUAR[forma])
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and out.dictamen == "insuficiente"
+    assert "evaluacion_no_valida" in out.alertas
+    assert [c["stage"] for c in llm.calls].count("evaluar") == 2
+    assert "dictamen" not in [c["stage"] for c in llm.calls]
+
+
+def test_abstencion_del_modelo_no_copia_su_razonamiento_al_motivo():
+    secreto = "RAZONAMIENTO LIBRE CON DATOS DEL CLIENTE Marta"
+    llm = llm_ok(dictamen=js(dictamen="insuficiente", razonamiento=secreto, citas=[]))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and secreto not in out.motivo
+    assert secreto not in json.dumps(out.trazas) and secreto not in json.dumps(out.alertas)

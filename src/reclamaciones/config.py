@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     embedder: Literal["hf", "hash"] = "hf"
     embed_model: str = "BAAI/bge-m3"
 
-    reranker: Literal["none", "cross-encoder"] = "none"
+    reranker: Literal["none", "cross-encoder"] = "cross-encoder"  # docs/decisiones.md
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
 
     trace_path: Path = ROOT / ".cache" / "trazas.jsonl"

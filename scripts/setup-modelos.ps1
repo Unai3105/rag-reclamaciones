@@ -2,7 +2,7 @@
 #   1) Ollama (winget) + qwen2.5:7b-instruct
 #   2) extra [modelos]: sentence-transformers + embeddings HuggingFace
 #   3) pre-descarga BAAI/bge-m3 (embeddings) y BAAI/bge-reranker-v2-m3 (reranker)
-# Después: $env:RECL_EMBEDDER="hf"; $env:RECL_RERANKER="cross-encoder" (opcional).
+# Después: $env:RECL_EMBEDDER="hf"; $env:RECL_RERANKER="cross-encoder" (por defecto; "none" lo desactiva).
 $ErrorActionPreference = "Stop"
 $raiz = Split-Path $PSScriptRoot -Parent
 $py = Join-Path $raiz ".venv\Scripts\python.exe"

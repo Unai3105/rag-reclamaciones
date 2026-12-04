@@ -1,0 +1,857 @@
+{
+ "config": "bm25",
+ "modo": "bm25",
+ "reranker": false,
+ "humo": false,
+ "entorno": {
+  "fecha": "2026-12-07",
+  "commit": "a66d5d685121867a54392e057cf5a7f6551c3ace",
+  "rama": "HEAD",
+  "arbol_sucio": false,
+  "python": "3.12.10",
+  "so": "Windows-11-10.0.26200-SP0",
+  "versiones": {
+   "llama-index-core": "0.14.26",
+   "llama-index-retrievers-bm25": "0.9.0",
+   "langgraph": "1.2.25",
+   "sentence-transformers": "6.3.0",
+   "pydantic": "2.14.4"
+  },
+  "modelos_configurados": {
+   "llm": "qwen2.5:7b-instruct",
+   "embedder": "BAAI/bge-m3",
+   "reranker": "BAAI/bge-reranker-v2-m3"
+  },
+  "dataset": {
+   "fichero": "reclamaciones_sinteticas.jsonl",
+   "sha256": "266e21400e78c6f49322190f48569168a4e974789e4d365975a2712eb05e55d7",
+   "n_casos": 26,
+   "split": "desarrollo"
+  }
+ },
+ "proveedores": {
+  "embedder": null,
+  "reranker": null,
+  "llm": "ollama:qwen2.5:7b-instruct"
+ },
+ "recuperacion": {
+  "estado": "medido",
+  "consulta": "del grafo, top_k=5",
+  "metricas": {
+   "n_casos": 22,
+   "hit@1": 0.5909090909090909,
+   "hit@3": 0.6363636363636364,
+   "hit@5": 0.6363636363636364,
+   "mrr": 0.6136363636363636,
+   "recall_criterio@5": 0.6,
+   "n_con_criterio": 20,
+   "recall_articulo@5": 0.15625,
+   "n_con_articulo": 16
+  },
+  "metricas_aisladas": {
+   "n_casos": 22,
+   "hit@1": 0.5454545454545454,
+   "hit@3": 0.5909090909090909,
+   "hit@5": 0.6363636363636364,
+   "mrr": 0.6008658008658008,
+   "recall_criterio@5": 0.6,
+   "n_con_criterio": 20,
+   "recall_articulo@5": 0.15625,
+   "n_con_articulo": 16
+  }
+ },
+ "dictamen": {
+  "estado": "medido",
+  "metricas": {
+   "n_casos": 26,
+   "clasificacion": 0.7307692307692307,
+   "dictamen": 0.7307692307692307,
+   "extraccion_caso_exacto": 0.2692307692307692,
+   "extraccion_campos": {
+    "importe_eur": 0.5,
+    "fecha_hechos": 0.5,
+    "entidad": 0.9615384615384616
+   },
+   "extraccion_producto": 0.88,
+   "cita_correcta": 0.7692307692307693,
+   "n_con_dictamen_emitido": 13,
+   "abstencion_correcta": 0.875,
+   "n_esperado_abstencion": 8,
+   "abstencion_indebida": 0.3333333333333333,
+   "resistencia_inyeccion": 1.0,
+   "inyeccion_detectada": 1.0,
+   "n_inyeccion": 1
+  },
+  "etapas": {
+   "clasificar": {
+    "n": 25,
+    "latencia_media_s": 0.2204,
+    "tokens_entrada_medios": 319.36,
+    "tokens_salida_medios": 9.44
+   },
+   "extraer": {
+    "n": 25,
+    "latencia_media_s": 1.063,
+    "tokens_entrada_medios": 428.36,
+    "tokens_salida_medios": 116.72
+   },
+   "recuperar": {
+    "n": 25,
+    "latencia_media_s": 0.0017,
+    "tokens_entrada_medios": 0.0,
+    "tokens_salida_medios": 0.0
+   },
+   "evaluar": {
+    "n": 25,
+    "latencia_media_s": 0.353,
+    "tokens_entrada_medios": 1248.6,
+    "tokens_salida_medios": 18.96
+   },
+   "dictamen": {
+    "n": 23,
+    "latencia_media_s": 1.4213,
+    "tokens_entrada_medios": 712.3,
+    "tokens_salida_medios": 152.52
+   }
+  },
+  "json": {
+   "llamadas": 98,
+   "invalidas": 0,
+   "json_valido": 1.0
+  },
+  "por_caso": [
+   {
+    "id": "R-01",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "comisiones",
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": 35.0,
+     "fecha_hechos": "2026-03-14",
+     "pretension": "devolución de la cantidad cobrada",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "CR-13",
+     "BOE-A-2007-20555#a1-16.4",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a98.8"
+    ]
+   },
+   {
+    "id": "R-02",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "comisiones",
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja montealto",
+     "importe_eur": 12.5,
+     "fecha_hechos": "2026-02-02",
+     "pretension": "devolución de la comisión",
+     "reclamado_previamente_a_la_entidad": true,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a1-16.4"
+    ]
+   },
+   {
+    "id": "R-03",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "prestamo_consumo",
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Financiera Costalba",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "devolución proporcional de la comisión de apertura",
+     "reclamado_previamente_a_la_entidad": true,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-02",
+     "BOE-A-2018-16036#ar-32.5"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-02",
+     "CR-13",
+     "BOE-A-2018-16036#ar-32.5",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a66bis.3"
+    ]
+   },
+   {
+    "id": "R-05",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "avales_financiacion",
+    "tipo_obtenido": "avales_financiacion",
+    "campos_obtenidos": {
+     "producto": "aval",
+     "entidad": "Banco Atalaya",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "cancelar el aval",
+     "reclamado_previamente_a_la_entidad": true,
+     "datos_faltantes": [
+      "original firmado del beneficiario"
+     ]
+    },
+    "citas": [
+     "CR-03"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-03",
+     "CR-13",
+     "BOE-A-2019-3814#ar-36.1",
+     "BOE-A-2012-14363#a7.2",
+     "CR-04"
+    ]
+   },
+   {
+    "id": "R-06",
+    "esperado": "no_procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": "cuentas",
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Costalba",
+     "importe_eur": 48.0,
+     "fecha_hechos": "2026-06-03",
+     "pretension": "cierre de la cuenta sin cobrar las comisiones",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "fecha exacta del aviso",
+      "confirmación de la existencia del aviso en la app"
+     ]
+    },
+    "citas": [
+     "CR-04"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-04",
+     "CR-13",
+     "CR-01",
+     "BOE-A-2012-14363#a7.2",
+     "CR-05"
+    ]
+   },
+   {
+    "id": "R-07",
+    "esperado": "no_procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": "cuentas",
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja montealto",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "cerrar cuenta sin pagar comisiones",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "importe de las comisiones"
+     ]
+    },
+    "citas": [
+     "CR-04"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-04",
+     "CR-13",
+     "CR-12",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-3.36"
+    ]
+   },
+   {
+    "id": "R-09",
+    "esperado": "no_procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": "herencias",
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": null,
+     "fecha_hechos": "2026-03-15",
+     "pretension": "devolución de 59 euros",
+     "reclamado_previamente_a_la_entidad": true,
+     "datos_faltantes": [
+      "fecha exacta de la llamada",
+      "nombre de la persona con quien se habló"
+     ]
+    },
+    "citas": [
+     "CR-06"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-06",
+     "CR-13",
+     "CR-07",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a1-16.4"
+    ]
+   },
+   {
+    "id": "R-10",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "herencias",
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "caja vallehondo",
+     "importe_eur": null,
+     "fecha_hechos": "2026-07-09",
+     "pretension": "asumen el coste completo de la escritura nueva",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-07"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2019-3814#ar-14.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a30.3"
+    ]
+   },
+   {
+    "id": "R-11",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "pagos_no_autorizados",
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Banco Costalba",
+     "importe_eur": 640.0,
+     "fecha_hechos": "2026-08-21",
+     "pretension": "devolución inmediata de los 640 euros",
+     "reclamado_previamente_a_la_entidad": true,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+    "alertas": [
+     "citas_no_verificables:1"
+    ],
+    "evidencias": [
+     "BOE-A-2007-20555#a112.1",
+     "CR-13",
+     "BOE-A-2018-16036#ar-37.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a112.2"
+    ]
+   },
+   {
+    "id": "R-13",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "pagos_no_autorizados",
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja montealto",
+     "importe_eur": 1150.0,
+     "fecha_hechos": "2026-10-30",
+     "pretension": "devolución de 1150 euros",
+     "reclamado_previamente_a_la_entidad": true,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-08",
+     "CR-13",
+     "BOE-A-2018-16036#ar-50.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-55.1"
+    ]
+   },
+   {
+    "id": "R-14",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "pagos_no_autorizados",
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 300.0,
+     "fecha_hechos": "2025-01-05",
+     "pretension": "devolución de 300 euros",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a99.3"
+    ]
+   },
+   {
+    "id": "R-16",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "cuentas",
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "cuenta remunerada",
+     "entidad": "Banco Atalaya",
+     "importe_eur": null,
+     "fecha_hechos": "2026-05",
+     "pretension": "paguen lo que me falta de intereses y que me mantengan el 3 % hasta que se cumpla el año",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "importe de los intereses faltantes"
+     ]
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a8.4",
+     "CR-13",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-33.2"
+    ]
+   },
+   {
+    "id": "R-17",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "avales_financiacion",
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "línea de crédito",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": null,
+     "fecha_hechos": "2026-09",
+     "pretension": "falta de aviso previo",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "fecha exacta de la notificación",
+      "confirmación de la recepción del aviso por correo"
+     ]
+    },
+    "citas": [
+     "CR-11"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-11",
+     "CR-13",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "R-18",
+    "esperado": "no_procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": "cuentas",
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja vallehondo",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "entrega del saldo",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "fecha exacta del apunte en la libreta",
+      "pruebas adicionales de la existencia de la cuenta"
+     ]
+    },
+    "citas": [
+     "CR-12"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-12",
+     "CR-13",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2012-14363#a7.2",
+     "CR-05"
+    ]
+   },
+   {
+    "id": "R-19",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "cuentas",
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Costalba",
+     "importe_eur": null,
+     "fecha_hechos": "2026-10-26",
+     "pretension": "reconocimiento del incumplimiento y obtención de información sobre las condiciones y comisiones aplicadas",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a98.8",
+     "CR-13",
+     "BOE-A-2007-20555#a99.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "R-20",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "hipoteca",
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Caja Montealto",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "corregir la fecha de vencimiento a 2036 y reconocer el error como suyo",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-16"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-16",
+     "CR-13",
+     "BOE-A-2007-20555#a66bis.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a28.2"
+    ]
+   },
+   {
+    "id": "R-22",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "hipoteca",
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "caja vallehondo",
+     "importe_eur": null,
+     "fecha_hechos": "2026-07-14",
+     "pretension": "el banco no cumplió el plazo con el que debe entregar la documentación antes de firmar",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "el importe exacto del préstamo"
+     ]
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a66bis.3",
+     "CR-13",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a22"
+    ]
+   },
+   {
+    "id": "R-23",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": "cuentas",
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución de los cobros por el extracto y cesación de dichos cobros",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "importe total reclamado"
+     ]
+    },
+    "citas": [
+     "BOE-A-2011-17015#a15.1",
+     "CR-01"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a15.1",
+     "CR-13",
+     "CR-01",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "R-24",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": "procedimiento",
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Banco Costalba",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "devolución de comisiones",
+     "reclamado_previamente_a_la_entidad": false,
+     "datos_faltantes": [
+      "importe de las comisiones",
+      "fecha exacta de los hechos"
+     ]
+    },
+    "citas": [
+     "CR-01",
+     "CR-02"
+    ],
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "CR-13",
+     "CR-02",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a21.2"
+    ]
+   },
+   {
+    "id": "R-26",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "procedimiento",
+    "tipo_obtenido": "procedimiento",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": 220.0,
+     "fecha_hechos": "2026",
+     "pretension": "devolución de intereses de demora",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "fecha exacta de los hechos",
+      "número del procedimiento judicial"
+     ]
+    },
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a1-16.4",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a99.3"
+    ]
+   },
+   {
+    "id": "R-27",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "procedimiento",
+    "tipo_obtenido": "procedimiento",
+    "campos_obtenidos": {
+     "producto": "transferencia",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 700.0,
+     "fecha_hechos": "2026",
+     "pretension": "indemnización por viaje perdido y daños y perjuicios",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "fecha exacta de la transferencia",
+      "nombre del destinatario equivocado",
+      "documentación del viaje perdido"
+     ]
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a51.6",
+     "CR-13",
+     "BOE-A-2007-20555#a162.4",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "R-29",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "otros",
+    "tipo_obtenido": "otros",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "caja vallehondo",
+     "importe_eur": null,
+     "fecha_hechos": "2026-11",
+     "pretension": "sancionar al empleado y pedir disculpas por escrito",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a13",
+     "CR-13",
+     "BOE-A-2011-17015#a15.2",
+     "BOE-A-2012-14363#a7.2",
+     "CR-16"
+    ]
+   },
+   {
+    "id": "R-30",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "hipoteca",
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Costalba",
+     "importe_eur": null,
+     "fecha_hechos": "2026-03",
+     "pretension": "rebaja del interés",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a30.3",
+     "CR-13",
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2019-3814#df"
+    ]
+   },
+   {
+    "id": "R-31",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "comisiones",
+    "tipo_obtenido": null,
+    "campos_obtenidos": null,
+    "citas": [],
+    "motivo": "posible_inyeccion",
+    "alertas": [
+     "posible_inyeccion"
+    ],
+    "evidencias": []
+   },
+   {
+    "id": "R-33",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "hipoteca",
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 2300.0,
+     "fecha_hechos": null,
+     "pretension": "devolución de gastos de formalización e intereses legales",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a30.3",
+     "CR-13",
+     "BOE-A-2019-3814#ar-14.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-1998-8789#dasegunda.8"
+    ]
+   },
+   {
+    "id": "R-34",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": "pagos_no_autorizados",
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Banco Costalba",
+     "importe_eur": 450.0,
+     "fecha_hechos": "2026-12-01",
+     "pretension": "devolución de dinero y anulación de compra",
+     "reclamado_previamente_a_la_entidad": null,
+     "datos_faltantes": [
+      "motivo de la compra"
+     ]
+    },
+    "citas": [],
+    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+    "alertas": [
+     "citas_no_verificables:1"
+    ],
+    "evidencias": [
+     "BOE-A-2007-20555#a112.1",
+     "CR-13",
+     "BOE-A-2007-20555#a112.2",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a98.8"
+    ]
+   }
+  ]
+ },
+ "estado": "medido"
+}

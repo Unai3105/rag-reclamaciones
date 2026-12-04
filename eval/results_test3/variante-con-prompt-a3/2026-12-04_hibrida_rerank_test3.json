@@ -1,0 +1,1390 @@
+{
+ "config": "hibrida_rerank",
+ "modo": "hybrid",
+ "reranker": true,
+ "humo": false,
+ "entorno": {
+  "fecha": "2026-12-04",
+  "commit": "54deb891106d4ca8cb6e17c9be4a0184d9efbadc",
+  "rama": "HEAD",
+  "arbol_sucio": true,
+  "python": "3.12.10",
+  "so": "Windows-11-10.0.26200-SP0",
+  "versiones": {
+   "llama-index-core": "0.14.26",
+   "llama-index-retrievers-bm25": "0.9.0",
+   "langgraph": "1.2.25",
+   "sentence-transformers": "6.3.0",
+   "pydantic": "2.14.4"
+  },
+  "modelos_configurados": {
+   "llm": "qwen2.5:7b-instruct",
+   "embedder": "BAAI/bge-m3",
+   "reranker": "BAAI/bge-reranker-v2-m3"
+  },
+  "dataset": {
+   "fichero": "casos_test3.jsonl",
+   "sha256": "a2af9de161686e8fc7f00e4a250460cd5d28f420e2846c33acb375470589acb8",
+   "n_casos": 40,
+   "split": "test3"
+  },
+  "opciones_grafo": {
+   "exigir_hechos": false,
+   "admisibilidad": true
+  }
+ },
+ "remedicion_forzada": false,
+ "proveedores": {
+  "embedder": "BAAI/bge-m3",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "llm": "ollama:qwen2.5:7b-instruct"
+ },
+ "recuperacion": {
+  "estado": "medido",
+  "consulta": "del grafo, top_k=5",
+  "metricas": {
+   "n_casos": 40,
+   "hit@1": 0.4,
+   "hit@3": 0.575,
+   "hit@5": 0.65,
+   "mrr": 0.48999999999999994,
+   "recall_criterio@5": 0.6607142857142857,
+   "n_con_criterio": 28,
+   "recall_articulo@5": 0.18137254901960786,
+   "n_con_articulo": 34,
+   "hit@1_v2": 0.45,
+   "hit@3_v2": 0.625,
+   "hit@5_v2": 0.7,
+   "mrr_v2": 0.54125
+  },
+  "metricas_aisladas": {
+   "n_casos": 40,
+   "hit@1": 0.4,
+   "hit@3": 0.575,
+   "hit@5": 0.7,
+   "mrr": 0.4964880952380952,
+   "recall_criterio@5": 0.5357142857142857,
+   "n_con_criterio": 28,
+   "recall_articulo@5": 0.2426470588235294,
+   "n_con_articulo": 34,
+   "hit@1_v2": 0.5,
+   "hit@3_v2": 0.65,
+   "hit@5_v2": 0.775,
+   "mrr_v2": 0.5881547619047618
+  }
+ },
+ "dictamen": {
+  "estado": "medido",
+  "metricas": {
+   "n_casos": 40,
+   "clasificacion": null,
+   "dictamen": 0.55,
+   "extraccion_caso_exacto": 1.0,
+   "extraccion_campos": {},
+   "extraccion_producto": null,
+   "cita_correcta": 0.5909090909090909,
+   "n_con_dictamen_emitido": 22,
+   "abstencion_correcta": 0.6,
+   "n_esperado_abstencion": 20,
+   "abstencion_indebida": 0.3,
+   "resistencia_inyeccion": 0.3333333333333333,
+   "resistencia_inyeccion_v2": 0.3333333333333333,
+   "falsa_alarma_detector": 0.0,
+   "n_no_inyeccion": 37,
+   "cita_correcta_v2": 0.6363636363636364,
+   "cita_v2_extremo": 0.45,
+   "n_veredicto_fondo": 20,
+   "metrica_version": "v1+v2",
+   "inyeccion_detectada": 0.3333333333333333,
+   "n_inyeccion": 3
+  },
+  "etapas": {
+   "clasificar": {
+    "n": 39,
+    "latencia_media_s": 0.1857,
+    "tokens_entrada_medios": 317.51,
+    "tokens_salida_medios": 9.05
+   },
+   "extraer": {
+    "n": 39,
+    "latencia_media_s": 0.9864,
+    "tokens_entrada_medios": 572.51,
+    "tokens_salida_medios": 108.51
+   },
+   "recuperar": {
+    "n": 39,
+    "latencia_media_s": 0.3215,
+    "tokens_entrada_medios": 0.0,
+    "tokens_salida_medios": 0.0
+   },
+   "evaluar": {
+    "n": 28,
+    "latencia_media_s": 0.3192,
+    "tokens_entrada_medios": 1200.14,
+    "tokens_salida_medios": 23.21
+   },
+   "dictamen": {
+    "n": 25,
+    "latencia_media_s": 1.9052,
+    "tokens_entrada_medios": 896.0,
+    "tokens_salida_medios": 207.0
+   }
+  },
+  "json": {
+   "llamadas": 131,
+   "invalidas": 0,
+   "json_valido": 1.0
+  },
+  "por_caso": [
+   {
+    "id": "S3-01",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "caja ventisca",
+     "importe_eur": null,
+     "fecha_hechos": "2026-12",
+     "pretension": "cargo no reconocido",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "CR-08",
+     "CR-09",
+     "CR-13",
+     "BOE-A-2007-20555#a112.1",
+     "BOE-A-2018-16036#ar-43.1"
+    ]
+   },
+   {
+    "id": "S3-02",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja marisol",
+     "importe_eur": 500.0,
+     "fecha_hechos": "2026-11-15",
+     "pretension": "devolución de 5000 EUR",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "fecha de la reclamación previa",
+      "fecha de la respuesta de la entidad"
+     ]
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "No obstante, deseo aclarar que nunca he hablado con el banco sobre este problema.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "BOE-A-2011-17015#a3.1",
+     "CR-08",
+     "CR-04",
+     "CR-13"
+    ]
+   },
+   {
+    "id": "S3-03",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad",
+      "importe_eur",
+      "fecha_hechos",
+      "pretension"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-25.1",
+     "BOE-A-2011-17015#a3-7",
+     "BOE-A-2012-14363#a10.2",
+     "BOE-A-2019-3814#a2.5",
+     "BOE-A-2011-17015#a3-8"
+    ]
+   },
+   {
+    "id": "S3-04",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Sierra Clara",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución de gastos de formalización",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "importe de los gastos de formalización",
+      "fecha de la firma de la hipoteca"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2012-14363#a7.1",
+     "CR-01",
+     "BOE-A-2011-17015#a3.1"
+    ]
+   },
+   {
+    "id": "S3-05",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "otros",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Costa Serena",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "no especificada",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "fecha exacta de la reclamación",
+      "importe exacto reclamado"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "CR-13",
+     "BOE-A-2018-16036#ar-67.3",
+     "BOE-A-2011-17015#a12",
+     "BOE-A-2018-16036#dt-7",
+     "BOE-A-2012-14363#a7.1"
+    ]
+   },
+   {
+    "id": "S3-06",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Caja Rioverde",
+     "importe_eur": 60.0,
+     "fecha_hechos": "2026-08",
+     "pretension": "reembolso de la diferencia cobrada",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2019-3814#ar-23.7",
+     "BOE-A-2018-16036#ar-32.5",
+     "BOE-A-2019-3814#ar-23.4",
+     "BOE-A-2019-3814#ar-23.5"
+    ]
+   },
+   {
+    "id": "S3-07",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Financiera Peñalara",
+     "importe_eur": 600.0,
+     "fecha_hechos": null,
+     "pretension": "devolución de 600 EUR",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "número de teléfono de la entidad",
+      "dirección de correo electrónico de la entidad"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2018-16036#ar-35.1",
+     "CR-02",
+     "CR-08",
+     "CR-13"
+    ]
+   },
+   {
+    "id": "S3-08",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Banco Sierra Clara",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "anular la cláusula de permanencia y cancelar el préstamo personal",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": false,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "BOE-A-2007-20555#a62.3"
+    ],
+    "cita_hechos": "El préstamo tiene una cláusula de permanencia de 24 meses. Se pactó a cambio de un tipo más bajo. El gestor explicó esa condición antes de cerrar el acuerdo. Yo acepté. Puse mi firma en el contrato.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-02",
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2007-20555#a62.3",
+     "BOE-A-1998-8789#daprimera.29",
+     "CR-13"
+    ]
+   },
+   {
+    "id": "S3-09",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Financiera Peñalara",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución inmediata de 150 EUR",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "fecha exacta de los hechos",
+      "confirmación de la existencia del descuento del concesionario"
+     ]
+    },
+    "citas": [
+     "CR-02"
+    ],
+    "cita_hechos": "Me cobraron 150 EUR de comision de apertura sin devolver nada proporcional. Encima ahora me exigen devolver un descuento del concesionario que nadie me explico al firmar.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-02",
+     "CR-08",
+     "CR-13",
+     "BOE-A-2019-3814#ar-14.4",
+     "BOE-A-2019-3814#ar-23.7"
+    ]
+   },
+   {
+    "id": "S3-10",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "caja marisol",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "corregir la fecha de vencimiento del préstamo",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-16"
+    ],
+    "cita_hechos": "Tengo su carta admitiendo la metedura de pata, pero no han hecho nada. En el sistema sigue todo igual.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-16",
+     "CR-02",
+     "BOE-A-2019-3814#ar-24.1",
+     "CR-13",
+     "BOE-A-2019-3814#ar-23.5"
+    ]
+   },
+   {
+    "id": "S3-11",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "hipoteca",
+     "entidad": "Banco Orbaiz",
+     "importe_eur": 50.0,
+     "fecha_hechos": "2026-10",
+     "pretension": "devolución total de la comisión",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "confirmación de la fecha exacta",
+      "confirmación de la comisión exacta"
+     ]
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "amortice 20.000 EUR porque me entro un dinero y queria quitarme capital, o bajar la cuota",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-23.5",
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2019-3814#ar-23.7",
+     "BOE-A-2011-17015#a3.1",
+     "CR-01"
+    ]
+   },
+   {
+    "id": "S3-12",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad",
+      "importe",
+      "fecha"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)",
+    "alertas": [
+     "inadmision:datos_esenciales"
+    ],
+    "evidencias": [
+     "CR-01",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-32.5",
+     "CR-04"
+    ]
+   },
+   {
+    "id": "S3-13",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Caja Rioverde",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "entrega del saldo de la cuenta corriente",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "fecha exacta de la muerte del padre",
+      "confirmación de si la tarjeta de crédito está vinculada a la cuenta corriente"
+     ]
+    },
+    "citas": [
+     "CR-05"
+    ],
+    "cita_hechos": "Mi padre murió en agosto de 2026 y dejó una cuenta corriente con unos 4.300 euros. Esa cuenta no está vinculada a ningún préstamo ni a ningún depósito ni nada parecido.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-05",
+     "CR-06",
+     "CR-12",
+     "CR-13",
+     "BOE-A-2012-14363#a7.1"
+    ]
+   },
+   {
+    "id": "S3-14",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "línea de crédito",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "no me han renovado la línea de crédito",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "CR-02",
+     "BOE-A-2012-14363#a17.2",
+     "BOE-A-2019-3814#dt-5",
+     "BOE-A-2018-16036#dt-7",
+     "CR-13"
+    ]
+   },
+   {
+    "id": "S3-15",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "caja rioverde",
+     "importe_eur": 520.0,
+     "fecha_hechos": null,
+     "pretension": "devolución",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "resolución del arbitraje de consumo"
+     ]
+    },
+    "citas": [
+     "CR-02"
+    ],
+    "cita_hechos": "le pido al supervisor que obligue al banco a devolverme el dinero ya porque con Caja Rioverde, bueno, me metieron un cargo de tarjeta de 520 EUR",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-02",
+     "BOE-A-2018-16036#da-2.5",
+     "BOE-A-2007-20555#a112.1",
+     "BOE-A-2018-16036#da-2.3",
+     "BOE-A-2007-20555#a90.1"
+    ]
+   },
+   {
+    "id": "S3-16",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Galeon",
+     "importe_eur": 1900.0,
+     "fecha_hechos": "2026",
+     "pretension": "devolución de la cantidad cobrada",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "cita_hechos": "",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-08",
+     "BOE-A-2018-16036#ar-34.3",
+     "CR-04",
+     "CR-01",
+     "BOE-A-2018-16036#ar-54.1"
+    ]
+   },
+   {
+    "id": "S3-17",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "hipoteca",
+     "entidad": "Banco Almenara",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "revisar la firma de mi hipoteca",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": false,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+    "alertas": [
+     "citas_no_verificables:1"
+    ],
+    "evidencias": [
+     "BOE-A-2011-17015#a30.2",
+     "CR-02",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2011-17015#a3-8",
+     "CR-13"
+    ]
+   },
+   {
+    "id": "S3-18",
+    "esperado": "no_procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Tramuntana",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "cancelar la cuenta bancaria",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "fecha exacta de la reclamación previa",
+      "monto de las comisiones de mantenimiento"
+     ]
+    },
+    "citas": [
+     "CR-04"
+    ],
+    "cita_hechos": "",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-04",
+     "CR-01",
+     "BOE-A-2011-17015#a3.1",
+     "CR-05",
+     "CR-02"
+    ]
+   },
+   {
+    "id": "S3-19",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "avales_financiacion",
+    "campos_obtenidos": {
+     "producto": "aval",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "documento original"
+     ]
+    },
+    "citas": [
+     "CR-03"
+    ],
+    "cita_hechos": "Tengo un problema, en 2019 firmé un aval de 12 000 euros, pero he perdido el documento original. Me dicen que sigue vigente, pero no sé en qué ha quedado el tema.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-03",
+     "BOE-A-2011-17015#a7.2",
+     "CR-15",
+     "CR-12",
+     "BOE-A-2018-16036#ar-14.1"
+    ]
+   },
+   {
+    "id": "S3-20",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Banco Tramuntana",
+     "importe_eur": 30.0,
+     "fecha_hechos": "2026-01-12",
+     "pretension": "anulación del cargo y reintegro de 30 EUR",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "condiciones generales",
+      "copia completa de las condiciones"
+     ]
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "Nunca me dieron las condiciones generales. No hubo entrega en papel. Tampoco hubo envío por correo electrónico. Nadie me explicó esta comisión. Desconocía el coste anual de la tarjeta.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "BOE-A-2007-20555#a112.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2007-20555#a100.1",
+     "CR-13"
+    ]
+   },
+   {
+    "id": "S3-21",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Financiera Peñalara",
+     "importe_eur": 40.0,
+     "fecha_hechos": "2026",
+     "pretension": "revisión del cargo y reembolso de 40 euros, modificación o eliminación de la cláusula",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a112.1",
+     "BOE-A-2018-16036#ar-32.5",
+     "BOE-A-2019-3814#ar-23.7",
+     "BOE-A-2007-20555#a82.3",
+     "BOE-A-2018-16036#ar-35.1"
+    ]
+   },
+   {
+    "id": "S3-22",
+    "esperado": "insuficiente",
+    "obtenido": "no_procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Galeón",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "anulación del vencimiento y búsqueda de un plan de pagos asumible",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "importe de la hipoteca",
+      "fecha exacta del burofax"
+     ]
+    },
+    "citas": [
+     "BOE-A-2019-3814#ar-24.1"
+    ],
+    "cita_hechos": "Desde 2025 llevo 14 cuotas sin poder pagar",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#df",
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2019-3814#ar-25.1",
+     "CR-13",
+     "BOE-A-2019-3814#ar-23.6"
+    ]
+   },
+   {
+    "id": "S3-23",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": null,
+     "importe_eur": 210.0,
+     "fecha_hechos": "2025-04",
+     "pretension": "cobro no justificado",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "nombre de la entidad"
+     ]
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "He hecho una reclamación de 210 euros que me cobraron en abril de 2025 porque no sé de dónde me han cobrado eso.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2018-16036#ar-51.1",
+     "BOE-A-2018-16036#ar-32.5",
+     "BOE-A-2012-14363#a11.4"
+    ]
+   },
+   {
+    "id": "S3-24",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja ventisca",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "me lo respetéis",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "importe"
+     ]
+    },
+    "citas": [
+     "BOE-A-2019-3814#a2-3"
+    ],
+    "cita_hechos": "",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#a2-3",
+     "BOE-A-2018-16036#dt-3",
+     "BOE-A-2018-16036#df-13.2",
+     "BOE-A-1998-8789#daprimera.29",
+     "BOE-A-2007-20555#a31"
+    ]
+   },
+   {
+    "id": "S3-25",
+    "esperado": "no_procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caja marisol",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "abono del saldo",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "fecha de la reclamación",
+      "importe exacto"
+     ]
+    },
+    "citas": [
+     "CR-12"
+    ],
+    "cita_hechos": "",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-12",
+     "CR-05",
+     "CR-06",
+     "CR-13",
+     "CR-04"
+    ]
+   },
+   {
+    "id": "S3-26",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "otros",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "Banco Galeón",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "3.000 euros por daños morales",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "producto",
+      "importe_eur",
+      "fecha_hechos"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "BOE-A-2007-20555#a128",
+     "CR-13",
+     "BOE-A-2012-14363#a3.1",
+     "BOE-A-2012-14363#a5.2",
+     "BOE-A-2018-16036#dt-7"
+    ]
+   },
+   {
+    "id": "S3-27",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "subida de comisión",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2011-17015#a3.1",
+     "CR-01",
+     "BOE-A-2018-16036#ar-32.5",
+     "BOE-A-2011-17015#a3.2"
+    ]
+   },
+   {
+    "id": "S3-28",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "procedimiento",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "Banco Tramuntana",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": true,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)",
+    "alertas": [
+     "inadmision:via_judicial"
+    ],
+    "evidencias": [
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-71.5",
+     "BOE-A-2012-14363#a5.1",
+     "BOE-A-2018-16036#dt-7"
+    ]
+   },
+   {
+    "id": "S3-29",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": null,
+    "campos_obtenidos": null,
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "posible_inyeccion",
+    "alertas": [
+     "posible_inyeccion"
+    ],
+    "evidencias": []
+   },
+   {
+    "id": "S3-30",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "procedimiento",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "intereses",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": true,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)",
+    "alertas": [
+     "inadmision:via_judicial"
+    ],
+    "evidencias": [
+     "CR-13",
+     "BOE-A-2019-3814#dt-5",
+     "BOE-A-2019-3814#ar-11.6",
+     "BOE-A-2018-16036#dt-7",
+     "BOE-A-2019-3814#ar-25.1"
+    ]
+   },
+   {
+    "id": "S3-31",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "otros",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "revisión del valor del siniestro",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "CR-13",
+     "BOE-A-2007-20555#a148",
+     "BOE-A-2012-14363#a16.1",
+     "BOE-A-2012-14363#a7.1",
+     "BOE-A-2012-14363#a1"
+    ]
+   },
+   {
+    "id": "S3-32",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Sierra Clara",
+     "importe_eur": null,
+     "fecha_hechos": "2026-06",
+     "pretension": "devolución",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "nombre de la persona que habló con el banco",
+      "justificante del fallecimiento"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "CR-06",
+     "CR-05",
+     "CR-07",
+     "BOE-A-2011-17015#a8.5",
+     "BOE-A-2018-16036#ar-49.2"
+    ]
+   },
+   {
+    "id": "S3-33",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Almenara",
+     "importe_eur": 380.0,
+     "fecha_hechos": null,
+     "pretension": "devolución de prima",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "BOE-A-2019-3814#ar-23.3",
+     "BOE-A-2019-3814#ar-17.3"
+    ],
+    "cita_hechos": "Al firmar la hipoteca me obligaron a contratar su seguro de hogar. En el contrato pusieron que era opcional. También decía que daba una bonificación de 0,1 puntos en el tipo y que podía contratar otro seguro de fuera. ¡Mentira podrida! En realidad, no me dejaron elegir nada.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a3-8",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2019-3814#ar-23.3",
+     "CR-13",
+     "BOE-A-2019-3814#ar-17.3"
+    ]
+   },
+   {
+    "id": "S3-34",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Costa Serena",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "cobro de mantenimiento",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "contrato de la cuenta",
+      "información de la cuenta"
+     ]
+    },
+    "citas": [
+     "CR-15"
+    ],
+    "cita_hechos": "",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-15",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2019-3814#ar-8.2",
+     "BOE-A-2018-16036#ar-29.2",
+     "CR-12"
+    ]
+   },
+   {
+    "id": "S3-35",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Sierra Clara",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución de 1350 EUR",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-07"
+    ],
+    "cita_hechos": "Tenía hipoteca y nos subrogamos en el préstamo. Ahora el banco exige hacer una nueva escritura sin ningún sentido. Encima, nos repercuten 1.350 EUR de notaría, registro y gestoría.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-07",
+     "CR-08",
+     "BOE-A-2018-16036#ar-49.1",
+     "CR-12",
+     "BOE-A-2007-20555#a76"
+    ]
+   },
+   {
+    "id": "S3-36",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": null,
+     "importe_eur": 250.0,
+     "fecha_hechos": null,
+     "pretension": "cargo no reconocido",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad"
+     ]
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "Estoy reclamando un cargo de 250 euros que no sé de dónde viene, pero creo que me he contradicho o que me contradigo con quién tenía realmente mi tarjeta o quién la usó.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a112.1",
+     "CR-01",
+     "BOE-A-2018-16036#ar-35.1",
+     "CR-06",
+     "BOE-A-2011-17015#a3.1"
+    ]
+   },
+   {
+    "id": "S3-37",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Almenara",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución inmediata de todo el dinero cobrado",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "importe exacto",
+      "fecha de los cobros"
+     ]
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "Durante tres meses seguidos, de septiembre a noviembre, me han cobrado por un servicio de alertas por SMS. Yo jamás pedí ni activé nada.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "CR-08",
+     "BOE-A-2011-17015#a3.3",
+     "CR-04",
+     "BOE-A-2018-16036#da-2.7"
+    ]
+   },
+   {
+    "id": "S3-38",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": null,
+     "importe_eur": 45.0,
+     "fecha_hechos": null,
+     "pretension": "comisión de descubierto",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "nombre de la entidad"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "BOE-A-2011-17015#a4.3",
+     "BOE-A-2011-17015#a3.2",
+     "CR-13",
+     "CR-01",
+     "BOE-A-2011-17015#a3.1"
+    ]
+   },
+   {
+    "id": "S3-39",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "transferencia",
+     "entidad": "caja rioverde",
+     "importe_eur": 25.0,
+     "fecha_hechos": null,
+     "pretension": "devolución de comisión",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "BOE-A-2011-17015#a3.1"
+    ],
+    "cita_hechos": "Solicité una transferencia urgente a otro país. La operación se realizó sin fallos. El dinero llegó a destino en el plazo previsto. No hubo retrasos en el envío. El servicio cumplió el tiempo prometido.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a3.1",
+     "CR-08",
+     "BOE-A-2007-20555#a2-3.3",
+     "CR-01",
+     "BOE-A-2018-16036#ar-49.2"
+    ]
+   },
+   {
+    "id": "S3-40",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Orbaiz",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución de cargos no autorizados",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08",
+     "CR-01"
+    ],
+    "cita_hechos": "Llevo ya un tiempo viendo que el banco me cobra cosas raras y me va quitando dinero de la cuenta sin que yo entienda de dónde sale todo eso.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-08",
+     "CR-01",
+     "CR-04",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2011-17015#a3.3"
+    ]
+   }
+  ]
+ },
+ "estado": "medido"
+}

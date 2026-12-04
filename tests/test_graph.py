@@ -422,3 +422,10 @@ def test_la_ablacion_sin_cita_de_hechos_acepta_el_dictamen_sin_ella():
     llm = llm_ok(dictamen=_dictamen_con_hechos(""))
     out = run_graph(build_graph(llm, retriever(), exigir_hechos=False), RECLAMACION)
     assert out.dictamen == "procede" and out.cita_hechos == ""
+
+
+def test_cita_de_hechos_no_puede_ser_la_reclamacion_entera():
+    texto = "Mi banco cobró algo. " + "Sigo sin saber por qué me cobraron esto. " * 12
+    llm = llm_ok(dictamen=_dictamen_con_hechos(texto.strip()))
+    out = run_graph(build_graph(llm, retriever()), texto.strip())
+    assert out.abstain and out.motivo == MOTIVO_HECHOS

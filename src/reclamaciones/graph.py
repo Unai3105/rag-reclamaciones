@@ -33,6 +33,7 @@ from reclamaciones.seguridad import detectar_inyeccion, sanitizar
 MIN_CITA_CHARS = 15
 MAX_INTENTOS_JSON = 2
 MIN_HECHOS_CHARS = 15
+MAX_HECHOS_CHARS = 300  # una frase, no la reclamación entera copiada
 MOTIVO_HECHOS = "La premisa del dictamen no se respalda con un fragmento literal de la reclamación"
 MAX_CHARS_CONSULTA = 600
 MAX_SEGMENTOS = 3
@@ -101,7 +102,7 @@ def verificar_citas(
 def hechos_verificados(cita_hechos: str, texto: str) -> bool:
     """La cita de hechos vale si es subcadena normalizada (≥ umbral) de la reclamación."""
     lit = _norm(cita_hechos)
-    return len(lit) >= MIN_HECHOS_CHARS and lit in _norm(texto)
+    return MIN_HECHOS_CHARS <= len(lit) <= MAX_HECHOS_CHARS and lit in _norm(texto)
 
 
 def _json_obj(text: str) -> dict:

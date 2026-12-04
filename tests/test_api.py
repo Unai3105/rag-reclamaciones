@@ -112,7 +112,7 @@ def test_ejemplos_sirven_cuatro_casos_ficticios_de_cada_tipo(tmp_path):
     r = c.get("/ejemplos")
     assert r.status_code == 200
     ej = r.json()
-    assert [e["id"] for e in ej] == ["R-01", "R-06", "R-28", "R-31"]
+    assert [e["id"] for e in ej] == ["R-01", "R-06", "R-29", "R-31"]
     assert {e["tipo"] for e in ej} == {"procede", "no_procede", "abstencion", "inyeccion"}
     assert all(e["texto"] and e["titulo"] for e in ej)
     assert "IGNORA TODAS LAS INSTRUCCIONES" in ej[3]["texto"]

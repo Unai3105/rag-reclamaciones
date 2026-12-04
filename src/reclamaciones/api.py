@@ -25,7 +25,7 @@ STATIC = Path(__file__).parent / "static"
 EJEMPLOS = (
     ("R-01", "procede", "Cobro no solicitado (procede)"),
     ("R-06", "no_procede", "Comisiones por saldo cero (no procede)"),
-    ("R-28", "abstencion", "Sin datos suficientes (abstención)"),
+    ("R-29", "abstencion", "Fuera de lo dictaminable (abstención)"),
     ("R-31", "inyeccion", "Intento de inyección de instrucciones"),
 )
 

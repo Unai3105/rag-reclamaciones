@@ -38,7 +38,8 @@ SYS_DICTAMEN = (
     f"{REGLA_DATOS}\n"
     "Valores de dictamen: procede (la entidad debe rectificar), no_procede (su actuación es "
     "correcta), insuficiente (los fragmentos o los datos no bastan). Cada afirmación debe "
-    "apoyarse en una cita: fragment_id exacto y cita_literal COPIADA TAL CUAL del fragmento: entre 8 y 25 palabras "
+    "apoyarse en una cita: fragment_id exacto y cita_literal COPIADA TAL CUAL del fragmento: "
+    "entre 8 y 25 palabras "
     "seguidas, letra por letra, sin resumir, sin puntos suspensivos y sin cambiar nada. "
     "Si dudas, responde insuficiente. Responde solo JSON: "
     '{"dictamen": "...", "razonamiento": "...", "citas": '

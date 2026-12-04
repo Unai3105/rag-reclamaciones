@@ -73,8 +73,16 @@ class _BorradorDictamen(BaseModel):
     cita_hechos: str = ""
 
 
+_ENVOLTORIO = "\"'“”«».[]()"
+
+
 def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip().strip("\"'“”«».[]()").strip().casefold()
+    """Compara citas sin formato: espacios colapsados y envoltorios exteriores (también con
+    espacios entre ellos: `[ «texto» ]`). Se usa en las citas de dictamen y en `cita_hechos`."""
+    t = re.sub(r"\s+", " ", s)
+    return re.sub(
+        rf"^[\s{re.escape(_ENVOLTORIO)}]+|[\s{re.escape(_ENVOLTORIO)}]+$", "", t
+    ).casefold()
 
 
 def _norm_id(i: Any) -> str:
@@ -95,10 +103,13 @@ def verificar_citas(
     mal: list[dict] = []
     for c in citas:
         c = c if isinstance(c, dict) else c.model_dump()
-        ev = por_id.get(_norm_id(c.get("fragment_id", "")))
+        id_citado = _norm_id(c.get("fragment_id", ""))
+        ev = por_id.get(id_citado)
         literal = _norm(str(c.get("cita_literal", "")))
         if ev and len(literal) >= MIN_CITA_CHARS and literal in _norm(ev.texto):
-            ok.append(Cita(fragment_id=ev.fragment_id, cita_literal=str(c["cita_literal"])))
+            # se guarda el id citado (ya sin formato), no el canónico: si era un alias, es otro
+            # artículo del corpus y `evaluacion.articulo_de` debe puntuar el que citó el modelo
+            ok.append(Cita(fragment_id=id_citado, cita_literal=str(c["cita_literal"])))
         else:
             mal.append(c)
     return ok, mal
@@ -265,6 +276,8 @@ def build_graph(
                 "alertas": ["evaluacion_no_valida"],
                 "trazas": _traza_fallida(e),
             }
+        # solo ids canónicos: el prompt de `evaluar` no muestra alias y `dictamen` filtra por
+        # canónico; `verificar_citas`, en cambio, acepta alias de nodos deduplicados.
         validos = {e.fragment_id for e in evid}
         rel = list(
             dict.fromkeys(n for i in obj.get("relevantes", []) if (n := _norm_id(i)) in validos)

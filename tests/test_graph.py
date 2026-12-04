@@ -4,7 +4,7 @@ import pytest
 
 from conftest import make_leaf
 from reclamaciones.errors import LLMUnavailable
-from reclamaciones.graph import build_graph, run_graph, verificar_citas
+from reclamaciones.graph import build_graph, hechos_verificados, run_graph, verificar_citas
 from reclamaciones.llm import FakeLLM
 from reclamaciones.providers import HashEmbedder
 from reclamaciones.retrieval import HybridRetriever
@@ -168,6 +168,38 @@ def test_verificar_citas_acepta_alias_de_nodo_deduplicado():
         [{"fragment_id": "N#a7.1", "cita_literal": "El plazo es de dos meses."}], ev
     )
     assert len(ok) == 1
+
+
+def test_la_cita_con_alias_conserva_el_id_citado_no_el_canonico():
+    """El alias es otro artículo del corpus con el mismo texto: reescribirlo a canónico haría que
+    `evaluacion.articulo_de` puntuara un artículo distinto del que citó el modelo."""
+    ev = [EV[0].model_copy(update={"alias_ids": ["N#a7.1"]})]
+    ok, _ = verificar_citas(
+        [{"fragment_id": " [N#a7.1] ", "cita_literal": "El plazo es de dos meses."}], ev
+    )
+    assert [c.fragment_id for c in ok] == ["N#a7.1"]
+    ok, _ = verificar_citas(
+        [{"fragment_id": "[N#a1.1", "cita_literal": "El plazo es de dos meses."}], ev
+    )
+    assert [c.fragment_id for c in ok] == ["N#a1.1"]
+
+
+@pytest.mark.parametrize(
+    "cita",
+    [
+        "[ «El plazo es de dos meses.» ]",
+        "« [El plazo es de dos meses.] »",
+        '( "El plazo es de dos meses." )',
+        "[[ El plazo es de dos meses. ]]",
+    ],
+)
+def test_la_cita_con_envoltorios_y_espacios_interiores_se_verifica(cita):
+    ok, mal = verificar_citas([{"fragment_id": "N#a1.1", "cita_literal": cita}], EV)
+    assert len(ok) == 1 and not mal
+
+
+def test_la_cita_de_hechos_con_envoltorios_y_espacios_se_verifica():
+    assert hechos_verificados("[ «" + HECHOS + "» ]", RECLAMACION)
 
 
 # --- inyección de instrucciones ---------------------------------------------------------------

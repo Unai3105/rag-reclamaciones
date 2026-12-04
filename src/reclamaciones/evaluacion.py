@@ -364,7 +364,8 @@ def escribir_resultado(res: dict, out_dir: Path, fecha: str, split: str | None =
     sufijo = f"_{split}" if split else ""
     path = out_dir / f"{fecha}_{res['config']}{sufijo}.json"
     n = 0
-    while split in ("test2", "test3") and path.exists():  # una remedición forzada nunca pisa la original
+    # una remedición forzada de un split congelado nunca pisa la original
+    while split in ("test2", "test3") and path.exists():
         n += 1
         path = out_dir / f"{fecha}_{res['config']}{sufijo}_remedicion{n}.json"
     path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

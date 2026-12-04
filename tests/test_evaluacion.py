@@ -273,3 +273,21 @@ def test_detalle_por_caso_registra_esperado_obtenido_y_motivo():
     assert det[0]["tipo_esperado"] == "comisiones" and det[0]["tipo_obtenido"] == "cuentas"
     assert det[0]["motivo"] == "m" and det[0]["alertas"] == ["x"]
     assert det[0]["citas"] == []
+
+
+def test_resultado_con_split_lleva_el_split_en_el_nombre(tmp_path):
+    res = {
+        "config": "bm25",
+        "proveedores": {"llm": "ollama:qwen2.5:7b-instruct"},
+    }
+    p = ev.escribir_resultado(res, tmp_path, "2026-12-04", split="ciego")
+    assert p.name == "2026-12-04_bm25_ciego.json"
+
+
+def test_tabla_elige_por_split(tmp_path):
+    tabla = _cargar_tabla()
+    for split in ("desarrollo", "ciego"):
+        r = {"config": "bm25", "entorno": {"dataset": {"split": split}}}
+        (tmp_path / f"2026-12-04_bm25_{split}.json").write_text(json.dumps(r), encoding="utf-8")
+    assert [p.name for p in tabla.elegir(tmp_path, None, "ciego")] == ["2026-12-04_bm25_ciego.json"]
+    assert len(tabla.elegir(tmp_path, None, "desarrollo")) == 1

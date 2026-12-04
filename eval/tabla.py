@@ -54,10 +54,13 @@ def generar(paths: list[Path]) -> str:
     return "\n".join(out) + "\n"
 
 
-def elegir(directorio: Path, fecha: str | None) -> list[Path]:
+def elegir(directorio: Path, fecha: str | None, split: str = "todos") -> list[Path]:
+    """Un resultado por configuración y split (el de fecha más reciente)."""
     por_config: dict[str, Path] = {}
     for p in sorted(directorio.glob(f"{fecha or '*'}_*.json")):
-        por_config[p.stem.split("_", 1)[1]] = p  # orden alfabético: gana la fecha más reciente
+        r = json.loads(p.read_text("utf-8"))
+        if r.get("entorno", {}).get("dataset", {}).get("split", "todos") == split:
+            por_config[r["config"]] = p  # orden alfabético: gana la fecha más reciente
     return list(por_config.values())
 
 
@@ -65,9 +68,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", type=Path, default=ROOT / "eval" / "results")
     ap.add_argument("--fecha")
+    ap.add_argument("--split", default="todos", choices=["todos", "desarrollo", "ciego"])
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
-    paths = elegir(args.dir, args.fecha)
+    paths = elegir(args.dir, args.fecha, args.split)
     if not paths:
         print("No hay resultados en", args.dir)
         return 1

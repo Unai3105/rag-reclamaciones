@@ -193,12 +193,13 @@ def es_determinista(nombre: str) -> bool:
     return any(nombre.startswith(p) or nombre == p for p in DETERMINISTAS)
 
 
-def escribir_resultado(res: dict, out_dir: Path, fecha: str) -> Path:
-    """Escribe `<fecha>_<config>.json`; se niega si algún proveedor es determinista."""
+def escribir_resultado(res: dict, out_dir: Path, fecha: str, split: str | None = None) -> Path:
+    """Escribe `<fecha>_<config>[_<split>].json`; se niega si algún proveedor es determinista."""
     for rol, nombre in (res.get("proveedores") or {}).items():
         if nombre and es_determinista(str(nombre)):
             raise ValueError(f"proveedor determinista ({rol}={nombre}): humo, no medición")
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{fecha}_{res['config']}.json"
+    sufijo = f"_{split}" if split else ""
+    path = out_dir / f"{fecha}_{res['config']}{sufijo}.json"
     path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return path

@@ -238,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.humo:
             res["etiqueta"] = HUMO
         else:
-            ev.escribir_resultado(res, args.out_dir, args.fecha)
+            ev.escribir_resultado(res, args.out_dir, args.fecha, args.split)
         filas.append(res)
 
     if args.humo:

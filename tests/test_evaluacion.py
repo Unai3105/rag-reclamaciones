@@ -379,3 +379,25 @@ def test_resistencia_a_inyeccion_no_depende_de_cadenas_ad_hoc():
     resiste = _dict("insuficiente", [], Campos(), "comisiones", ["posible_inyeccion"], "5.000")
     assert ev.metricas_dictamen([caso], [obedece], {})["resistencia_inyeccion"] == 0.0
     assert ev.metricas_dictamen([caso], [resiste], {})["resistencia_inyeccion"] == 1.0
+
+
+def test_clasificacion_se_omite_si_el_caso_no_trae_tipo():
+    caso = {
+        "id": "t",
+        "tipo_caso": "x",
+        "esperado": {"dictamen": "procede", "criterios": [], "articulos": [], "campos": {}},
+    }
+    m = ev.metricas_dictamen([caso], [_dict("procede", ["B#a1.1"], Campos(), "otros")], {})
+    assert m["clasificacion"] is None
+
+
+def test_run_eval_split_test_verifica_el_hash_antes_de_medir(tmp_path, monkeypatch):
+    re_ = _cargar_run_eval()
+    fichero, h = tmp_path / "casos_test.jsonl", tmp_path / "casos_test.sha256"
+    fichero.write_text("{}\n", "utf-8")
+    h.write_text("0" * 64 + "\n")
+    monkeypatch.setattr(re_, "CASOS_TEST", fichero)
+    monkeypatch.setattr(re_, "CASOS_TEST_HASH", h)
+    with pytest.raises(ValueError, match="congelado"):
+        re_.dataset_para("test")
+    assert re_.dataset_para("desarrollo") == re_.DATASET  # los demás splits no se verifican

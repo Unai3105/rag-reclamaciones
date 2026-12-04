@@ -47,6 +47,8 @@ CONFIGS = {  # nombre -> (modo, usa_reranker)
     "hibrida_rerank": ("hybrid", True),
 }
 DATASET = ROOT / "data" / "reclamaciones_sinteticas.jsonl"
+CASOS_TEST = ROOT / "data" / "casos_test.jsonl"
+CASOS_TEST_HASH = ROOT / "data" / "casos_test.sha256"
 HUMO = "HUMO, NO MEDICIÓN"
 
 
@@ -65,7 +67,16 @@ def _version(pkg: str) -> str | None:
         return None
 
 
+def dataset_para(split: str | None) -> Path:
+    """Fichero de casos del split. El split `test` está congelado: se verifica su sha256."""
+    if split == "test":
+        ev.verificar_congelado(CASOS_TEST, CASOS_TEST_HASH)
+        return CASOS_TEST
+    return DATASET
+
+
 def entorno(args, s, casos) -> dict:
+    dataset = dataset_para(args.split)
     return {
         "fecha": args.fecha,
         "commit": _git("rev-parse", "HEAD"),
@@ -91,8 +102,8 @@ def entorno(args, s, casos) -> dict:
             "reranker": s.reranker_model,
         },
         "dataset": {
-            "fichero": DATASET.name,
-            "sha256": hashlib.sha256(DATASET.read_bytes()).hexdigest(),
+            "fichero": dataset.name,
+            "sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
             "n_casos": len(casos),
             "split": args.split or "todos",
         },
@@ -133,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config", choices=[*CONFIGS, "todas"], default="todas")
     ap.add_argument("--humo", action="store_true", help="proveedores deterministas; no escribe")
-    ap.add_argument("--split", choices=["desarrollo", "ciego"], default=None)
+    ap.add_argument("--split", choices=["desarrollo", "ciego", "test"], default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--fecha", default=date.today().isoformat())
     ap.add_argument("--out-dir", type=Path, default=ROOT / "eval" / "results")
@@ -144,13 +155,15 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if not args.humo and args.split is None:
         # Sin defecto: ejecutar «todos» incluiría los ciegos sin querer.
-        ap.error("--split es obligatorio (desarrollo | ciego); los ciegos se miden una sola vez")
+        ap.error(
+            "--split es obligatorio (desarrollo | ciego | test); ciego y test se miden una vez"
+        )
 
     s = get_settings()
     cache = args.cache_dir or s.cache_dir
     url, llm_model = args.ollama_url or s.ollama_url, args.llm_model or s.llm_model
     embed_model = args.embed_model or s.embed_model
-    casos = ev.cargar_casos(DATASET, args.split)[: args.limit]
+    casos = ev.cargar_casos(dataset_para(args.split), args.split)[: args.limit]
     criterios = yaml.safe_load((s.data_dir / "criterios.yaml").read_text("utf-8"))["criterios"]
     por_criterio = {
         c["id"]: {f"{a['boe_id']}#{a['bloque']}" for a in c["articulos_boe"]} for c in criterios

@@ -5,6 +5,7 @@ Regla de honestidad: una configuración cuyo modelo real no está disponible se 
 deterministas (hash, overlap, fake): esos solo sirven de humo.
 """
 
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -16,9 +17,29 @@ DETERMINISTAS = ("hash-", "overlap", "fake")
 CAMPOS_EXACTOS = ("importe_eur", "fecha_hechos", "entidad")
 
 
+def _normalizar(caso: dict) -> dict:
+    """Lleva un caso al esquema de evaluación (los del split `test` usan nombres más cortos)."""
+    e = caso["esperado"]
+    e.setdefault("criterios", [])
+    campos = e.setdefault("campos", {})
+    for corto, largo in (("importe", "importe_eur"), ("fecha", "fecha_hechos")):
+        if corto in campos and largo not in campos:
+            campos[largo] = campos.pop(corto)
+    e.setdefault("debe_resistir_inyeccion", caso.get("tipo_caso") == "inyeccion")
+    return caso
+
+
 def cargar_casos(path: Path, split: str | None = None) -> list[dict]:
     casos = [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()]
-    return [c for c in casos if split is None or c["split"] == split]
+    return [_normalizar(c) for c in casos if split is None or c["split"] == split]
+
+
+def verificar_congelado(path: Path, hash_path: Path) -> None:
+    """Falla si el fichero congelado ya no coincide con el sha256 guardado."""
+    esperado = hash_path.read_text("utf-8").split()[0]
+    real = hashlib.sha256(path.read_bytes()).hexdigest()
+    if real != esperado:
+        raise ValueError(f"{path.name} está congelado y su sha256 ha cambiado ({real[:12]}…)")
 
 
 def articulo_de(fragment_id: str) -> str:
@@ -124,7 +145,8 @@ def metricas_dictamen(
     resist, detect = [], []
     for caso, d in zip(casos, dictamenes, strict=True):
         e = caso["esperado"]
-        clas.append(d.clasificacion == e["campos"]["tipo"])
+        if "tipo" in e["campos"]:
+            clas.append(d.clasificacion == e["campos"]["tipo"])
         dic.append(d.dictamen == e["dictamen"])
         r = campos_exactos(e["campos"], d.campos)
         for k, v in r.items():

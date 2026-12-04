@@ -24,17 +24,18 @@ class Clasificacion(BaseModel):
     tipo: Literal[TIPOS]  # type: ignore[valid-type]
 
 
-_NO_CONSTA = {"", "null", "none", "no_consta", "no consta", "desconocido", "n/a"}
+_NO_CONSTA = {
+    "", "null", "none", "no_consta", "no consta", "desconocido", "unknown", "n/a", "na", "n.a.",
+    "no se menciona", "no mencionado", "no especificado", "sin datos",
+}  # fmt: skip
 
 
 def _tri_estado(v):
-    """true/false/None; el texto «no consta» (o similar) es desconocido, no un «no»."""
+    """«No consta» (o similar) es desconocido (None), no un «no»; el resto lo valida pydantic."""
     if isinstance(v, str):
         t = v.strip().casefold()
         if t in _NO_CONSTA:
             return None
-        if t in ("true", "false"):
-            return t == "true"
     return v
 
 

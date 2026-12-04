@@ -99,7 +99,13 @@ def test_no_consta_no_bloquea_pero_la_regla_de_datos_esenciales_sigue_igual():
     assert motivo_inadmision(Campos(**sin_constancia)) == MOTIVOS["datos_esenciales"]
 
 
-@pytest.mark.parametrize("valor", ["no_consta", "no consta", "null", "", "desconocido"])
+_SIN_CONSTANCIA = [
+    "no_consta", "no consta", "null", "", "desconocido", "unknown", "n/a", "na",
+    "no se menciona", "no mencionado", "no especificado", "sin datos",
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("valor", _SIN_CONSTANCIA)
 def test_extraccion_con_no_consta_como_texto_se_trata_como_desconocido(valor):
     from reclamaciones.schemas import CamposExtraidos
 
@@ -110,14 +116,51 @@ def test_extraccion_con_no_consta_como_texto_se_trata_como_desconocido(valor):
     assert motivo_inadmision(c) is None
 
 
+@pytest.mark.parametrize("valor", ["no", "n", "f", "0", "false", "False", "off"])
+def test_cadenas_de_negacion_las_valida_pydantic_laxo_como_false(valor):
+    """Fija el comportamiento (no es un diseño elegido): pydantic en modo laxo convierte estas
+    cadenas en False, y False explícito sí bloquea la admisibilidad. Si la reclamación no dice
+    que no reclamó, el extractor no debería devolverlas; el prompt es lo único que lo evita."""
+    from reclamaciones.schemas import CamposExtraidos
+
+    obj = json.loads(_extraer())
+    obj.update(reclamado_previamente_a_la_entidad=valor)
+    c = CamposExtraidos(**obj).a_campos()
+    assert c.reclamado_previamente_a_la_entidad is False
+
+
+@pytest.mark.parametrize("valor", ["true", "True", "si", "sí"])
+def test_cadenas_afirmativas_se_validan_como_true_o_son_rechazadas(valor):
+    """Hueco conocido: «si»/«sí» no son booleanos para pydantic y la extracción entera falla
+    (el grafo la trata como extraccion_no_valida); «true» sí se acepta."""
+    from pydantic import ValidationError
+
+    from reclamaciones.schemas import CamposExtraidos
+
+    obj = json.loads(_extraer())
+    obj.update(reclamado_previamente_a_la_entidad=valor)
+    if valor.casefold() == "true":
+        assert CamposExtraidos(**obj).reclamado_previamente_a_la_entidad is True
+    else:
+        with pytest.raises(ValidationError):
+            CamposExtraidos(**obj)
+
+
 def test_el_grafo_no_se_abstiene_por_admisibilidad_con_no_consta():
     llm = llm_ok(extraer=_extraer(reclamado_previamente_a_la_entidad="no_consta"))
     out = run_graph(build_graph(llm, retriever()), RECLAMACION)
     assert not out.abstain and out.dictamen == "procede"
+    # sin A3 la cadena invalidaba la extracción: Campos() vacío + alerta, y esto pasaba igual
+    assert "extraccion_no_valida" not in out.alertas
+    assert out.campos is not None
+    assert out.campos.reclamado_previamente_a_la_entidad is None
+    assert out.campos.producto == "cuenta"
 
 
-def test_el_prompt_del_extractor_distingue_no_consta_de_negacion_explicita():
+def test_prompt_del_extractor_contenido_no_consta_y_reclamar_sin_respuesta():
+    """Test de CONTENIDO del prompt (frágil a propósito): solo comprueba que el texto mantiene
+    estas dos instrucciones; el comportamiento real del extractor no se prueba sin LLM."""
     from reclamaciones.prompts import SYS_EXTRAER
 
-    assert "no consta" in SYS_EXTRAER.lower() or "no_consta" in SYS_EXTRAER
-    assert "aunque" in SYS_EXTRAER  # reclamar sin respuesta sigue siendo haber reclamado
+    assert "no_consta" in SYS_EXTRAER
+    assert "aunque no le hayan contestado" in SYS_EXTRAER

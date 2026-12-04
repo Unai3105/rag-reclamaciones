@@ -29,7 +29,7 @@ No se ha leído ni medido ningún dato del split `test2`.
 
 ## Resultados (mediciones oficiales)
 
-Fuente: `2026-12-10_hibrida_rerank_desarrollo.json` (commit `1f16ab3`); `2026-12-10_hibrida_rerank_test.json` (commit `1f16ab3`) en `C:\Users\uroa3\Desktop\Proyectos\rag-reclamaciones\eval\results`.
+Fuente: `2026-12-10_hibrida_rerank_desarrollo.json` (commit `1f16ab3`); `2026-12-10_hibrida_rerank_test.json` (commit `1f16ab3`) en `eval/results`.
 
 ### Cuadre con lo publicado
 

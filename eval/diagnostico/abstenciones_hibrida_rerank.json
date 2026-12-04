@@ -1,7 +1,7 @@
 {
  "oficial": {
   "fecha": "2026-12-10",
-  "directorio": "C:\\Users\\uroa3\\Desktop\\Proyectos\\rag-reclamaciones\\eval\\results",
+  "directorio": "eval/results",
   "splits": {
    "desarrollo": {
     "fichero": "2026-12-10_hibrida_rerank_desarrollo.json",

@@ -20,6 +20,8 @@ conjunto pequeño y sintético; léelas junto al apartado «Limitaciones».
 
 ## Resultados actuales (sistema congelado, híbrida + reranker por defecto)
 
+> **Configuración final del repositorio:** `variante-sin-prompt-a3` = commit `107ae28` (prompt original del extractor + esquema tolerante con `no_consta`) más un ajuste de salida utf-8 en `evaluacion.py` que no toca el pipeline. Las cifras de esta sección se midieron con `1f16ab3`, anterior a las correcciones A1-A3; `test3` (más abajo) es la única medición con la configuración final y no sustituye a estas. Decisión tomada con la regla pre-registrada de `test3` (ver `docs/test3-resultados.md`).
+
 Medido el 2026-12-10 (reloj real 2026-12-04; ver «Fechas» abajo) con el commit congelado
 `1f16ab3` de `feat/mejoras`, `qwen2.5:7b-instruct`, `bge-m3`, `bge-reranker-v2-m3`. Wilson 95 %; n por columna.
 Tablas completas de las 4 configuraciones: `eval/results/2026-12-10_{test2,test,desarrollo}_v1_v2.md`.

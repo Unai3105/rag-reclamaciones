@@ -93,16 +93,23 @@ def calcular(a_filas, b_filas, espec_filas):
 
 def a_markdown(res):
     out = [f"# κ test3 (n={res['n']}; con n tan pequeño κ es impreciso, ver IC aprox.)", ""]
-    for sec, tit in (("A_vs_B", "A vs B"), ("A_vs_espec", "A vs especificación"),
-                     ("B_vs_espec", "B vs especificación")):
+    for sec, tit in (
+        ("A_vs_B", "A vs B"),
+        ("A_vs_espec", "A vs especificación"),
+        ("B_vs_espec", "B vs especificación"),
+    ):
         out += [f"## {tit}", "", "| campo | acuerdo | κ | IC95 aprox. |", "|---|---|---|---|"]
         for campo, r in res[sec].items():
             out.append(f"| {campo} | {r['acuerdo']} | {r['kappa']} | {r['ic95_aprox']} |")
         out.append("")
     m = res["matriz_dictamen_A_filas_B_columnas"]
     cl = list(m)
-    out += ["## Matriz de dictamen (filas A, columnas B)", "",
-            "| A \\ B | " + " | ".join(cl) + " |", "|---|" + "---|" * len(cl)]
+    out += [
+        "## Matriz de dictamen (filas A, columnas B)",
+        "",
+        "| A \\ B | " + " | ".join(cl) + " |",
+        "|---|" + "---|" * len(cl),
+    ]
     out += [f"| {x} | " + " | ".join(str(m[x][y]) for y in cl) + " |" for x in cl]
     return "\n".join(out)
 

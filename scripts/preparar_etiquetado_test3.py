@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BORRADOR = RAIZ / "data" / "casos_test3_borrador.jsonl"
-SCRATCH = Path(r"C:\Users\uroa3\AppData\Local\Temp\claude\s\830129319738\scratchpad")
+SCRATCH = Path("tmp")  # carpeta de trabajo local (no versionada)
 SEMILLA = 3
 
 DEFINICIONES = """# Etiquetado de reclamaciones bancarias

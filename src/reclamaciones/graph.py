@@ -14,6 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ValidationError
 
 from reclamaciones import prompts
+from reclamaciones.consulta import CONSULTA_ADMISIBILIDAD, limpiar_consulta
 from reclamaciones.errors import LLMUnavailable
 from reclamaciones.llm import LLM
 from reclamaciones.schemas import (
@@ -179,8 +180,14 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
     def recuperar(s: Estado) -> Estado:
         t0 = time.perf_counter()
         campos = s.get("campos") or Campos()
-        query = f"{s.get('clasificacion', '')} {campos.pretension or ''} {s['texto'][:600]}"
-        hits = retriever.retrieve(query.strip(), top_k=top_k, filters=filters)
+        limpio = limpiar_consulta(s["texto"], campos.entidad)[:600]
+        query = f"{s.get('clasificacion', '')} {campos.pretension or ''} {limpio}"
+        hits = retriever.retrieve(
+            query.strip(),
+            top_k=top_k,
+            filters=filters,
+            extra_queries=[CONSULTA_ADMISIBILIDAD],
+        )
         evid = [
             Evidencia(
                 fragment_id=h.node_id,

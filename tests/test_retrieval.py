@@ -161,3 +161,21 @@ def test_filtro_con_valor_no_hashable_no_rompe():
     r = HybridRetriever(NODES, VecStub(), mode="bm25")
     hits = r.retrieve("plazo coche", top_k=3, filters={"norma": ["Orden B"]})
     assert hits == []  # una lista no es un valor de metadato válido: nada coincide
+
+
+def test_consultas_extra_se_fusionan_con_rrf_y_traen_lo_que_la_principal_no_ve():
+    r = HybridRetriever(NODES, HashEmbedder(), mode="bm25")
+    solo = [h.node_id for h in r.retrieve("vehículo concesionario", top_k=1)]
+    fus = [
+        h.node_id
+        for h in r.retrieve("vehículo concesionario", top_k=2, extra_queries=["plazo contestación"])
+    ]
+    assert solo == ["B#a2.1"]
+    assert fus[0] == "B#a2.1" and "B#a1.1" in fus  # la principal manda; la extra aporta
+
+
+def test_sin_consultas_extra_el_resultado_no_cambia():
+    r = HybridRetriever(NODES, HashEmbedder(), mode="bm25")
+    a = [h.node_id for h in r.retrieve("comisión pactada", top_k=3)]
+    b = [h.node_id for h in r.retrieve("comisión pactada", top_k=3, extra_queries=[])]
+    assert a == b

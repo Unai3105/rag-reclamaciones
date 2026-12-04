@@ -1,5 +1,6 @@
 """Recuperación con LlamaIndex: BM25 + vectorial, fusión RRF y reranker opcional."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -91,33 +92,53 @@ class HybridRetriever:
     def _vector(self, k: int, filters: MetadataFilters | None):
         return self._vindex.as_retriever(similarity_top_k=k, filters=filters)
 
+    def _buscar(self, query: str, k: int, bm25, mf) -> list[NodeWithScore]:
+        if self.mode == "bm25":
+            return bm25.retrieve(query)
+        if self.mode == "vector":
+            return self._vector(k, mf).retrieve(query)
+        fusion = QueryFusionRetriever(
+            [bm25, self._vector(k, mf)],
+            similarity_top_k=k,
+            num_queries=1,
+            mode="reciprocal_rerank",
+            use_async=False,
+            llm=MockLLM(),
+        )
+        return fusion.retrieve(query)
+
+    @staticmethod
+    def _rrf(listas: list[list[NodeWithScore]], c: int = 60) -> list[NodeWithScore]:
+        """Fusión por rangos recíprocos de las listas (una por consulta); la primera manda."""
+        puntos: dict[str, float] = {}
+        nodos: dict[str, NodeWithScore] = {}
+        for lista in listas:
+            for rango, n in enumerate(lista):
+                nid = n.node.node_id
+                puntos[nid] = puntos.get(nid, 0.0) + 1.0 / (c + rango + 1)
+                nodos.setdefault(nid, n)
+        orden = sorted(puntos, key=lambda x: puntos[x], reverse=True)
+        return [NodeWithScore(node=nodos[i].node, score=puntos[i]) for i in orden]
+
     def retrieve(
-        self, query: str, top_k: int = 5, filters: dict[str, Any] | None = None
+        self,
+        query: str,
+        top_k: int = 5,
+        filters: dict[str, Any] | None = None,
+        extra_queries: Sequence[str] = (),
     ) -> list[Hit]:
         mf = _filters(filters)
-        bm25 = (
-            None
-            if self.mode == "vector"
-            else self._bm25(max(self.candidate_k if self._postproc else top_k, top_k), filters)
-        )
+        k = max(self.candidate_k if self._postproc else top_k, top_k)
+        bm25 = None if self.mode == "vector" else self._bm25(k, filters)
         if self.mode != "vector" and bm25 is None:  # ningún nodo cumple el filtro
             return []
-        k = self.candidate_k if self._postproc else top_k
-        k = max(k, top_k)
-        if self.mode == "bm25":
-            found = bm25.retrieve(query)
-        elif self.mode == "vector":
-            found = self._vector(k, mf).retrieve(query)
-        else:
-            fusion = QueryFusionRetriever(
-                [bm25, self._vector(k, mf)],
-                similarity_top_k=k,
-                num_queries=1,
-                mode="reciprocal_rerank",
-                use_async=False,
-                llm=MockLLM(),
-            )
-            found = fusion.retrieve(query)
+        found = self._buscar(query, k, bm25, mf)
+        if extra_queries:  # misma recuperación por consulta; RRF entre ellas
+            listas = [found] + [self._buscar(q, k, bm25, mf) for q in extra_queries]
+            if self.mode == "bm25":  # los de puntuación 0 son relleno, no evidencia
+                listas = [[n for n in lis if (n.score or 0.0) > 0] for lis in listas]
+            found = self._rrf(listas)
+            found = found[:k]
         source = self.mode
         if self._postproc:
             found = self._postproc.postprocess_nodes(found, QueryBundle(query))

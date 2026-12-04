@@ -123,7 +123,7 @@ def test_llm_no_disponible_devuelve_evidencias_y_abstencion():
     assert out.dictamen == "insuficiente" and out.abstain is True
     assert out.motivo == "LLM no disponible"
     assert out.servicio_degradado is True
-    assert out.evidencias and out.evidencias[0].fragment_id == "EHA#a3.1"  # BM25 sigue activo
+    assert any(e.fragment_id == "EHA#a3.1" for e in out.evidencias)  # BM25 sigue activo
 
 
 def test_trazas_por_etapa():
@@ -314,3 +314,37 @@ def test_la_fecha_en_partes_se_compone_en_iso_por_codigo():
         )
         out = run_graph(build_graph(llm, retriever()), RECLAMACION)
         assert out.campos.fecha_hechos == iso, partes
+
+
+class RetrieverEspia:
+    def __init__(self):
+        self.llamadas = []
+
+    def retrieve(self, query, top_k=5, filters=None, extra_queries=()):
+        self.llamadas.append((query, list(extra_queries)))
+        return []
+
+
+def test_recuperar_usa_consulta_limpia_y_la_de_admisibilidad():
+    from reclamaciones.consulta import CONSULTA_ADMISIBILIDAD
+
+    espia = RetrieverEspia()
+    llm = llm_ok(
+        extraer=js(
+            producto="cuenta",
+            entidad="Banco Sol",
+            importe_eur=30,
+            fecha_hechos=None,
+            pretension="devolución de la comisión",
+            reclamado_previamente_a_la_entidad=True,
+            datos_faltantes=[],
+        )
+    )
+    run_graph(
+        build_graph(llm, espia),
+        "Estimados señores: Banco Sol me cobró 30 euros de comisión.\nUn saludo,\nJuan Pérez",
+    )
+    query, extra = espia.llamadas[0]
+    assert "Banco Sol" not in query and "30" not in query and "Juan" not in query
+    assert "comisión" in query and "devolución de la comisión" in query
+    assert extra == [CONSULTA_ADMISIBILIDAD]

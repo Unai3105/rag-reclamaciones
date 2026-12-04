@@ -66,6 +66,16 @@ class HashEmbedder:
         return self._embed(text)
 
 
+def kwargs_dispositivo() -> dict[str, Any]:
+    """fp16 solo con GPU (el modelo fp32 de 568M parámetros ocupa 2,3 GB; en fp16, la mitad).
+
+    Con dos modelos HF más el LLM en 12 GB, fp32 desborda la VRAM y la ejecución se arrastra.
+    """
+    import torch
+
+    return {"dtype": torch.float16} if torch.cuda.is_available() else {}
+
+
 class HFEmbedder:
     def __init__(self, model_name: str):
         try:
@@ -76,7 +86,7 @@ class HFEmbedder:
                 "(scripts/setup-modelos.ps1)."
             ) from e
         self.name = model_name
-        self._model = HuggingFaceEmbedding(model_name=model_name)
+        self._model = HuggingFaceEmbedding(model_name=model_name, model_kwargs=kwargs_dispositivo())
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
         return self._model.get_text_embedding_batch(texts)
@@ -147,7 +157,7 @@ class CrossEncoderReranker:
                 "(scripts/setup-modelos.ps1)."
             ) from e
         self.name = model_name
-        self._model = CrossEncoder(model_name)
+        self._model = CrossEncoder(model_name, model_kwargs=kwargs_dispositivo())
 
     def rerank(self, query: str, texts: list[str]) -> list[float]:
         return [float(s) for s in self._model.predict([(query, t) for t in texts])]

@@ -139,3 +139,13 @@ def test_embedder_real_sin_modelos_falla_con_mensaje_claro():
         pass
     with pytest.raises(ModelUnavailable, match="setup-modelos"):
         make_embedder(Settings(_env_file=None, embedder="hf"))
+
+
+def test_modelos_hf_usan_fp16_solo_con_gpu(monkeypatch):
+    torch = pytest.importorskip("torch")
+    from reclamaciones.providers import kwargs_dispositivo
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    assert kwargs_dispositivo() == {}
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    assert kwargs_dispositivo() == {"dtype": torch.float16}

@@ -155,7 +155,7 @@ def build_graph(
     retriever: Any,
     top_k: int = 5,
     filters: dict | None = None,
-    exigir_hechos: bool = True,
+    exigir_hechos: bool = False,  # C2: descartada por defecto (docs/decisiones.md)
     admisibilidad: bool = True,
 ):
     def entrada(s: Estado) -> Estado:

@@ -372,13 +372,13 @@ def _dictamen_con_hechos(hechos):
 
 
 def test_el_dictamen_guarda_la_cita_de_hechos_verificada():
-    out = run_graph(build_graph(llm_ok(), retriever()), RECLAMACION)
+    out = run_graph(build_graph(llm_ok(), retriever(), exigir_hechos=True), RECLAMACION)
     assert out.dictamen == "procede" and out.cita_hechos == HECHOS
 
 
 def test_el_esquema_del_dictamen_pide_cita_de_hechos():
     llm = llm_ok()
-    run_graph(build_graph(llm, retriever()), RECLAMACION)
+    run_graph(build_graph(llm, retriever(), exigir_hechos=True), RECLAMACION)
     esq = next(c["schema"] for c in llm.calls if c["stage"] == "dictamen")
     assert "cita_hechos" in esq["properties"]
 
@@ -387,14 +387,14 @@ def test_cita_de_hechos_inventada_se_reintenta_una_vez_y_luego_se_acepta():
     respuestas = iter([_dictamen_con_hechos("hechos que la reclamante nunca escribió"),
                        _dictamen_con_hechos(HECHOS)])  # fmt: skip
     llm = llm_ok(dictamen=lambda s, u: next(respuestas))
-    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), RECLAMACION)
     assert out.dictamen == "procede" and out.cita_hechos == HECHOS
     assert sum(c["stage"] == "dictamen" for c in llm.calls) == 2
 
 
 def test_cita_de_hechos_que_no_verifica_dos_veces_abstiene_con_motivo_fijo():
     llm = llm_ok(dictamen=_dictamen_con_hechos("fragmento que no está en la reclamación"))
-    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), RECLAMACION)
     assert out.abstain and out.dictamen == "insuficiente" and out.motivo == MOTIVO_HECHOS
     assert sum(c["stage"] == "dictamen" for c in llm.calls) == 2
 
@@ -402,30 +402,30 @@ def test_cita_de_hechos_que_no_verifica_dos_veces_abstiene_con_motivo_fijo():
 @pytest.mark.parametrize("hechos", ["", "comisión", "   "])
 def test_cita_de_hechos_vacia_o_trivial_no_vale(hechos):
     llm = llm_ok(dictamen=_dictamen_con_hechos(hechos))
-    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), RECLAMACION)
     assert out.abstain and out.motivo == MOTIVO_HECHOS
 
 
 def test_la_cita_de_hechos_se_normaliza_como_las_demas_citas():
     llm = llm_ok(dictamen=_dictamen_con_hechos("«Una  COMISIÓN de 30 euros por un servicio» "))
-    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), RECLAMACION)
     assert out.dictamen == "procede"
 
 
 def test_insuficiente_no_necesita_cita_de_hechos():
     llm = llm_ok(dictamen=js(dictamen="insuficiente", razonamiento="faltan datos", citas=[]))
-    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), RECLAMACION)
     assert out.abstain and "base suficiente" in out.motivo
 
 
-def test_la_ablacion_sin_cita_de_hechos_acepta_el_dictamen_sin_ella():
+def test_por_defecto_no_se_exige_cita_de_hechos():
     llm = llm_ok(dictamen=_dictamen_con_hechos(""))
-    out = run_graph(build_graph(llm, retriever(), exigir_hechos=False), RECLAMACION)
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
     assert out.dictamen == "procede" and out.cita_hechos == ""
 
 
 def test_cita_de_hechos_no_puede_ser_la_reclamacion_entera():
     texto = "Mi banco cobró algo. " + "Sigo sin saber por qué me cobraron esto. " * 12
     llm = llm_ok(dictamen=_dictamen_con_hechos(texto.strip()))
-    out = run_graph(build_graph(llm, retriever()), texto.strip())
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=True), texto.strip())
     assert out.abstain and out.motivo == MOTIVO_HECHOS

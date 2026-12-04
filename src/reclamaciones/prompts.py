@@ -47,7 +47,8 @@ SYS_DICTAMEN = (
     "entre 8 y 25 palabras "
     "seguidas, letra por letra, sin resumir, sin puntos suspensivos y sin cambiar nada. "
     "Si dudas, responde insuficiente. Para procede o no_procede añade además cita_hechos: un "
-    "fragmento COPIADO TAL CUAL de la reclamación (una frase de entre 8 y 25 palabras, nunca el texto entero) que muestre "
+    "fragmento COPIADO TAL CUAL de la reclamación (una frase de entre 8 y 25 palabras, nunca "
+    "el texto entero) que muestre "
     "que se cumple la situación en la que se apoya la norma o el criterio citado; si la "
     "reclamación no lo dice, responde insuficiente. Responde solo JSON: "
     '{"dictamen": "...", "razonamiento": "...", "citas": '

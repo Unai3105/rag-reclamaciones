@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", choices=["desarrollo", "ciego", "test", "test2"], default=None)
     ap.add_argument("--forzar-remedicion", action="store_true", help="repite test2 ya medido")
     ap.add_argument(
-        "--sin-cita-hechos", action="store_true", help="ablación de C2 (premisa respaldada)"
+        "--con-cita-hechos", action="store_true", help="activa C2 (premisa respaldada; descartada)"
     )
     ap.add_argument(
         "--sin-admisibilidad", action="store_true", help="ablación de C3 (inadmisión por campos)"
@@ -232,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
             llm = OllamaLLM(url, llm_model, s.llm_timeout_s)
 
     opciones_grafo = {
-        "exigir_hechos": not args.sin_cita_hechos,
+        "exigir_hechos": args.con_cita_hechos,
         "admisibilidad": not args.sin_admisibilidad,
     }
     env = entorno(args, s, casos)

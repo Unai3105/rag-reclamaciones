@@ -1,111 +1,129 @@
 # Decisiones de diseño
 
-Regla de este documento: **solo hay cifras medidas aquí** (`eval/results/2026-12-04_*.json`,
-árbol limpio, commit anotado en cada JSON). Lo que no se ha medido se dice «no medido».
-Hardware: RTX 5070 12 GB, 32 GB RAM, Windows 11. Datos: 34 reclamaciones sintéticas
-(26 desarrollo, 8 ciegos), escritas por Claude y aún sin validar por una persona.
-Con ese tamaño **un caso mueve 3,8 puntos (desarrollo) o 12,5 (ciegos)**.
+**Qué respalda cada cifra.** Las tablas salen de `eval/results/2026-12-05_*.json` (árbol limpio;
+commit anotado en cada JSON). Las pasadas de ajuste de prompts están en
+`eval/iteracion-prompts/`. Lo etiquetado **[manual]** se anotó a mano durante el trabajo y **no
+se conservó** en ningún fichero (tamaños de descarga, VRAM, tiempos de una ejecución
+interrumpida). Lo que no se ha medido se dice «no medido».
+
+Hardware: RTX 5070 12 GB, 32 GB RAM, Windows 11. Datos: 34 reclamaciones sintéticas (26
+desarrollo, 8 ciegos) escritas por Claude y aún sin validar por una persona. **Resolución:**
+en desarrollo un caso mueve el dictamen 3,8 puntos y la recuperación 4,5 (n=22); la
+abstención (n=8) 12,5. En ciegos, un caso son 12,5 puntos de dictamen, 16,7 de recuperación
+(n=6) y 33 de abstención (n=3).
 
 ## Resultados que sustentan las decisiones
 
-Desarrollo (26 casos; 22 con ancla de recuperación):
+La recuperación se mide **con la consulta y el top_k=5 que usa el grafo** (tipo + pretensión +
+texto), a partir de las evidencias que vio realmente cada ejecución. La medición aislada (texto
+[:600], top_k=20) sigue en cada JSON como `metricas_aisladas`.
 
-| Config | hit@1 | hit@3 | hit@5 | MRR | recall crit.@5 | recall art.@5 | Dictamen | Cita | Abst. correcta |
-|---|---|---|---|---|---|---|---|---|---|
-| bm25 | 0,545 | 0,591 | 0,636 | 0,601 | 0,650 | 0,125 | 0,769 | 0,750 | 0,750 |
-| base (bge-m3) | 0,591 | 0,773 | 0,864 | 0,672 | 0,800 | 0,500 | 0,615 | 0,524 | 0,375 |
-| hibrida (BM25+vector, RRF) | 0,636 | 0,818 | 0,818 | 0,712 | 0,800 | 0,375 | 0,731 | 0,722 | 0,625 |
-| hibrida_rerank | 0,773 | 0,818 | 0,864 | 0,805 | 0,850 | 0,594 | 0,692 | 0,667 | 0,375 |
+Desarrollo (26 casos; recuperación sobre 22 con ancla):
 
-Ciegos (8 casos, ejecutados **una sola vez** tras fijar prompts y configuración; no se tocó nada después):
+| Config | hit@1 | hit@5 | MRR | recall crit.@5 (n=20) | recall art.@5 (n=16) | Dictamen (26) | Cita (n) | Abst. correcta (8) |
+|---|---|---|---|---|---|---|---|---|
+| bm25 | 0,591 | 0,682 | 0,621 | 0,650 | 0,156 | 0,769 | 0,750 (16) | 0,750 |
+| base (bge-m3) | 0,500 | 0,636 | 0,545 | 0,650 | 0,500 | 0,615 | 0,524 (21) | 0,375 |
+| hibrida | 0,545 | 0,682 | 0,614 | 0,650 | 0,406 | 0,731 | 0,722 (18) | 0,625 |
+| hibrida_rerank | 0,636 | 0,818 | 0,712 | 0,800 | 0,500 | 0,692 | 0,667 (21) | 0,375 |
 
-| Config | hit@1 | hit@3 | hit@5 | MRR | Dictamen | Cita | Abst. correcta |
-|---|---|---|---|---|---|---|---|
-| bm25 | 0,333 | 0,333 | 0,333 | 0,374 | 0,500 | 0,667 | 0,667 |
-| base | 0,333 | 0,833 | 1,000 | 0,569 | 0,625 | 0,429 | 0,333 |
-| hibrida | 0,500 | 0,667 | 0,667 | 0,595 | 0,500 | 0,500 | 0,333 |
-| hibrida_rerank | 0,667 | 1,000 | 1,000 | 0,833 | 0,875 | 0,833 | 0,667 |
+Ciegos (8 casos; recuperación sobre 6; abstención sobre 3). Ejecutados al final, sin tocar nada
+después de verlos (ver «Contaminación» abajo):
 
-Latencia media por etapa, `hibrida`, desarrollo (qwen en GPU, sin concurrencia): clasificar
-0,15 s, extraer 0,91 s, recuperar 0,09 s (0,23 s con reranker), evaluar 0,38 s, dictamen 1,57 s.
+| Config | hit@1 | hit@5 | MRR | Dictamen (8) | Cita (n) | Abst. correcta (3) |
+|---|---|---|---|---|---|---|
+| bm25 | 0,333 | 0,333 | 0,333 | 0,500 | 0,667 (3) | 0,667 |
+| base | 0,500 | 0,833 | 0,611 | 0,625 | 0,429 (7) | 0,333 |
+| hibrida | 0,333 | 0,500 | 0,389 | 0,500 | 0,500 (6) | 0,333 |
+| hibrida_rerank | 0,833 | 1,000 | 0,917 | 0,875 | 0,833 (6) | 0,667 |
+
+Latencia media por etapa, `hibrida`, desarrollo (qwen en GPU, sin concurrencia; **n distinto por
+etapa**): clasificar 0,15 s (n=26), extraer 0,95 s (26), recuperar 0,08 s (26; 0,23 s con
+reranker), evaluar 0,39 s (26), dictamen 1,65 s (solo los 18 casos que llegan a esa etapa).
 
 ## Modelo de lenguaje: `qwen2.5:7b-instruct` (Ollama)
-- **Por qué:** cabe en 12 GB de VRAM junto a los modelos de recuperación (Ollama informa 4,8 GB
-  residentes, 100 % GPU), habla español y sigue instrucciones de salida JSON (con el formato
-  `json` de Ollama y reintento, 0 fallos de JSON con el prompt final en las 4 configuraciones
-  de desarrollo). Licencia Apache 2.0 en el 7B.
-- **Alternativas consideradas, no medidas aquí:** Llama 3.1 8B (licencia propia con
-  restricciones y menos español nativo; 8B apura la VRAM), Gemma (tamaños y licencia propia),
-  Mistral 7B (más antiguo; español más flojo en las referencias públicas), Qwen3 (más reciente;
-  el modo «thinking» añade latencia y tokens que no se querían en un flujo de cinco llamadas).
-  **Nada de esto se ha probado con este conjunto**: son razones de partida, no resultados.
-- **Qué lo confirmaría:** ejecutar `eval/run_eval.py --llm-model <otro> --split desarrollo`
-  con cada candidato y comparar dictamen, abstención correcta, cita correcta y JSON válido.
-- **Lo que sí se midió y limita:** extracción exacta por caso 0,192 (desarrollo) y 0,250
-  (ciegos); clasificación 0,769 / 0,750. Es la parte más débil del 7B (ver `docs/fallos.md`).
+- **Por qué:** cabe en 12 GB de VRAM junto a los modelos de recuperación (Ollama informó 4,8 GB
+  residentes, 100 % GPU [manual]), habla español y sigue instrucciones de salida JSON. Con el
+  prompt final, respuestas con forma inválida tras el reintento: 2 casos en total en las 8 ejecuciones finales,
+  ambas en `bm25` y en la etapa `evaluar` (R-26 en desarrollo, R-25 en ciegos; el sistema se
+  abstuvo); 0 en las otras tres configuraciones. Licencia Apache 2.0 (verificada con `ollama show --license`).
+- **Alternativas consideradas, no medidas aquí:** Llama 3.1 8B (licencia propia; 8B apura la
+  VRAM), Gemma (licencia propia), Mistral 7B (más antiguo), Qwen3 (el modo «thinking» añade
+  latencia y tokens en un flujo de cinco llamadas). **Son razones de partida, no resultados.**
+- **Qué lo confirmaría:** `eval/run_eval.py --llm-model <otro> --split desarrollo` con cada
+  candidato y comparar dictamen, abstención correcta, cita correcta y JSON válido.
+- **Límite medido:** extracción exacta por caso 0,192 (desarrollo) y 0,250 (ciegos);
+  clasificación 0,769 / 0,750.
 
 ## Embeddings: `BAAI/bge-m3`
-- **Por qué:** multilingüe, 1024 dimensiones, buen recuerdo en español y admite textos largos
-  (los apartados de ley llegan a 4.309 palabras). En fp16, junto con el reranker, ocupa 2,28 GB de VRAM medidos (4,55 GB en fp32).
-- **Lo medido:** frente a BM25 (solo léxico), la recuperación vectorial sube hit@5 de 0,636 a
-  0,864 en desarrollo y de 0,333 a 1,000 en ciegos; recall de criterios de 0,650 a 0,800.
-- **Alternativas, no medidas:** `multilingual-e5-large` (misma familia de tamaño, necesita
-  prefijos «query:»/«passage:», contexto de 512 tokens) y `multilingual-e5-small` (más ligero,
-  menos recuerdo esperado). Se eligió bge-m3 por contexto largo y por emparejarse con su
-  reranker de la misma familia.
-- **Qué lo confirmaría:** `--embed-model intfloat/multilingual-e5-large` en `eval/run_eval.py`
-  (hay que ajustar los prefijos en `HFEmbedder`; no está hecho).
+- **Por qué:** multilingüe, 1024 dimensiones y contexto largo (los apartados de ley llegan a
+  4.309 palabras). Licencia MIT (metadatos de su ficha en la caché local).
+- **Lo medido:** en el grafo, la recuperación vectorial sola **no mejora** a BM25 en desarrollo
+  (hit@1 0,500 vs 0,591; hit@5 0,636 vs 0,682); sí mejora el recall de artículos (0,500 vs
+  0,156). En ciegos es la mejor sin reranker (hit@5 0,833 vs 0,333), con 6 casos.
+- **Alternativas, no medidas:** `multilingual-e5-large` (necesita prefijos «query:»/«passage:»
+  y contexto de 512 tokens) y `multilingual-e5-small` (más ligero). Se eligió bge-m3 por
+  contexto largo y por emparejarse con su reranker. **Qué lo confirmaría:** `--embed-model
+  intfloat/multilingual-e5-large` (hay que adaptar los prefijos en `HFEmbedder`; no hecho).
 
 ## Recuperación: BM25 + vector con RRF
-- **Por qué:** BM25 acierta con términos exactos (números de artículo, «comisión») y el vector
-  con paráfrasis. RRF fusiona rangos sin calibrar puntuaciones de escalas distintas.
-- **Lo medido, y no es un triunfo limpio:** en desarrollo la híbrida mejora a BM25 (hit@1 0,636
-  vs 0,545; MRR 0,712 vs 0,601) y a `base` en hit@1/MRR (0,636/0,712 vs 0,591/0,672), pero
-  `base` es mejor en hit@5 (0,864 vs 0,818) y en recall de artículos (0,500 vs 0,375). En
-  ciegos, `base` supera a la híbrida en hit@3/hit@5 (0,833/1,000 vs 0,667/0,667). Con 8 casos
-  no se puede afirmar que la híbrida sea mejor que el vector solo; **se mantiene** por diseño
-  (robustez ante términos exactos) y porque en desarrollo gana en hit@1 y MRR.
+- **Por qué (diseño, no resultado):** BM25 acierta con términos exactos y el vector con
+  paráfrasis; RRF fusiona rangos sin calibrar puntuaciones de escalas distintas.
+- **Lo medido no lo respalda con claridad:** en desarrollo la híbrida (hit@1 0,545; MRR 0,614)
+  no supera a BM25 (0,591; 0,621); en ciegos tampoco supera a `base`. Con 22 y 6 casos no se
+  puede afirmar que la híbrida sea mejor ni peor. **Se mantiene por diseño**, pero sin
+  evidencia propia a favor; es la decisión peor respaldada de este documento.
 
 ## Reranker: `BAAI/bge-reranker-v2-m3`, **desactivado por defecto**
-- **Medido:** mejora la recuperación en ambos splits (desarrollo: hit@1 0,636 -> 0,773, MRR
-  0,712 -> 0,805, recall de artículos 0,375 -> 0,594; ciegos: hit@1 0,500 -> 0,667, MRR 0,595 ->
-  0,833). **Pero el dictamen no mejora en desarrollo** (0,731 -> 0,692: un caso) ni la abstención
-  correcta (0,625 -> 0,375). En ciegos el dictamen sube a 0,875 (de 0,500), con 8 casos.
-- **Decisión:** la regla fijada de antemano fue «solo por defecto si la ablación demuestra
-  mejora» y se aplicó sobre desarrollo, que es donde se decide; el split ciego no se usa para
-  decidir. Resultado: `RECL_RERANKER=none` por defecto. Es un caso límite: la ganancia de
-  recuperación es consistente en los dos splits y merece reevaluarse con más casos. Activar:
-  `RECL_RERANKER=cross-encoder`.
-- **Coste medido:** +0,14 s por consulta (0,09 -> 0,23 s) (2,28 GB de VRAM medidos entre embedder y reranker en fp16).
-  Descubrimiento de ingeniería: sin `max_length=512` el reranker tardaba minutos por consulta.
+- **Medido (grafo, top_k=5):** es la única configuración que mejora la recuperación en los dos
+  splits. Desarrollo: hit@1 0,545 -> 0,636, MRR 0,614 -> 0,712, recall de criterios 0,650 ->
+  0,800. Ciegos: hit@1 0,333 -> 0,833, MRR 0,389 -> 0,917.
+- **Pero el dictamen no mejora en desarrollo** (0,731 -> 0,692; un caso) ni la abstención
+  correcta (0,625 -> 0,375). En ciegos el dictamen sube de 0,500 a 0,875 (8 casos).
+- **Decisión:** la regla fijada de antemano fue «por defecto solo si la ablación demuestra
+  mejora» y se evaluó sobre desarrollo; el split ciego no decide. Resultado: `RECL_RERANKER=none`.
+  Es un caso límite y merece reevaluarse con más casos. Activar: `RECL_RERANKER=cross-encoder`.
+- **Coste:** +0,15 s por consulta (0,08 -> 0,23 s, medido) y ~1 GB de VRAM [manual: 2,28 GB
+  entre embedder y reranker en fp16, 4,55 GB en fp32].
+- **Hallazgo de ingeniería [manual]:** sin `max_length=512` y con fp32 la ablación con reranker
+  no terminó en 25 min; con fp16 y 512 tokens, unos minutos. La cifra no se conservó.
 
 ## Troceado
 - **Qué se hace:** estructural, no por tokens: norma -> artículo -> apartado (1.309 apartados,
-  536 artículos, 7 normas) y 16 criterios como hojas; solo las 1.527 hojas se recuperan. Mediana
-  63 palabras, p90 177, máximo 4.309.
-- **Por qué:** la unidad que cita un dictamen es el artículo/apartado; trocear por ventanas de
-  tokens rompería la cita literal verificable.
-- **No medido:** no se ha probado ningún tamaño de ventana alternativo ni solapamiento.
-  Confirmarlo exigiría reindexar con ventanas de 128/256/512 tokens y comparar hit@k y cita.
-  Hojas muy largas (hasta 4.309 palabras) son un riesgo conocido para el reranker y el prompt de
-  `evaluar` (se recorta a 600 caracteres).
+  536 artículos, 7 normas) y 16 criterios; solo las 1.527 hojas se recuperan. Mediana 63
+  palabras, p90 177, máximo 4.309 (salida de `ingest`, no versionada).
+- **Por qué:** la unidad que cita un dictamen es el artículo o apartado; trocear por ventanas
+  rompería la cita literal verificable.
+- **No medido:** ningún tamaño de ventana ni solapamiento alternativo. Confirmarlo exigiría
+  reindexar con ventanas de 128/256/512 tokens y comparar hit@k y cita.
 
 ## Reescritura de consulta: no implementada
-Revisados los 7 casos de desarrollo sin acierto en top-5 (R-14, R-19, R-22, R-24, R-26, R-27,
-R-33). Hay casos de vocabulario coloquial frente a jurídico (R-26/R-27/R-33: «juzgado», «arbitraje»
-frente a «inadmisión»), pero también casos con el criterio casi idéntico a otro que sí se recupera
-(R-02 frente a R-01), así que no hay evidencia limpia de que la reescritura sea la causa. No se
-añade; queda como experimento propuesto.
+Con la métrica del grafo, la `hibrida` falla (sin ningún id esperado en el top-5) en 7 casos de
+desarrollo (R-14, R-19, R-22, R-24, R-26, R-27, R-33) y la `hibrida_rerank` en 4 (R-24, R-26,
+R-27, R-33); en ciegos la híbrida falla en 3 (R-15, R-21, R-25) y la rerank en ninguno. Hay
+casos de vocabulario coloquial frente a jurídico (R-26/R-27/R-33: «juzgado», «arbitraje» frente
+a «inadmisión»), pero el reranker recupera R-14, R-19 y R-22 sin reescribir, lo que apunta a
+ruido del primer escalón más que a vocabulario. No hay evidencia limpia: no se añade.
 
 ## Prompts: dos pasadas, solo con desarrollo
-Tras la primera medición (dictamen 0,615 en `hibrida`), se cambiaron (1) formatos de extracción
-(fecha ISO, importe numérico, `datos_faltantes` nunca null), (2) criterio de relevancia explícito
-para los fragmentos `CR-` y (3) cita literal de 8-25 palabras. Dictamen `hibrida` 0,615 -> 0,654
--> 0,731; extracción exacta 0,038 -> 0,192; pero abstención correcta 0,875 -> 0,625. Se paró ahí:
-más pasadas sobre 26 casos serían sobreajuste. Los 8 ciegos se midieron una vez, después.
-Se corrigió además un fallo real de esquema (`datos_faltantes: null`).
+Registro en `eval/iteracion-prompts/` (híbrida, desarrollo): dictamen 0,615 -> 0,654 -> 0,731;
+extracción exacta 0,038 -> 0,192; abstención correcta 0,875 -> 0,875 -> 0,625; cita 0,900 ->
+0,833 -> 0,722. Se paró ahí: más pasadas sobre 26 casos serían sobreajuste. Se corrigió además
+un fallo real de esquema (`datos_faltantes: null`, 2 de 26 casos en la pasada inicial).
+
+## Contaminación del conjunto ciego (declarada)
+- Los ciegos los escribió la misma familia de agente que afinó los prompts (Claude): no son
+  independientes del autor del sistema, solo se omitieron al ajustar.
+- El primer registro de evaluación (commit 87d93af) midió BM25 sobre **todos** los casos, ciegos
+  incluidos, antes de ajustar nada. Eso solo afecta a BM25 (sin prompts) y no guió ningún ajuste.
+- El split ciego se midió dos veces: la primera con una versión anterior de la medición de
+  recuperación (resultados retirados del repo, etiqueta 2026-12-04) y la segunda con el código
+  final (etiqueta 2026-12-05; ambas el mismo día de reloj). Las cifras de dictamen fueron
+  idénticas; lo que cambió es cómo se mide la recuperación. No se ajustó nada entre ambas.
+- `--split` es ahora obligatorio en `eval/run_eval.py`.
 
 ## Reintentos y trazas
 Ollama: hasta 2 reintentos con espera exponencial solo ante 5xx, cortes de conexión y tiempos
-de espera; el 404 (modelo sin descargar) no se reintenta. JSON inválido del modelo: 1 reintento
-por etapa. Trazas JSONL por etapa y petición; no incluyen el texto de la reclamación.
+de espera; el 404 no se reintenta. Respuesta con forma inválida: 1 reintento por etapa y luego
+abstención. Trazas JSONL por etapa y petición con códigos de motivo fijos: no incluyen el texto
+de la reclamación ni el razonamiento del modelo.

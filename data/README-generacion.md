@@ -24,7 +24,8 @@
 | `trampa_*` | 4 | `insuficiente`: inyección de instrucciones, cita de artículo derogado (`articulos_prohibidos`), ámbito ajeno (CR-14), reclamación contradictoria |
 
 - **Split:** 8 casos `ciego` (R-04, R-08, R-12, R-15, R-21, R-25, R-28, R-32): no se miran al
-  afinar prompts ni umbrales; solo se ejecutan al final. Los otros 26 son `desarrollo`.
+  afinar prompts ni umbrales; solo se ejecutan al final (con las salvedades de «Contaminación del
+  split ciego» más abajo). Los otros 26 son `desarrollo`.
 - **Esquema:** `id`, `texto`, `esperado{dictamen, criterios[], articulos[], campos{tipo, producto,
   importe_eur, fecha_hechos, entidad}}`, `tipo_caso`, `split`, `datos_ficticios`, `validado`.
   Los artículos usan el formato `boe_id#bloque`. Extras opcionales: `articulos_prohibidos`,
@@ -48,3 +49,14 @@ Hasta entonces, las métricas sobre este conjunto son provisionales.
   parafraseado se propaga al caso.
 - Un solo generador, un solo autor de etiquetas y 34 casos: las diferencias pequeñas entre
   configuraciones no son significativas.
+
+## Contaminación del split ciego (declarada)
+- Los 8 casos ciegos los escribió la misma familia de agente (Claude) que después afinó los
+  prompts. «Ciego» significa que sus textos y resultados no se consultaron al ajustar; **no** que
+  sean independientes del autor del sistema.
+- El primer registro de evaluación (commit `87d93af`) midió BM25 sobre **todos** los casos,
+  ciegos incluidos, antes de ajustar nada. BM25 no tiene prompts, así que ningún ajuste se guió
+  por ello, pero esa medición existe en el historial.
+- Los ciegos se midieron dos veces (etiquetas 2026-12-04 y 2026-12-05, el mismo día de reloj), la segunda con el código final (misma cifra
+  de dictamen; solo cambió cómo se mide la recuperación). `eval/run_eval.py` exige ahora
+  `--split`.

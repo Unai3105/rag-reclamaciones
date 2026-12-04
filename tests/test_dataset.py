@@ -30,7 +30,12 @@ def test_ids_unicos_y_campos_obligatorios():
     assert len({c["id"] for c in CASOS}) == len(CASOS)
     for c in CASOS:
         assert {"id", "texto", "esperado", "tipo_caso", "split", "validado"} <= set(c)
-        assert c["validado"] is False  # nadie lo ha validado todavía
+        assert "validacion" in c  # campo explícito: None si nadie lo revisó
+        if c["validado"]:
+            # nunca debe leerse como validación humana
+            assert c["validacion"] == "asistida-claude-2026-12-04", c["id"]
+        else:
+            assert c["validacion"] is None, c["id"]
         assert c["datos_ficticios"] is True
         e = c["esperado"]
         assert e["dictamen"] in {"procede", "no_procede", "insuficiente"}
@@ -99,3 +104,19 @@ def test_articulo_derogado_prohibido_esta_derogado():
             raw = json.loads((DATA / "boe" / f"{boe_id}.json").read_text("utf-8"))
             b = next(x for x in raw["blocks"] if x.get("id") == bloque)
             assert "(Derogado)" in " ".join(p["text"] for p in b["paragraphs"])
+
+
+def test_validados_son_exactamente_los_revisados_de_forma_asistida():
+    validados = {c["id"] for c in CASOS if c["validado"]}
+    assert validados == {"R-01", "R-03", "R-09", "R-11", "R-14", "R-24", "R-29", "R-31", "R-33"}
+    por_id = {c["id"]: c for c in CASOS}
+    for pendiente in ("R-06", "R-21", "R-16"):  # pendientes de Unai / reescrito tras revisión
+        assert por_id[pendiente]["validado"] is False
+
+
+def test_r16_reescrito_en_coloquial_conserva_hechos_y_dictamen():
+    c = next(c for c in CASOS if c["id"] == "R-16")
+    assert "Metí 20.000 €" in c["texto"]
+    assert c["esperado"]["dictamen"] == "procede"
+    assert c["esperado"]["criterios"] == ["CR-10"]
+    assert c["esperado"]["campos"]["importe_eur"] == 20000.0

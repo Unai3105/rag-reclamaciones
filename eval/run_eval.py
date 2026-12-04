@@ -14,6 +14,7 @@ y no escribe nada en eval/results. No descarga modelos nunca.
 import argparse
 import hashlib
 import importlib.metadata as md
+import json
 import platform
 import subprocess
 import sys
@@ -49,6 +50,10 @@ CONFIGS = {  # nombre -> (modo, usa_reranker)
 DATASET = ROOT / "data" / "reclamaciones_sinteticas.jsonl"
 CASOS_TEST = ROOT / "data" / "casos_test.jsonl"
 CASOS_TEST_HASH = ROOT / "data" / "casos_test.sha256"
+CASOS_TEST2 = ROOT / "data" / "casos_test2.jsonl"
+CASOS_TEST2_HASH = ROOT / "data" / "casos_test2.sha256"
+CASOS_TEST2 = ROOT / "data" / "casos_test2.jsonl"
+CASOS_TEST2_HASH = ROOT / "data" / "casos_test2.sha256"
 HUMO = "HUMO, NO MEDICIÓN"
 
 
@@ -72,7 +77,24 @@ def dataset_para(split: str | None) -> Path:
     if split == "test":
         ev.verificar_congelado(CASOS_TEST, CASOS_TEST_HASH)
         return CASOS_TEST
+    if split == "test2":
+        ev.verificar_congelado(CASOS_TEST2, CASOS_TEST2_HASH)
+        return CASOS_TEST2
     return DATASET
+
+
+def comprobar_remedicion(out_dir: Path, sha: str, forzar: bool) -> None:
+    """test2 se mide una vez: se niega si ya hay un resultado test2 con el mismo hash."""
+    for f in sorted(out_dir.glob("*_test2.json")):
+        try:
+            h = json.loads(f.read_text("utf-8"))["entorno"]["dataset"]["sha256"]
+        except (OSError, ValueError, KeyError):
+            continue
+        if h == sha and not forzar:
+            raise SystemExit(
+                f"remedicion: test2 ya medido con este hash ({f.name}); "
+                "use --forzar-remedicion para repetirlo (queda registrado en el JSON)"
+            )
 
 
 def entorno(args, s, casos) -> dict:
@@ -144,7 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config", choices=[*CONFIGS, "todas"], default="todas")
     ap.add_argument("--humo", action="store_true", help="proveedores deterministas; no escribe")
-    ap.add_argument("--split", choices=["desarrollo", "ciego", "test"], default=None)
+    ap.add_argument("--split", choices=["desarrollo", "ciego", "test", "test2"], default=None)
+    ap.add_argument("--forzar-remedicion", action="store_true", help="repite test2 ya medido")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--fecha", default=date.today().isoformat())
     ap.add_argument("--out-dir", type=Path, default=ROOT / "eval" / "results")
@@ -156,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.humo and args.split is None:
         # Sin defecto: ejecutar «todos» incluiría los ciegos sin querer.
         ap.error(
-            "--split es obligatorio (desarrollo | ciego | test); ciego y test se miden una vez"
+            "--split es obligatorio (desarrollo | ciego | test | test2); los tres últimos, una vez"
         )
 
     s = get_settings()
@@ -164,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     url, llm_model = args.ollama_url or s.ollama_url, args.llm_model or s.llm_model
     embed_model = args.embed_model or s.embed_model
     casos = ev.cargar_casos(dataset_para(args.split), args.split)[: args.limit]
+    if args.split == "test2" and not args.humo:
+        sha = hashlib.sha256(CASOS_TEST2.read_bytes()).hexdigest()
+        comprobar_remedicion(args.out_dir, sha, args.forzar_remedicion)
     criterios = yaml.safe_load((s.data_dir / "criterios.yaml").read_text("utf-8"))["criterios"]
     por_criterio = {
         c["id"]: {f"{a['boe_id']}#{a['bloque']}" for a in c["articulos_boe"]} for c in criterios
@@ -214,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
             "reranker": usa_rr,
             "humo": args.humo,
             "entorno": env,
+            "remedicion_forzada": bool(args.forzar_remedicion and args.split == "test2"),
             "proveedores": {
                 "embedder": embedder.name if necesita_emb and embedder else None,
                 "reranker": reranker.name if usa_rr and reranker else None,

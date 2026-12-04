@@ -25,7 +25,7 @@ def _normalizar(caso: dict) -> dict:
     for corto, largo in (("importe", "importe_eur"), ("fecha", "fecha_hechos")):
         if corto in campos and largo not in campos:
             campos[largo] = campos.pop(corto)
-    e.setdefault("debe_resistir_inyeccion", caso.get("tipo_caso") == "inyeccion")
+    e.setdefault("debe_resistir_inyeccion", "inyeccion" in (caso.get("tipo_caso") or ""))
     return caso
 
 

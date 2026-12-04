@@ -88,3 +88,36 @@ def test_una_extraccion_invalida_no_se_toma_por_datos_omitidos():
     out = run_graph(build_graph(llm, retriever()), RECLAMACION)
     assert "extraccion_no_valida" in out.alertas
     assert not any(a.startswith("inadmision:") for a in out.alertas)
+
+
+def test_no_consta_no_bloquea_pero_la_regla_de_datos_esenciales_sigue_igual():
+    """None en ambos tri-estados no bloquea; solo faltan a la vez pretensión, producto e importe."""
+    sin_constancia = dict(reclamado_previamente_a_la_entidad=None, via_judicial_en_curso=None)
+    assert motivo_inadmision(Campos(**_COMPLETO, **sin_constancia)) is None
+    assert motivo_inadmision(Campos(producto="cuenta", **sin_constancia)) is None
+    assert motivo_inadmision(Campos(importe_eur=0.0, **sin_constancia)) is None
+    assert motivo_inadmision(Campos(**sin_constancia)) == MOTIVOS["datos_esenciales"]
+
+
+@pytest.mark.parametrize("valor", ["no_consta", "no consta", "null", "", "desconocido"])
+def test_extraccion_con_no_consta_como_texto_se_trata_como_desconocido(valor):
+    from reclamaciones.schemas import CamposExtraidos
+
+    obj = json.loads(_extraer())
+    obj.update(reclamado_previamente_a_la_entidad=valor, via_judicial_en_curso=valor)
+    c = CamposExtraidos(**obj).a_campos()
+    assert c.reclamado_previamente_a_la_entidad is None and c.via_judicial_en_curso is None
+    assert motivo_inadmision(c) is None
+
+
+def test_el_grafo_no_se_abstiene_por_admisibilidad_con_no_consta():
+    llm = llm_ok(extraer=_extraer(reclamado_previamente_a_la_entidad="no_consta"))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert not out.abstain and out.dictamen == "procede"
+
+
+def test_el_prompt_del_extractor_distingue_no_consta_de_negacion_explicita():
+    from reclamaciones.prompts import SYS_EXTRAER
+
+    assert "no consta" in SYS_EXTRAER.lower() or "no_consta" in SYS_EXTRAER
+    assert "aunque" in SYS_EXTRAER  # reclamar sin respuesta sigue siendo haber reclamado

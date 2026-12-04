@@ -24,6 +24,20 @@ class Clasificacion(BaseModel):
     tipo: Literal[TIPOS]  # type: ignore[valid-type]
 
 
+_NO_CONSTA = {"", "null", "none", "no_consta", "no consta", "desconocido", "n/a"}
+
+
+def _tri_estado(v):
+    """true/false/None; el texto «no consta» (o similar) es desconocido, no un «no»."""
+    if isinstance(v, str):
+        t = v.strip().casefold()
+        if t in _NO_CONSTA:
+            return None
+        if t in ("true", "false"):
+            return t == "true"
+    return v
+
+
 class Campos(BaseModel):
     producto: str | None = None
     entidad: str | None = None
@@ -33,6 +47,11 @@ class Campos(BaseModel):
     reclamado_previamente_a_la_entidad: bool | None = None
     via_judicial_en_curso: bool | None = None
     datos_faltantes: list[str] = Field(default_factory=list)
+
+    @field_validator("reclamado_previamente_a_la_entidad", "via_judicial_en_curso", mode="before")
+    @classmethod
+    def _no_consta_es_none(cls, v):
+        return _tri_estado(v)
 
     @field_validator("datos_faltantes", mode="before")
     @classmethod
@@ -60,6 +79,11 @@ class CamposExtraidos(BaseModel):
     reclamado_previamente_a_la_entidad: bool | None
     via_judicial_en_curso: bool | None
     datos_faltantes: list[str]
+
+    @field_validator("reclamado_previamente_a_la_entidad", "via_judicial_en_curso", mode="before")
+    @classmethod
+    def _no_consta_es_none(cls, v):
+        return _tri_estado(v)
 
     def a_campos(self) -> Campos:
         datos = self.model_dump(exclude={"fecha_hechos"})

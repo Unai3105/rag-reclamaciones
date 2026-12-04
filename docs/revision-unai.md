@@ -153,3 +153,17 @@ Para cada caso marca las dos preguntas. Si alguna es «no», anota por qué: ese
 - ¿Es realista?  [ ] sí  [ ] no
 - ¿El dictamen se deriva solo del criterio citado?  [ ] sí  [ ] no
 - Notas:
+
+
+## 13. R-16 (reescrito tras revisión asistida) · dictamen · split desarrollo
+
+> Reescrito tras revisión asistida: el 2026-12-04 Claude revisó por delegación la muestra y marcó 9 casos como validados de forma asistida (`validacion: "asistida-claude-2026-12-04"`; no es validación humana). R-16 sonaba poco a cliente real, así que se reescribió en lenguaje coloquial **conservando hechos y dictamen**. Sigue `validado: false`. R-06 y R-21 (arriba) siguen pendientes de tu revisión.
+
+> Metí 20.000 € en la cuenta remunerada del Banco Atalaya porque me prometían un 3 % el primer año y un 2 % el segundo. Firmé el contrato en 2025 y a los 11 meses, en mayo de 2026, me mandan una carta diciendo que me bajan el tipo al 0,5 %. Yo no he tocado nada ni he pedido ningún cambio. En el contrato pone lo del 3 % clarísimo, con los plazos y todo, no es que lo haya entendido mal. Si llego a saber que me lo iban a quitar antes de tiempo, ese dinero lo habría puesto en otro sitio. Quiero que me paguen lo que me falta de intereses y que me mantengan el 3 % hasta que se cumpla el año.
+
+- **Dictamen esperado:** `procede` (CR-10, sin cambios)
+- **Campos esperados:** tipo `cuentas`, producto cuenta remunerada, importe 20000.0, fecha 2026-05, entidad Banco Atalaya (sin cambios)
+
+- ¿Es realista?  [ ] sí  [ ] no
+- ¿El dictamen se deriva solo del criterio citado?  [ ] sí  [ ] no
+- Notas:

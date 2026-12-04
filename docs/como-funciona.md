@@ -55,8 +55,7 @@ ni firmado ningún servicio premium [...] Quiero que me devuelvan los 22 euros.�
 | evaluar | 0,36 s | 1205 / 11 | el modelo elige los ids relevantes |
 | dictamen | 1,42 s | 563 / 149 | `procede` |
 
-Recuperación (ids y puntuación RRF): `CR-01` 0,0333; `CR-08` 0,0325; un artículo de la Orden
-EHA/2899... no entró; entraron `BOE-A-2018-16036#ar-35.1` 0,0164, `BOE-A-2012-14363#a1` 0,0161 y
+Recuperación (ids y puntuación RRF): `CR-01` 0,0333; `CR-08` 0,0325; después `BOE-A-2018-16036#ar-35.1` 0,0164, `BOE-A-2012-14363#a1` 0,0161 y
 `BOE-A-2018-16036#df-6.0` 0,0159. El criterio `CR-01` («solo se puede cobrar una comisión si el
 cliente pidió o aceptó el servicio y se prestó») queda primero.
 

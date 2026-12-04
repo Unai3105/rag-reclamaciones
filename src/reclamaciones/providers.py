@@ -21,6 +21,9 @@ from llama_index.core.base.embeddings.base import BaseEmbedding
 from reclamaciones.config import Settings
 from reclamaciones.errors import ModelUnavailable
 
+# bge-reranker admite 8192 tokens; sin tope, 20 pares largos por consulta tardan minutos.
+# 512 es el valor recomendado por el autor del modelo para reranking de pasajes.
+MAX_LEN_RERANKER = 512
 TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 
 
@@ -157,7 +160,9 @@ class CrossEncoderReranker:
                 "(scripts/setup-modelos.ps1)."
             ) from e
         self.name = model_name
-        self._model = CrossEncoder(model_name, model_kwargs=kwargs_dispositivo())
+        self._model = CrossEncoder(
+            model_name, max_length=MAX_LEN_RERANKER, model_kwargs=kwargs_dispositivo()
+        )
 
     def rerank(self, query: str, texts: list[str]) -> list[float]:
         return [float(s) for s in self._model.predict([(query, t) for t in texts])]

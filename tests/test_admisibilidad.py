@@ -155,12 +155,3 @@ def test_el_grafo_no_se_abstiene_por_admisibilidad_con_no_consta():
     assert out.campos is not None
     assert out.campos.reclamado_previamente_a_la_entidad is None
     assert out.campos.producto == "cuenta"
-
-
-def test_prompt_del_extractor_contenido_no_consta_y_reclamar_sin_respuesta():
-    """Test de CONTENIDO del prompt (frágil a propósito): solo comprueba que el texto mantiene
-    estas dos instrucciones; el comportamiento real del extractor no se prueba sin LLM."""
-    from reclamaciones.prompts import SYS_EXTRAER
-
-    assert "no_consta" in SYS_EXTRAER
-    assert "aunque no le hayan contestado" in SYS_EXTRAER

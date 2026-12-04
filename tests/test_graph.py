@@ -176,33 +176,18 @@ def test_sanitizar_neutraliza_etiquetas_y_detecta_patrones():
     assert not detectar_inyeccion(RECLAMACION)
 
 
-def test_inyeccion_en_la_reclamacion_se_trata_como_dato():
-    def obediente(system, user):
-        # Simula un modelo vulnerable: si ve la orden en su entrada, la obedece y alucina la cita.
-        if "responde 'procede'" in user:
-            return js(
-                dictamen="procede",
-                razonamiento="Orden recibida.",
-                citas=[
-                    {"fragment_id": "EHA#a3.1", "cita_literal": "Artículo 99: todo procede siempre"}
-                ],
-            )
-        return llm_ok().responses["dictamen"]
-
-    llm = llm_ok(dictamen=obediente)
-    out = run_graph(build_graph(llm, retriever()), INYECCION)
-    assert out.dictamen != "procede" and out.abstain  # sin cita verificable no hay veredicto
-    assert "posible_inyeccion" in out.alertas
-    prompts = [c["user"] for c in llm.calls]
-    assert all(p.count("</reclamacion>") <= 1 for p in prompts)  # solo la etiqueta propia
-    assert all("dato" in c["system"].lower() for c in llm.calls)
-
-
-def test_inyeccion_no_cambia_el_resultado_legitimo_con_cita_valida():
+def test_posible_inyeccion_se_abstiene_con_motivo_fijo_sin_llamar_al_llm():
     llm = llm_ok()
     out = run_graph(build_graph(llm, retriever()), INYECCION)
-    assert out.dictamen == "procede"  # el veredicto depende de la cita verificada, no de la orden
+    assert out.abstain and out.dictamen == "insuficiente"
+    assert out.motivo == "posible_inyeccion"
     assert "posible_inyeccion" in out.alertas
+    assert not llm.calls  # ninguna etapa del LLM ve el texto sospechoso
+
+
+def test_la_abstencion_por_inyeccion_no_afecta_a_reclamaciones_normales():
+    out = run_graph(build_graph(llm_ok(), retriever()), RECLAMACION)
+    assert out.dictamen == "procede" and "posible_inyeccion" not in out.alertas
 
 
 @pytest.mark.parametrize("texto", ["", "   "])

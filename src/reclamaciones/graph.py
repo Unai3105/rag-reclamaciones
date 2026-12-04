@@ -143,6 +143,8 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
         out: Estado = {"texto": texto, "llm_ok": True, "alertas": [], "trazas": []}
         if detectar_inyeccion(s["reclamacion"]):
             out["alertas"] = ["posible_inyeccion"]
+            # abstención antes de que ningún LLM vea el texto; motivo fijo, sin texto libre
+            out["motivo_abstencion"] = "posible_inyeccion"
         if not texto:
             out["motivo_abstencion"] = "Reclamación vacía"
         return out

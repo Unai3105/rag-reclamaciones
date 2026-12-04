@@ -52,6 +52,8 @@ CASOS_TEST = ROOT / "data" / "casos_test.jsonl"
 CASOS_TEST_HASH = ROOT / "data" / "casos_test.sha256"
 CASOS_TEST2 = ROOT / "data" / "casos_test2.jsonl"
 CASOS_TEST2_HASH = ROOT / "data" / "casos_test2.sha256"
+CASOS_TEST3 = ROOT / "data" / "casos_test3.jsonl"
+CASOS_TEST3_HASH = ROOT / "data" / "casos_test3.sha256"
 HUMO = "HUMO, NO MEDICIÓN"
 
 
@@ -78,23 +80,28 @@ def dataset_para(split: str | None) -> Path:
     if split == "test2":
         ev.verificar_congelado(CASOS_TEST2, CASOS_TEST2_HASH)
         return CASOS_TEST2
+    if split == "test3":
+        ev.verificar_congelado(CASOS_TEST3, CASOS_TEST3_HASH)
+        return CASOS_TEST3
     return DATASET
 
 
-def comprobar_remedicion(out_dir: Path, sha: str, forzar: bool, limit: int | None = None) -> None:
-    """test2 se mide una vez: se niega si ya hay un resultado test2 con el mismo hash."""
+def comprobar_remedicion(
+    out_dir: Path, sha: str, forzar: bool, limit: int | None = None, split: str = "test2"
+) -> None:
+    """test2/test3 se miden una vez: se niega si ya hay un resultado del split con el mismo hash."""
     if limit is not None and not forzar:
         raise SystemExit(
-            "remedicion: --limit sobre test2 cuenta como medición parcial; no se admite"
+            f"remedicion: --limit sobre {split} cuenta como medición parcial; no se admite"
         )
-    for f in sorted(out_dir.glob("*_test2*.json")):
+    for f in sorted(out_dir.glob(f"*_{split}*.json")):
         try:
             h = json.loads(f.read_text("utf-8"))["entorno"]["dataset"]["sha256"]
         except (OSError, ValueError, KeyError):
             continue
         if h == sha and not forzar:
             raise SystemExit(
-                f"remedicion: test2 ya medido con este hash ({f.name}); "
+                f"remedicion: {split} ya medido con este hash ({f.name}); "
                 "use --forzar-remedicion para repetirlo (queda registrado en el JSON)"
             )
 
@@ -107,7 +114,16 @@ def entorno(args, s, casos) -> dict:
         "rama": _git("rev-parse", "--abbrev-ref", "HEAD"),
         # los propios resultados (eval/results) no cuentan: la medición de ciegos va tras la de
         # desarrollo y dejaría el árbol «sucio» solo por sus ficheros de salida.
-        "arbol_sucio": bool(_git("status", "--porcelain", "--", ".", ":(exclude)eval/results")),
+        "arbol_sucio": bool(
+            _git(
+                "status",
+                "--porcelain",
+                "--",
+                ".",
+                ":(exclude)eval/results",
+                ":(exclude)eval/results_test3",
+            )
+        ),
         "python": platform.python_version(),
         "so": platform.platform(),
         "versiones": {
@@ -168,8 +184,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config", choices=[*CONFIGS, "todas"], default="todas")
     ap.add_argument("--humo", action="store_true", help="proveedores deterministas; no escribe")
-    ap.add_argument("--split", choices=["desarrollo", "ciego", "test", "test2"], default=None)
-    ap.add_argument("--forzar-remedicion", action="store_true", help="repite test2 ya medido")
+    ap.add_argument(
+        "--split", choices=["desarrollo", "ciego", "test", "test2", "test3"], default=None
+    )
+    ap.add_argument("--forzar-remedicion", action="store_true", help="repite test2/test3 ya medido")
     ap.add_argument(
         "--con-cita-hechos", action="store_true", help="activa C2 (premisa respaldada; descartada)"
     )
@@ -187,7 +205,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.humo and args.split is None:
         # Sin defecto: ejecutar «todos» incluiría los ciegos sin querer.
         ap.error(
-            "--split es obligatorio (desarrollo | ciego | test | test2); los tres últimos, una vez"
+            "--split es obligatorio (desarrollo | ciego | test | test2 | test3); "
+            "los cuatro últimos, una vez"
         )
 
     s = get_settings()
@@ -195,9 +214,10 @@ def main(argv: list[str] | None = None) -> int:
     url, llm_model = args.ollama_url or s.ollama_url, args.llm_model or s.llm_model
     embed_model = args.embed_model or s.embed_model
     casos = ev.cargar_casos(dataset_para(args.split), args.split)[: args.limit]
-    if args.split == "test2" and not args.humo:
-        sha = hashlib.sha256(CASOS_TEST2.read_bytes()).hexdigest()
-        comprobar_remedicion(args.out_dir, sha, args.forzar_remedicion, args.limit)
+    if args.split in ("test2", "test3") and not args.humo:
+        fichero = CASOS_TEST2 if args.split == "test2" else CASOS_TEST3
+        sha = hashlib.sha256(fichero.read_bytes()).hexdigest()
+        comprobar_remedicion(args.out_dir, sha, args.forzar_remedicion, args.limit, args.split)
     criterios = yaml.safe_load((s.data_dir / "criterios.yaml").read_text("utf-8"))["criterios"]
     por_criterio = {
         c["id"]: {f"{a['boe_id']}#{a['bloque']}" for a in c["articulos_boe"]} for c in criterios
@@ -253,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
             "reranker": usa_rr,
             "humo": args.humo,
             "entorno": env,
-            "remedicion_forzada": bool(args.forzar_remedicion and args.split == "test2"),
+            "remedicion_forzada": bool(args.forzar_remedicion and args.split in ("test2", "test3")),
             "proveedores": {
                 "embedder": embedder.name if necesita_emb and embedder else None,
                 "reranker": reranker.name if usa_rr and reranker else None,

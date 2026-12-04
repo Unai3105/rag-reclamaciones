@@ -314,7 +314,7 @@ def main(argv=None) -> None:
     if args.md:
         args.md.write_text(salida, encoding="utf-8", newline="\n")
     else:
-        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8")  # también con --json (consola cp1252)
         print(salida)
 
 

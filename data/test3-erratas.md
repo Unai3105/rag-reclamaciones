@@ -30,6 +30,6 @@ especificación daba por supuestos, por lo que el veredicto previsto dejó de se
 
 ## C. Consecuencia
 
-Dictamen: el gold coincide con la especificación en 33 de 40 casos (los 5 de la tabla A más
-S3-20, S3-21 y S3-22). Reclamado previamente: difiere solo S3-02. Vía judicial: sin diferencias.
+Dictamen: el gold coincide con la especificación en 33 de 40 casos (difieren los 4 de la tabla A
+con campo dictamen: S3-05, S3-19, S3-23 y S3-33, más S3-20, S3-21 y S3-22 de la tabla B). Reclamado previamente: difiere solo S3-02. Vía judicial: sin diferencias.
 Reparto final y desequilibrio de clases: `docs/test3-resultados.md`.

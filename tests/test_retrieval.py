@@ -179,3 +179,14 @@ def test_sin_consultas_extra_el_resultado_no_cambia():
     a = [h.node_id for h in r.retrieve("comisión pactada", top_k=3)]
     b = [h.node_id for h in r.retrieve("comisión pactada", top_k=3, extra_queries=[])]
     assert a == b
+
+
+def test_wilson_coincide_con_valores_de_referencia():
+    from reclamaciones.metrics import wilson
+
+    lo, hi = wilson(5, 8)  # abstención 5/8 de la auditoría: [0,31-0,86]
+    assert (round(lo, 2), round(hi, 2)) == (0.31, 0.86)
+    lo, hi = wilson(19, 26)  # dictamen 0,73: [0,54-0,86]
+    assert (round(lo, 2), round(hi, 2)) == (0.54, 0.86)
+    assert wilson(0, 0) is None
+    assert wilson(10, 10)[1] == 1.0 or wilson(10, 10)[1] > 0.99

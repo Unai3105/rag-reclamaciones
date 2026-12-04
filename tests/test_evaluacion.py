@@ -401,3 +401,19 @@ def test_run_eval_split_test_verifica_el_hash_antes_de_medir(tmp_path, monkeypat
     with pytest.raises(ValueError, match="congelado"):
         re_.dataset_para("test")
     assert re_.dataset_para("desarrollo") == re_.DATASET  # los demás splits no se verifican
+
+
+def test_tabla_con_intervalos_de_wilson_para_dictamen_abstencion_y_cita():
+    tabla = _cargar_tabla()
+    m = {
+        "n_casos": 26,
+        "dictamen": 19 / 26,
+        "abstencion_correcta": 5 / 8,
+        "n_esperado_abstencion": 8,
+        "cita_correcta": 0.5,
+        "n_con_dictamen_emitido": 10,
+    }
+    r = {"config": "hibrida", "dictamen": {"estado": "medido", "metricas": m}}
+    md = tabla.generar_intervalos([r])
+    assert "| hibrida | 0,73 [0,54-0,86] (n=26) | 0,62 [0,31-0,86] (n=8) |" in md
+    assert "0,50 [0,24-0,76] (n=10)" in md

@@ -7,9 +7,14 @@ como tal, sin cifras.
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from reclamaciones.metrics import wilson  # noqa: E402
+
 ORDEN = ["bm25", "base", "hibrida", "hibrida_rerank"]
 REC = ("hit@1", "hit@3", "hit@5", "mrr", "recall_criterio@5", "recall_articulo@5")
 DIC = (
@@ -63,6 +68,35 @@ def generar(paths: list[Path]) -> str:
     return "\n".join(out) + "\n"
 
 
+NL = chr(10)
+
+
+def _con_ic(tasa, n: int | None) -> str:
+    if tasa is None or not n:
+        return "n/d"
+    lo, hi = wilson(round(tasa * n), n)
+    return f"{tasa:.2f} [{lo:.2f}-{hi:.2f}] (n={n})".replace(".", ",")
+
+
+def generar_intervalos(res: list[dict]) -> str:
+    """Dictamen, abstención correcta y cita con intervalo de Wilson 95 % y n (coma decimal)."""
+    out = [
+        "| Configuración | Dictamen | Abstención correcta | Cita correcta |",
+        "|---|---|---|---|",
+    ]
+    for r in res:
+        if r["dictamen"]["estado"] != "medido":
+            out.append(f"| {r['config']} | no disponible | no disponible | no disponible |")
+            continue
+        m = r["dictamen"]["metricas"]
+        out.append(
+            f"| {r['config']} | {_con_ic(m['dictamen'], m['n_casos'])} | "
+            f"{_con_ic(m['abstencion_correcta'], m['n_esperado_abstencion'])} | "
+            f"{_con_ic(m['cita_correcta'], m['n_con_dictamen_emitido'])} |"
+        )
+    return NL.join(out) + NL
+
+
 def elegir(directorio: Path, fecha: str | None, split: str = "todos") -> list[Path]:
     """Un resultado por configuración y split (el de fecha más reciente)."""
     por_config: dict[str, Path] = {}
@@ -77,14 +111,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", type=Path, default=ROOT / "eval" / "results")
     ap.add_argument("--fecha")
-    ap.add_argument("--split", default="todos", choices=["todos", "desarrollo", "ciego"])
+    ap.add_argument("--split", default="todos", choices=["todos", "desarrollo", "ciego", "test"])
+    ap.add_argument("--intervalos", action="store_true", help="tabla con IC de Wilson 95 %")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     paths = elegir(args.dir, args.fecha, args.split)
     if not paths:
         print("No hay resultados en", args.dir)
         return 1
-    md = generar(paths)
+    if args.intervalos:
+        res = [json.loads(p.read_text("utf-8")) for p in paths]
+        res.sort(key=lambda r: ORDEN.index(r["config"]) if r["config"] in ORDEN else len(ORDEN))
+        md = generar_intervalos(res)
+    else:
+        md = generar(paths)
     print(md)
     if args.out:
         args.out.write_text(md, encoding="utf-8")

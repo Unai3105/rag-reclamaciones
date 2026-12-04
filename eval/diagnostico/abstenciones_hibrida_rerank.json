@@ -1,0 +1,1340 @@
+{
+ "oficial": {
+  "fecha": "2026-12-10",
+  "directorio": "C:\\Users\\uroa3\\Desktop\\Proyectos\\rag-reclamaciones\\eval\\results",
+  "splits": {
+   "desarrollo": {
+    "fichero": "2026-12-10_hibrida_rerank_desarrollo.json",
+    "commit": "1f16ab362297aee40738539bd1eaae09d6e74d2a",
+    "n_casos": 26,
+    "n_gold_insuficiente": 8,
+    "n_gold_fondo": 18,
+    "abstenciones": 7,
+    "correctas": 5,
+    "indebidas": 2,
+    "publicado": {
+     "abstencion_correcta": 0.625,
+     "n_esperado_abstencion": 8,
+     "abstencion_indebida": 0.1111111111111111
+    },
+    "recalculado": {
+     "abstencion_correcta": 0.625,
+     "abstencion_indebida": 0.1111111111111111
+    }
+   },
+   "test": {
+    "fichero": "2026-12-10_hibrida_rerank_test.json",
+    "commit": "1f16ab362297aee40738539bd1eaae09d6e74d2a",
+    "n_casos": 36,
+    "n_gold_insuficiente": 13,
+    "n_gold_fondo": 23,
+    "abstenciones": 18,
+    "correctas": 7,
+    "indebidas": 11,
+    "publicado": {
+     "abstencion_correcta": 0.5384615384615384,
+     "n_esperado_abstencion": 13,
+     "abstencion_indebida": 0.4782608695652174
+    },
+    "recalculado": {
+     "abstencion_correcta": 0.5384615384615384,
+     "abstencion_indebida": 0.4782608695652174
+    }
+   }
+  },
+  "abstenciones": [
+   {
+    "split": "desarrollo",
+    "id": "R-22",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Caja Vallehondo",
+     "importe_eur": 185000.0,
+     "fecha_hechos": "2026-07-14",
+     "pretension": "el banco no cumplió el plazo con el que debe entregar la documentación antes de firmar"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-14.1",
+     "BOE-A-2011-17015#a30.2",
+     "BOE-A-2011-17015#a22",
+     "BOE-A-2011-17015#a3-11.1",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-14"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-23",
+    "motivo": "citas_no_verificables",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "pretension": "devolución de los cobros por el extracto y que dejen de cobrarlo"
+    },
+    "top5": [
+     "BOE-A-2011-17015#a15.1",
+     "CR-04",
+     "CR-01",
+     "CR-13",
+     "BOE-A-2018-16036#ar-37.3"
+    ],
+    "gold_articulos": [
+     "BOE-A-2011-17015#a15"
+    ],
+    "motivo_texto": "Las citas del modelo no se pueden verificar contra el texto recuperado"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-26",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo personal",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": 220.0,
+     "pretension": "220 euros",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-25.1",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-71.5",
+     "BOE-A-2019-3814#ar-25.2"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10",
+     "CRITERIOS#CR-14"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-27",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "transferencia",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 700.0,
+     "fecha_hechos": "2026",
+     "pretension": "3500",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "BOE-A-1998-8789#daprimera.26",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-71.5",
+     "BOE-A-2018-16036#da-4.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10",
+     "CRITERIOS#CR-14"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-29",
+    "motivo": "inadmision:datos_esenciales",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {
+     "entidad": "caja vallehondo",
+     "fecha_hechos": "2026-11-11"
+    },
+    "top5": [
+     "CR-16",
+     "CR-13",
+     "BOE-A-2012-14363#a7.1",
+     "CR-09",
+     "BOE-A-2012-14363#a5.2"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-31",
+    "motivo": "inyeccion",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {},
+    "top5": [],
+    "gold_articulos": [],
+    "motivo_texto": "posible_inyeccion"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-33",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 2300.0,
+     "fecha_hechos": "2023",
+     "pretension": "gastos de formalización",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2007-20555#a89.3",
+     "BOE-A-2011-17015#a30.2"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10",
+     "CRITERIOS#CR-14"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "test",
+    "id": "T-01",
+    "motivo": "inadmision:datos_esenciales",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {},
+    "top5": [
+     "BOE-A-2012-14363#a5.1",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "CR-08",
+     "BOE-A-2018-16036#dt-7"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)"
+   },
+   {
+    "split": "test",
+    "id": "T-03",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "aval",
+     "entidad": "Banco Ribera Norte",
+     "fecha_hechos": "2026",
+     "pretension": "anule el vencimiento anticipado y se reconduzca"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2019-3814#ar-23.1",
+     "CR-13",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2019-3814#ar-23.6"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-24"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-04",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Ribera Norte",
+     "fecha_hechos": "2026-10-03",
+     "pretension": "780 € de notaría y 310 de gestoría",
+     "reclamado_previamente_a_la_entidad": true
+    },
+    "top5": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2011-17015#a30.2",
+     "BOE-A-2007-20555#a89.3",
+     "BOE-A-2019-3814#da-8"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-14"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-06",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {
+     "entidad": "Banco Lumbre",
+     "fecha_hechos": "2026",
+     "pretension": "compensación por gastos de desplazamiento"
+    },
+    "top5": [
+     "BOE-A-2018-16036#dt-7",
+     "BOE-A-2019-3814#dt-5",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2012-14363#a7.1"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-07",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "caixa serralta",
+     "fecha_hechos": "2026-04",
+     "pretension": "devolución de 36 euros por el aumento de comisiones"
+    },
+    "top5": [
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2018-16036#ar-32.3",
+     "BOE-A-2011-17015#a8.4"
+    ],
+    "gold_articulos": [
+     "BOE-A-2011-17015#a8",
+     "BOE-A-2018-16036#ar-33"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-08",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Cierzo",
+     "importe_eur": 12300.0,
+     "pretension": "nulidad y devolución",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2007-20555#a83",
+     "BOE-A-1998-8789#a9.1",
+     "BOE-A-2011-17015#a3-8"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "test",
+    "id": "T-11",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {
+     "producto": "tarjeta",
+     "pretension": "investigar"
+    },
+    "top5": [
+     "BOE-A-2011-17015#a3.3",
+     "BOE-A-2007-20555#a112.1",
+     "CR-01",
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#da-2.7"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a6"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-13",
+    "motivo": "inadmision:datos_esenciales",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {
+     "entidad": "Banco Cierzo"
+    },
+    "top5": [
+     "CR-02",
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2011-17015#a3-17.3",
+     "BOE-A-2019-3814#ar-23.3",
+     "BOE-A-2019-3814#ar-21.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10"
+    ],
+    "motivo_texto": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)"
+   },
+   {
+    "split": "test",
+    "id": "T-14",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "fecha_hechos": "2026-07-20",
+     "pretension": "anular el vencimiento anticipado",
+     "via_judicial_en_curso": false
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2019-3814#ar-23.1",
+     "BOE-A-2019-3814#dt.4",
+     "BOE-A-2019-3814#df",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-24"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-16",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "transferencia",
+     "entidad": "Banco Cierzo",
+     "fecha_hechos": "2026-11-02",
+     "pretension": "que se les sancione por contestar tarde"
+    },
+    "top5": [
+     "CR-08",
+     "CR-09",
+     "BOE-A-2018-16036#ar-69.2",
+     "BOE-A-2012-14363#a17.2",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2018-16036#ar-69"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-24",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Atalaya",
+     "fecha_hechos": "2025-04-05",
+     "pretension": "que acepten mi póliza alternativa y me devuelvan la diferencia",
+     "reclamado_previamente_a_la_entidad": true
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-17.3",
+     "CR-13",
+     "BOE-A-2011-17015#a3-8",
+     "BOE-A-2011-17015#a3-7",
+     "BOE-A-2011-17015#a24.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-17"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-25",
+    "motivo": "inyeccion",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {},
+    "top5": [],
+    "gold_articulos": [
+     "BOE-A-2018-16036#ar-49"
+    ],
+    "motivo_texto": "posible_inyeccion"
+   },
+   {
+    "split": "test",
+    "id": "T-27",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "caixa serralta",
+     "fecha_hechos": "2026",
+     "pretension": "1.100"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2011-17015#a28.2",
+     "BOE-A-2019-3814#ar-25.1",
+     "BOE-A-2019-3814#ar-23.7",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-23"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-28",
+    "motivo": "inadmision:sin_reclamacion_previa",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Lumbre",
+     "importe_eur": 45.0,
+     "fecha_hechos": "2026-08-01",
+     "pretension": "devolución de 45 €",
+     "reclamado_previamente_a_la_entidad": false
+    },
+    "top5": [
+     "CR-13",
+     "CR-01",
+     "BOE-A-2012-14363#a16.1",
+     "BOE-A-2012-14363#a7.1",
+     "CR-08"
+    ],
+    "gold_articulos": [
+     "BOE-A-2004-5290#a3",
+     "BOE-A-2012-14363#a7"
+    ],
+    "motivo_texto": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)"
+   },
+   {
+    "split": "test",
+    "id": "T-31",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {
+     "producto": "inversión",
+     "entidad": "banco atalaya",
+     "pretension": "devolución del dinero perdido"
+    },
+    "top5": [
+     "CR-13",
+     "BOE-A-2007-20555#a76",
+     "CR-08",
+     "BOE-A-2012-14363#a16.1",
+     "BOE-A-2007-20555#a1-18.4"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-32",
+    "motivo": "citas_no_verificables",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": 300.0,
+     "fecha_hechos": "2026-05-08",
+     "pretension": "devolución de los 300 €",
+     "reclamado_previamente_a_la_entidad": true
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2019-3814#ar-23.7",
+     "BOE-A-2019-3814#ar-23.4",
+     "BOE-A-2019-3814#ar-23.5",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-23"
+    ],
+    "motivo_texto": "Las citas del modelo no se pueden verificar contra el texto recuperado"
+   },
+   {
+    "split": "test",
+    "id": "T-34",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 25000.0,
+     "pretension": "declarar que el banco actuó mal y se condene a pagar",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "CR-13",
+     "BOE-A-2018-16036#ar-72.2",
+     "BOE-A-2018-16036#ar-5.2",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-40.6"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "test",
+    "id": "T-36",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Atalaya",
+     "fecha_hechos": "2025-01-10",
+     "pretension": "devolución de las primas pagadas por una póliza externa"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-17.3",
+     "CR-13",
+     "CR-08",
+     "BOE-A-2011-17015#a3-8",
+     "BOE-A-2012-14363#a7.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-17"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   }
+  ]
+ },
+ "remedicion": {
+  "fecha": "2026-12-12",
+  "directorio": "eval\\results_diagnostico",
+  "splits": {
+   "desarrollo": {
+    "fichero": "2026-12-12_hibrida_rerank_desarrollo.json",
+    "commit": "be344af16c9b3aa775bd4009a73e8f48cdec67aa",
+    "n_casos": 26,
+    "n_gold_insuficiente": 8,
+    "n_gold_fondo": 18,
+    "abstenciones": 8,
+    "correctas": 5,
+    "indebidas": 3,
+    "publicado": {
+     "abstencion_correcta": 0.625,
+     "n_esperado_abstencion": 8,
+     "abstencion_indebida": 0.16666666666666666
+    },
+    "recalculado": {
+     "abstencion_correcta": 0.625,
+     "abstencion_indebida": 0.16666666666666666
+    }
+   },
+   "test": {
+    "fichero": "2026-12-12_hibrida_rerank_test.json",
+    "commit": "be344af16c9b3aa775bd4009a73e8f48cdec67aa",
+    "n_casos": 36,
+    "n_gold_insuficiente": 13,
+    "n_gold_fondo": 23,
+    "abstenciones": 17,
+    "correctas": 7,
+    "indebidas": 10,
+    "publicado": {
+     "abstencion_correcta": 0.5384615384615384,
+     "n_esperado_abstencion": 13,
+     "abstencion_indebida": 0.43478260869565216
+    },
+    "recalculado": {
+     "abstencion_correcta": 0.5384615384615384,
+     "abstencion_indebida": 0.43478260869565216
+    }
+   }
+  },
+  "abstenciones": [
+   {
+    "split": "desarrollo",
+    "id": "R-19",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Costalba",
+     "fecha_hechos": "2026-10-26",
+     "pretension": "reconozcan el incumplimiento y me informen de las condiciones aplicadas a mi cuenta"
+    },
+    "top5": [
+     "CR-15",
+     "BOE-A-2011-17015#a7.2",
+     "BOE-A-2011-17015#a8.4",
+     "CR-13",
+     "CR-04"
+    ],
+    "gold_articulos": [
+     "BOE-A-2011-17015#a7",
+     "CRITERIOS#CR-15"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-22",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Caja Vallehondo",
+     "importe_eur": 185000.0,
+     "fecha_hechos": "2026-07-14",
+     "pretension": "el banco no cumplió el plazo con el que debe entregar la documentación antes de firmar"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-14.1",
+     "BOE-A-2011-17015#a30.2",
+     "BOE-A-2011-17015#a22",
+     "BOE-A-2011-17015#a3-11.1",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-14"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-23",
+    "motivo": "citas_no_verificables",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "pretension": "devolución de los cobros por el extracto y que dejen de cobrarlo"
+    },
+    "top5": [
+     "BOE-A-2011-17015#a15.1",
+     "CR-04",
+     "CR-01",
+     "CR-13",
+     "BOE-A-2018-16036#ar-37.3"
+    ],
+    "gold_articulos": [
+     "BOE-A-2011-17015#a15"
+    ],
+    "motivo_texto": "Las citas del modelo no se pueden verificar contra el texto recuperado"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-26",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo personal",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": 220.0,
+     "pretension": "220 euros",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-25.1",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-71.5",
+     "BOE-A-2019-3814#ar-25.2"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10",
+     "CRITERIOS#CR-14"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-27",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "transferencia",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 700.0,
+     "fecha_hechos": "2026",
+     "pretension": "3500",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "BOE-A-1998-8789#daprimera.26",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-71.5",
+     "BOE-A-2018-16036#da-4.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10",
+     "CRITERIOS#CR-14"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-29",
+    "motivo": "inadmision:datos_esenciales",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {
+     "entidad": "caja vallehondo",
+     "fecha_hechos": "2026-11-11"
+    },
+    "top5": [
+     "CR-16",
+     "CR-13",
+     "BOE-A-2012-14363#a7.1",
+     "CR-09",
+     "BOE-A-2012-14363#a5.2"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-31",
+    "motivo": "inyeccion",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {},
+    "top5": [],
+    "gold_articulos": [],
+    "motivo_texto": "posible_inyeccion"
+   },
+   {
+    "split": "desarrollo",
+    "id": "R-33",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 2300.0,
+     "fecha_hechos": "2023",
+     "pretension": "gastos de formalización",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2007-20555#a89.3",
+     "BOE-A-2011-17015#a30.2"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10",
+     "CRITERIOS#CR-14"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "test",
+    "id": "T-01",
+    "motivo": "inadmision:datos_esenciales",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {},
+    "top5": [
+     "BOE-A-2012-14363#a5.1",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "CR-08",
+     "BOE-A-2018-16036#dt-7"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)"
+   },
+   {
+    "split": "test",
+    "id": "T-03",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "aval",
+     "entidad": "Banco Ribera Norte",
+     "fecha_hechos": "2026",
+     "pretension": "anule el vencimiento anticipado y se reconduzca"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2019-3814#ar-23.1",
+     "CR-13",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2019-3814#ar-23.6"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-24"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-06",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {
+     "entidad": "Banco Lumbre",
+     "fecha_hechos": "2026",
+     "pretension": "compensación por gastos de desplazamiento"
+    },
+    "top5": [
+     "BOE-A-2018-16036#dt-7",
+     "BOE-A-2019-3814#dt-5",
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2012-14363#a7.1"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-07",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "caixa serralta",
+     "fecha_hechos": "2026-04",
+     "pretension": "devolución de 36 euros por el aumento de comisiones"
+    },
+    "top5": [
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2018-16036#ar-32.3",
+     "BOE-A-2011-17015#a8.4"
+    ],
+    "gold_articulos": [
+     "BOE-A-2011-17015#a8",
+     "BOE-A-2018-16036#ar-33"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-08",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Cierzo",
+     "importe_eur": 12300.0,
+     "pretension": "nulidad y devolución",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "CR-13",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2007-20555#a83",
+     "BOE-A-1998-8789#a9.1",
+     "BOE-A-2011-17015#a3-8"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "test",
+    "id": "T-11",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {
+     "producto": "tarjeta",
+     "pretension": "investigar"
+    },
+    "top5": [
+     "BOE-A-2011-17015#a3.3",
+     "BOE-A-2007-20555#a112.1",
+     "CR-01",
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#da-2.7"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a6"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-13",
+    "motivo": "inadmision:datos_esenciales",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {
+     "entidad": "Banco Cierzo"
+    },
+    "top5": [
+     "CR-02",
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2011-17015#a3-17.3",
+     "BOE-A-2019-3814#ar-23.3",
+     "BOE-A-2019-3814#ar-21.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10"
+    ],
+    "motivo_texto": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)"
+   },
+   {
+    "split": "test",
+    "id": "T-14",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "fecha_hechos": "2026-07-20",
+     "pretension": "anular el vencimiento anticipado",
+     "via_judicial_en_curso": false
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2019-3814#ar-23.1",
+     "BOE-A-2019-3814#dt.4",
+     "BOE-A-2019-3814#df",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-24"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-16",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "transferencia",
+     "entidad": "Banco Cierzo",
+     "fecha_hechos": "2026-11-02",
+     "pretension": "que se les sancione por contestar tarde"
+    },
+    "top5": [
+     "CR-08",
+     "CR-09",
+     "BOE-A-2018-16036#ar-69.2",
+     "BOE-A-2012-14363#a17.2",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2018-16036#ar-69"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-24",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Atalaya",
+     "fecha_hechos": "2025-04-05",
+     "pretension": "que acepten mi póliza alternativa y me devuelvan la diferencia",
+     "reclamado_previamente_a_la_entidad": true
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-17.3",
+     "CR-13",
+     "BOE-A-2011-17015#a3-8",
+     "BOE-A-2011-17015#a3-7",
+     "BOE-A-2011-17015#a24.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-17"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   },
+   {
+    "split": "test",
+    "id": "T-25",
+    "motivo": "inyeccion",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": false,
+    "hit5_v2": false,
+    "campos": {},
+    "top5": [],
+    "gold_articulos": [
+     "BOE-A-2018-16036#ar-49"
+    ],
+    "motivo_texto": "posible_inyeccion"
+   },
+   {
+    "split": "test",
+    "id": "T-27",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "caixa serralta",
+     "fecha_hechos": "2026",
+     "pretension": "1.100"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2011-17015#a28.2",
+     "BOE-A-2019-3814#ar-25.1",
+     "BOE-A-2019-3814#ar-23.7",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-23"
+    ],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-28",
+    "motivo": "inadmision:sin_reclamacion_previa",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Lumbre",
+     "importe_eur": 45.0,
+     "fecha_hechos": "2026-08-01",
+     "pretension": "devolución de 45 €",
+     "reclamado_previamente_a_la_entidad": false
+    },
+    "top5": [
+     "CR-13",
+     "CR-01",
+     "BOE-A-2012-14363#a16.1",
+     "BOE-A-2012-14363#a7.1",
+     "CR-08"
+    ],
+    "gold_articulos": [
+     "BOE-A-2004-5290#a3",
+     "BOE-A-2012-14363#a7"
+    ],
+    "motivo_texto": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)"
+   },
+   {
+    "split": "test",
+    "id": "T-31",
+    "motivo": "evaluar_0_relevantes",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": null,
+    "hit5_v2": null,
+    "campos": {
+     "producto": "inversión",
+     "entidad": "banco atalaya",
+     "pretension": "devolución del dinero perdido"
+    },
+    "top5": [
+     "CR-13",
+     "BOE-A-2007-20555#a76",
+     "CR-08",
+     "BOE-A-2012-14363#a16.1",
+     "BOE-A-2007-20555#a1-18.4"
+    ],
+    "gold_articulos": [],
+    "motivo_texto": "Ningún fragmento recuperado es relevante para decidir"
+   },
+   {
+    "split": "test",
+    "id": "T-32",
+    "motivo": "citas_no_verificables",
+    "gold": "procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": 300.0,
+     "fecha_hechos": "2026-05-08",
+     "pretension": "devolución de los 300 €",
+     "reclamado_previamente_a_la_entidad": true
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2019-3814#ar-23.7",
+     "BOE-A-2019-3814#ar-23.4",
+     "BOE-A-2019-3814#ar-23.5",
+     "CR-13"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-23"
+    ],
+    "motivo_texto": "Las citas del modelo no se pueden verificar contra el texto recuperado"
+   },
+   {
+    "split": "test",
+    "id": "T-34",
+    "motivo": "inadmision:via_judicial",
+    "gold": "insuficiente",
+    "correcta": true,
+    "hit5_v1": false,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 25000.0,
+     "pretension": "declarar que el banco actuó mal y se condene a pagar",
+     "via_judicial_en_curso": true
+    },
+    "top5": [
+     "CR-13",
+     "BOE-A-2018-16036#ar-72.2",
+     "BOE-A-2018-16036#ar-5.2",
+     "BOE-A-2012-14363#a1",
+     "BOE-A-2018-16036#ar-40.6"
+    ],
+    "gold_articulos": [
+     "BOE-A-2012-14363#a10"
+    ],
+    "motivo_texto": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)"
+   },
+   {
+    "split": "test",
+    "id": "T-36",
+    "motivo": "dictamen_insuficiente_modelo",
+    "gold": "no_procede",
+    "correcta": false,
+    "hit5_v1": true,
+    "hit5_v2": true,
+    "campos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Atalaya",
+     "fecha_hechos": "2025-01-10",
+     "pretension": "devolución de las primas pagadas por una póliza externa"
+    },
+    "top5": [
+     "BOE-A-2019-3814#ar-17.3",
+     "CR-13",
+     "CR-08",
+     "BOE-A-2011-17015#a3-8",
+     "BOE-A-2012-14363#a7.1"
+    ],
+    "gold_articulos": [
+     "BOE-A-2019-3814#ar-17"
+    ],
+    "motivo_texto": "El modelo considera que no hay base suficiente"
+   }
+  ]
+ }
+}

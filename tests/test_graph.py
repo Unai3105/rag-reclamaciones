@@ -37,7 +37,9 @@ def llm_ok(**over):
         "clasificar": js(tipo="comisiones"),
         "extraer": js(
             producto="cuenta",
+            entidad=None,
             importe_eur=30,
+            fecha_hechos=None,
             pretension="devolución de la comisión",
             reclamado_previamente_a_la_entidad=True,
             datos_faltantes=[],
@@ -112,7 +114,7 @@ def test_json_invalido_se_reintenta_una_vez():
 class LLMCaido:
     name = "caido"
 
-    def complete(self, system, user, *, stage=""):
+    def complete(self, system, user, *, stage="", schema=None):
         raise LLMUnavailable("Ollama no responde")
 
 
@@ -262,3 +264,53 @@ def test_traza_de_llamada_correcta_cuenta_invalidas_previas():
     out = run_graph(build_graph(llm, retriever()), RECLAMACION)
     tr = next(t for t in out.trazas if t["etapa"] == "clasificar")
     assert tr["intentos"] == 2 and tr["invalidas"] == 1 and tr["valido"] is True
+
+
+# --- salida estructurada (JSON Schema en `format`) -------------------------------------------
+def test_las_cuatro_etapas_piden_salida_con_esquema():
+    llm = llm_ok()
+    run_graph(build_graph(llm, retriever()), RECLAMACION)
+    esquemas = {c["stage"]: c["schema"] for c in llm.calls}
+    assert set(esquemas) == {"clasificar", "extraer", "evaluar", "dictamen"}
+    assert all(isinstance(e, dict) and e.get("type") == "object" for e in esquemas.values())
+    assert set(esquemas["clasificar"]["properties"]["tipo"]["enum"]) >= {"comisiones", "otros"}
+    assert set(esquemas["dictamen"]["properties"]["dictamen"]["enum"]) == {
+        "procede",
+        "no_procede",
+        "insuficiente",
+    }
+
+
+def test_el_esquema_de_extraccion_pide_la_fecha_en_partes_y_nada_opcional():
+    llm = llm_ok()
+    run_graph(build_graph(llm, retriever()), RECLAMACION)
+    esq = next(c["schema"] for c in llm.calls if c["stage"] == "extraer")
+    assert "fecha_hechos" in esq["required"] and "importe_eur" in esq["required"]
+    texto = json.dumps(esq)
+    assert all(k in texto for k in ('"dia"', '"mes"', '"anio"'))
+
+
+def test_la_fecha_en_partes_se_compone_en_iso_por_codigo():
+    casos = [
+        ({"dia": 14, "mes": 3, "anio": 2026}, "2026-03-14"),
+        ({"dia": None, "mes": 5, "anio": 2026}, "2026-05"),
+        ({"dia": 7, "mes": None, "anio": 2026}, "2026"),
+        ({"dia": 7, "mes": 5, "anio": None}, None),
+        ({"dia": None, "mes": None, "anio": None}, None),
+        ({"dia": 31, "mes": 2, "anio": 2026}, None),  # fecha imposible: no se inventa
+        (None, None),
+    ]
+    for partes, iso in casos:
+        llm = llm_ok(
+            extraer=js(
+                producto=None,
+                entidad=None,
+                importe_eur=None,
+                fecha_hechos=partes,
+                pretension=None,
+                reclamado_previamente_a_la_entidad=None,
+                datos_faltantes=[],
+            )
+        )
+        out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+        assert out.campos.fecha_hechos == iso, partes

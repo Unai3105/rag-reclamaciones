@@ -15,11 +15,12 @@ SYS_CLASIFICAR = (
 
 SYS_EXTRAER = (
     f"Extraes campos de reclamaciones bancarias. {REGLA_DATOS}\n"
-    "Responde solo JSON con las claves: producto (nombre genérico en minúsculas: cuenta "
+    "Responde solo JSON con todas estas claves: producto (nombre genérico en minúsculas: cuenta "
     "corriente, tarjeta, transferencia, préstamo personal, préstamo hipotecario, aval, línea "
     "de crédito...), entidad, importe_eur (número en euros, sin símbolo, de la cantidad "
-    "reclamada o cobrada; null si no aparece), fecha_hechos (formato ISO AAAA-MM-DD, o "
-    "AAAA-MM si solo se sabe el mes; null si no aparece), pretension, "
+    "reclamada o cobrada; null si no aparece), fecha_hechos (objeto con dia, mes y anio, "
+    "enteros; null en la parte que no aparezca, o todo el objeto null si no hay fecha), "
+    "pretension, "
     "reclamado_previamente_a_la_entidad (true/false/null), datos_faltantes (lista de textos; "
     "lista vacía si no falta nada, nunca null). Usa null si el dato no aparece; no inventes."
 )

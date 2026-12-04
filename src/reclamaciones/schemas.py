@@ -1,6 +1,7 @@
 """Salida estructurada (Pydantic) del dictamen."""
 
-from typing import Literal
+from datetime import date
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -36,6 +37,61 @@ class Campos(BaseModel):
     @classmethod
     def _null_es_lista_vacia(cls, v):
         return [] if v is None else v
+
+
+class FechaPartes(BaseModel):
+    dia: int | None
+    mes: int | None
+    anio: int | None
+
+
+class CamposExtraidos(BaseModel):
+    """Lo que el LLM devuelve en la extracción. Todos los campos son obligatorios (admiten null).
+
+    La fecha viaja en partes: el modelo no compone texto ISO, lo hace `a_campos()` por código.
+    """
+
+    producto: str | None
+    entidad: str | None
+    importe_eur: float | None
+    fecha_hechos: FechaPartes | None
+    pretension: str | None
+    reclamado_previamente_a_la_entidad: bool | None
+    datos_faltantes: list[str]
+
+    def a_campos(self) -> Campos:
+        datos = self.model_dump(exclude={"fecha_hechos"})
+        return Campos(**datos, fecha_hechos=fecha_iso(self.fecha_hechos))
+
+
+def fecha_iso(f: FechaPartes | None) -> str | None:
+    """AAAA-MM-DD, AAAA-MM o AAAA según las partes conocidas; None si falta el año o no existe."""
+    if f is None or f.anio is None:
+        return None
+    if f.mes is None:
+        return f"{f.anio:04d}" if 1 <= f.anio <= 9999 else None
+    try:
+        date(f.anio, f.mes, f.dia or 1)
+    except ValueError:
+        return None
+    return f"{f.anio:04d}-{f.mes:02d}" + (f"-{f.dia:02d}" if f.dia else "")
+
+
+def json_schema(modelo: type[BaseModel]) -> dict[str, Any]:
+    """JSON Schema del modelo con los `$ref` resueltos (el decodificador de Ollama los evita)."""
+    esquema = modelo.model_json_schema()
+    defs = esquema.pop("$defs", {})
+
+    def resolver(nodo: Any) -> Any:
+        if isinstance(nodo, dict):
+            if "$ref" in nodo:
+                return resolver(defs[nodo["$ref"].rsplit("/", 1)[-1]])
+            return {k: resolver(v) for k, v in nodo.items()}
+        if isinstance(nodo, list):
+            return [resolver(v) for v in nodo]
+        return nodo
+
+    return resolver(esquema)
 
 
 class Cita(BaseModel):

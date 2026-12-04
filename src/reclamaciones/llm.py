@@ -22,7 +22,9 @@ class LLMResponse:
 class LLM(Protocol):
     name: str
 
-    def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse: ...
+    def complete(
+        self, system: str, user: str, *, stage: str = "", schema: dict | None = None
+    ) -> LLMResponse: ...
 
 
 class OllamaLLM:
@@ -42,11 +44,13 @@ class OllamaLLM:
         self.reintentos, self.espera_s = reintentos, espera_s
         self._client = client or httpx.Client(timeout=timeout_s)
 
-    def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse:
+    def complete(
+        self, system: str, user: str, *, stage: str = "", schema: dict | None = None
+    ) -> LLMResponse:
         body = {
             "model": self.model,
             "stream": False,
-            "format": "json",
+            "format": schema or "json",  # con esquema, decodificación restringida
             "options": {"temperature": 0, "seed": 0},
             "messages": [
                 {"role": "system", "content": system},
@@ -93,6 +97,12 @@ class OllamaLLM:
         raise AssertionError("inalcanzable")  # pragma: no cover
 
 
+EXTRAER_VACIO = (
+    '{"producto": null, "entidad": null, "importe_eur": null, "fecha_hechos": null, '
+    '"pretension": null, "reclamado_previamente_a_la_entidad": null, "datos_faltantes": []}'
+)
+
+
 class FakeLLM:
     """LLM simulado y determinista para tests: una respuesta (o función) por etapa."""
 
@@ -102,8 +112,10 @@ class FakeLLM:
         self.responses = responses
         self.calls: list[dict] = []
 
-    def complete(self, system: str, user: str, *, stage: str = "") -> LLMResponse:
-        self.calls.append({"stage": stage, "system": system, "user": user})
+    def complete(
+        self, system: str, user: str, *, stage: str = "", schema: dict | None = None
+    ) -> LLMResponse:
+        self.calls.append({"stage": stage, "system": system, "user": user, "schema": schema})
         r = self.responses[stage]
         return LLMResponse(text=r(system, user) if callable(r) else r, prompt_tokens=1)
 
@@ -114,7 +126,7 @@ def make_llm(s: Settings) -> LLM:
         return FakeLLM(
             {
                 "clasificar": '{"tipo": "otros"}',
-                "extraer": "{}",
+                "extraer": EXTRAER_VACIO,
                 "evaluar": '{"relevantes": []}',
                 "dictamen": '{"dictamen": "insuficiente", "razonamiento": "simulado", "citas": []}',
             }

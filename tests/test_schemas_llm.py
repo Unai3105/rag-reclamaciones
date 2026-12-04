@@ -163,3 +163,17 @@ def test_ollama_disponible_comprueba_el_modelo_sin_generar():
 
     c2 = httpx.Client(transport=httpx.MockTransport(caido))
     assert OllamaLLM("http://x", "m", client=c2).disponible() is False
+
+
+def test_ollama_pasa_el_json_schema_en_format_si_se_da():
+    seen = {}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen["body"] = json.loads(req.content)
+        return _ok()
+
+    esquema = {"type": "object", "properties": {"tipo": {"type": "string"}}}
+    _ollama(handler).complete("s", "u", stage="clasificar", schema=esquema)
+    assert seen["body"]["format"] == esquema
+    _ollama(handler).complete("s", "u")
+    assert seen["body"]["format"] == "json"

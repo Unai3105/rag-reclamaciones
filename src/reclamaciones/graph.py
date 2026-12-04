@@ -16,7 +16,16 @@ from pydantic import BaseModel, ValidationError
 from reclamaciones import prompts
 from reclamaciones.errors import LLMUnavailable
 from reclamaciones.llm import LLM
-from reclamaciones.schemas import Campos, Cita, Clasificacion, Dictamen, Evidencia
+from reclamaciones.schemas import (
+    Campos,
+    CamposExtraidos,
+    Cita,
+    Clasificacion,
+    Dictamen,
+    Evidencia,
+    Veredicto,
+    json_schema,
+)
 from reclamaciones.seguridad import detectar_inyeccion, sanitizar
 
 MIN_CITA_CHARS = 15
@@ -51,7 +60,7 @@ class _Evaluacion(BaseModel):
 
 
 class _BorradorDictamen(BaseModel):
-    dictamen: str
+    dictamen: Veredicto
     razonamiento: str = ""
     citas: list[Cita] = []
 
@@ -99,12 +108,13 @@ def _llamar_json(
     llm: LLM, stage: str, system: str, user: str, modelo: type[BaseModel] | None = None
 ) -> tuple[dict, dict]:
     """Llama al LLM y valida el JSON; reintenta una vez si es inválido. Devuelve (obj, traza)."""
+    schema = json_schema(modelo) if modelo is not None else None
     traza = {"etapa": stage, "latencia_s": 0.0, "tokens_entrada": 0, "tokens_salida": 0}
     ultimo: Exception | None = None
     for intento in range(MAX_INTENTOS_JSON):
         extra = "" if intento == 0 else "\n\nTu respuesta anterior no era JSON válido. Solo JSON."
         t0 = time.perf_counter()
-        r = llm.complete(system, user + extra, stage=stage)
+        r = llm.complete(system, user + extra, stage=stage, schema=schema)
         traza["latencia_s"] += round(time.perf_counter() - t0, 4)
         traza["tokens_entrada"] += r.prompt_tokens
         traza["tokens_salida"] += r.completion_tokens
@@ -155,8 +165,8 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             return {"campos": Campos()}
         user = prompts.reclamacion_block(s["texto"])
         try:
-            obj, tr = _llamar_json(llm, "extraer", prompts.SYS_EXTRAER, user, Campos)
-            return {"campos": Campos(**obj), "trazas": [tr]}
+            obj, tr = _llamar_json(llm, "extraer", prompts.SYS_EXTRAER, user, CamposExtraidos)
+            return {"campos": CamposExtraidos(**obj).a_campos(), "trazas": [tr]}
         except LLMUnavailable:
             return {"llm_ok": False, "campos": Campos()}
         except RespuestaInvalida as e:

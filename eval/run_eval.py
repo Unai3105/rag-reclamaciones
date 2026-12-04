@@ -30,7 +30,7 @@ from reclamaciones import evaluacion as ev  # noqa: E402
 from reclamaciones.config import get_settings  # noqa: E402
 from reclamaciones.graph import build_graph, run_graph  # noqa: E402
 from reclamaciones.ingest import ingest, leaf_nodes  # noqa: E402
-from reclamaciones.llm import FakeLLM, OllamaLLM  # noqa: E402
+from reclamaciones.llm import EXTRAER_VACIO, FakeLLM, OllamaLLM  # noqa: E402
 from reclamaciones.providers import (  # noqa: E402
     CachedEmbedder,
     CrossEncoderReranker,
@@ -165,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
         llm = FakeLLM(
             {
                 "clasificar": '{"tipo": "otros"}',
-                "extraer": "{}",
+                "extraer": EXTRAER_VACIO,
                 "evaluar": '{"relevantes": []}',
                 "dictamen": '{"dictamen": "insuficiente", "razonamiento": "x", "citas": []}',
             }

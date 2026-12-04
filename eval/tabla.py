@@ -78,21 +78,28 @@ def _con_ic(tasa, n: int | None) -> str:
     return f"{tasa:.2f} [{lo:.2f}-{hi:.2f}] (n={n})".replace(".", ",")
 
 
+def _hit5(r: dict) -> str:
+    rec = r.get("recuperacion") or {}
+    if rec.get("estado") != "medido":
+        return "n/d"
+    return _con_ic(rec["metricas"]["hit@5"], rec["metricas"]["n_casos"])
+
+
 def generar_intervalos(res: list[dict]) -> str:
     """Dictamen, abstención correcta y cita con intervalo de Wilson 95 % y n (coma decimal)."""
     out = [
-        "| Configuración | Dictamen | Abstención correcta | Cita correcta |",
-        "|---|---|---|---|",
+        "| Configuración | Dictamen | Abstención correcta | Cita correcta | hit@5 |",
+        "|---|---|---|---|---|",
     ]
     for r in res:
         if r["dictamen"]["estado"] != "medido":
-            out.append(f"| {r['config']} | no disponible | no disponible | no disponible |")
+            out.append(f"| {r['config']} | no disponible | no disponible | no disponible | n/d |")
             continue
         m = r["dictamen"]["metricas"]
         out.append(
             f"| {r['config']} | {_con_ic(m['dictamen'], m['n_casos'])} | "
             f"{_con_ic(m['abstencion_correcta'], m['n_esperado_abstencion'])} | "
-            f"{_con_ic(m['cita_correcta'], m['n_con_dictamen_emitido'])} |"
+            f"{_con_ic(m['cita_correcta'], m['n_con_dictamen_emitido'])} | {_hit5(r)} |"
         )
     return NL.join(out) + NL
 

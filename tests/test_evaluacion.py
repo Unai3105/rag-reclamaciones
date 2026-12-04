@@ -413,7 +413,12 @@ def test_tabla_con_intervalos_de_wilson_para_dictamen_abstencion_y_cita():
         "cita_correcta": 0.5,
         "n_con_dictamen_emitido": 10,
     }
-    r = {"config": "hibrida", "dictamen": {"estado": "medido", "metricas": m}}
+    r = {
+        "config": "hibrida",
+        "dictamen": {"estado": "medido", "metricas": m},
+        "recuperacion": {"estado": "medido", "metricas": {"n_casos": 22, "hit@5": 15 / 22}},
+    }
     md = tabla.generar_intervalos([r])
+    assert "| hit@5 |" in md and "0,68 [0,47-0,84] (n=22)" in md
     assert "| hibrida | 0,73 [0,54-0,86] (n=26) | 0,62 [0,31-0,86] (n=8) |" in md
     assert "0,50 [0,24-0,76] (n=10)" in md

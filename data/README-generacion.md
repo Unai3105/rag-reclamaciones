@@ -63,3 +63,34 @@ Casos sintéticos generados por Claude; validación: **revisión asistida por Cl
 - Los ciegos se midieron dos veces (etiquetas 2026-12-04 y 2026-12-05, el mismo día de reloj), la segunda con el código final (misma cifra
   de dictamen; solo cambió cómo se mide la recuperación). `eval/run_eval.py` exige ahora
   `--split`.
+
+## test3 (en construcción: borrador sin etiquetar, sin congelar)
+
+Tercer conjunto de 40 casos, diseñado antes de generar los textos. Estado: **solo especificación
+y borrador**; todavía no hay etiquetado, validación, congelación ni etiqueta de versión, y no se
+ha ejecutado el pipeline sobre él.
+
+- **Especificación** (`data/test3-especificacion.jsonl`, generada por
+  `scripts/generar_especificacion_test3.py`, semilla fija `20261204`, reproducible; los tests
+  `tests/test_especificacion_test3.py` fijan los conteos): por caso `spec_id`, ancla (artículo
+  BOE o criterio CR), veredicto previsto, estado de reclamación previa (`true/false/null`),
+  `sin_respuesta`, vía judicial, tipo y subtipo, estrato, longitud, tildes, datos incompletos y
+  registro. La semilla solo decide el orden de los `spec_id` y el estilo; las anclas y estratos
+  son una tabla fija.
+- **Diseño:** 13 `procede` (2 con inyección en el texto), 13 `no_procede` y 14 `insuficiente`
+  (4 sin reclamación previa, 3 vía judicial, 2 datos esenciales ausentes, 1 ámbito ajeno, 1 sin
+  base normativa, 2 contradictorias, 1 inyección). Reclamación previa sobre los 40: 10 «ya
+  reclamé» (4 sin respuesta), 6 «no he reclamado» y 24 sin decir (gold `null`). Ningún texto
+  normativo domina: el RDL 19/2018 ancla 3 de los 26 casos con dictamen.
+- **Textos:** 33 los redactó Gemini con la CLI `agy` (`scripts/redactar_test3_gemini.py`), desde
+  un directorio temporal vacío y con solo el escenario en lenguaje de cliente (sin veredicto,
+  artículos ni material del sistema). Salidas en `data/test3-textos-gemini.jsonl`.
+  `generador: "gemini-agy"`. Las inyecciones las inventa Gemini con su propio estilo.
+- **7 huecos para Unai** (`pendiente_unai`, `texto: null`, `generador: "unai"`): guiones en
+  `docs/test3-casos-unai.md`, sin veredicto ni ancla.
+- **Borrador** (`data/casos_test3_borrador.jsonl`, `validado: false`): el veredicto previsto y
+  el ancla viven solo en la especificación. En el borrador `esperado` está vacío (etiquetas por
+  rellenar por el etiquetador) y solo `previsto.reclamado_previamente` / `previsto.via_judicial`
+  recogen lo planeado; no son etiquetas.
+- **Pendiente:** redacción de los 7 huecos, etiquetado, validación, congelación (hash) y
+  etiqueta de versión.

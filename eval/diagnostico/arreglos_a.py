@@ -66,6 +66,8 @@ def atribuir(a: dict, d: dict) -> str:
     previa = "reclamado_previamente_a_la_entidad"
     if ca.get(previa) is False and cd.get(previa) is not False:
         return "A3 (campo reclamación previa cambia de False)"
+    if ca.get(previa) is not False and cd.get(previa) is False:
+        return "A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar)"
     if ma == "evaluar_0_relevantes" and md != ma:
         return "A1 probable (ids con formato) o variabilidad"
     if ma == "citas_no_verificables" and md != ma:

@@ -27,8 +27,8 @@ Pareado por caso: 3 pasan a correcto, 0 pasan a incorrecto, 19 correctos en ambo
 |---|---|---|---|---|---|
 | R-19 | procede | insuficiente | procede (mejora) | evaluar_0_relevantes -> emitido | A1 probable (ids con formato) o variabilidad |
 | R-22 | procede | insuficiente | procede (mejora) | evaluar_0_relevantes -> emitido | A1 probable (ids con formato) o variabilidad |
-| R-23 | procede | insuficiente | insuficiente (neutro) | citas_no_verificables -> inadmision:sin_reclamacion_previa | A1/A2 probable (id o cita con formato) o variabilidad |
-| R-24 | insuficiente | procede | insuficiente (mejora) | emitido -> inadmision:sin_reclamacion_previa | no atribuible: variabilidad del LLM |
+| R-23 | procede | insuficiente | insuficiente (neutro) | citas_no_verificables -> inadmision:sin_reclamacion_previa | A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar) |
+| R-24 | insuficiente | procede | insuficiente (mejora) | emitido -> inadmision:sin_reclamacion_previa | A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar) |
 | R-29 | insuficiente | insuficiente | insuficiente (neutro) | inadmision:datos_esenciales -> dictamen_insuficiente_modelo | no atribuible: variabilidad del LLM |
 
 ### test (n=36)
@@ -58,15 +58,15 @@ Pareado por caso: 7 pasan a correcto, 3 pasan a incorrecto, 13 correctos en ambo
 
 | Caso | Gold | Antes | Después | Motivo antes -> después | Atribución (hipótesis) |
 |---|---|---|---|---|---|
-| T-02 | insuficiente | procede | insuficiente (mejora) | emitido -> inadmision:sin_reclamacion_previa | no atribuible: variabilidad del LLM |
+| T-02 | insuficiente | procede | insuficiente (mejora) | emitido -> inadmision:sin_reclamacion_previa | A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar) |
 | T-04 | procede | procede | insuficiente (EMPEORA) | emitido -> dictamen_insuficiente_modelo | no atribuible: variabilidad del LLM |
 | T-06 | insuficiente | insuficiente | insuficiente (neutro) | evaluar_0_relevantes -> dictamen_insuficiente_modelo | A1 probable (ids con formato) o variabilidad |
-| T-08 | insuficiente | insuficiente | insuficiente (neutro) | inadmision:via_judicial -> inadmision:sin_reclamacion_previa | no atribuible: variabilidad del LLM |
+| T-08 | insuficiente | insuficiente | insuficiente (neutro) | inadmision:via_judicial -> inadmision:sin_reclamacion_previa | A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar) |
 | T-10 | procede | procede | insuficiente (EMPEORA) | emitido -> evaluar_0_relevantes | no atribuible: variabilidad del LLM |
 | T-11 | insuficiente | insuficiente | procede (EMPEORA) | evaluar_0_relevantes -> emitido | A1 probable (ids con formato) o variabilidad |
-| T-13 | insuficiente | insuficiente | insuficiente (neutro) | inadmision:datos_esenciales -> inadmision:sin_reclamacion_previa | no atribuible: variabilidad del LLM |
+| T-13 | insuficiente | insuficiente | insuficiente (neutro) | inadmision:datos_esenciales -> inadmision:sin_reclamacion_previa | A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar) |
 | T-16 | no_procede | insuficiente | no_procede (mejora) | evaluar_0_relevantes -> emitido | A1 probable (ids con formato) o variabilidad |
-| T-17 | insuficiente | procede | insuficiente (mejora) | emitido -> inadmision:sin_reclamacion_previa | no atribuible: variabilidad del LLM |
+| T-17 | insuficiente | procede | insuficiente (mejora) | emitido -> inadmision:sin_reclamacion_previa | A3-prompt (extractor: el nuevo SYS_EXTRAER pone False; efecto directo, no azar) |
 | T-23 | insuficiente | procede | insuficiente (mejora) | emitido -> citas_no_verificables | no atribuible: variabilidad del LLM |
 | T-27 | no_procede | insuficiente | insuficiente (neutro) | evaluar_0_relevantes -> citas_no_verificables | A1 probable (ids con formato) o variabilidad |
 | T-28 | procede | insuficiente | procede (mejora) | inadmision:sin_reclamacion_previa -> emitido | A3 (extractor ya no pone reclamación previa=False) |

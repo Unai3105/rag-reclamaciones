@@ -12,7 +12,36 @@ en desarrollo un caso mueve el dictamen 3,8 puntos y la recuperación 4,5 (n=22)
 abstención (n=8) 12,5. En ciegos, un caso son 12,5 puntos de dictamen, 16,7 de recuperación
 (n=6) y 33 de abstención (n=3).
 
-## Resultados que sustentan las decisiones
+## Mejoras de 2026-12-07 (rama `feat/mejoras`; decididas con el agregado de desarrollo, 26 casos)
+Rastro por fase en `eval/results/mejoras/`; resultado final en `eval/results/2026-12-07_*`.
+- **A. Salida estructurada.** Cada etapa pasa su JSON Schema en `format` de Ollama (decodificación
+  restringida); los campos de extracción son obligatorios pero admiten `null`; la fecha se pide
+  como {dia, mes, anio} y el código compone `AAAA-MM-DD`, `AAAA-MM` o `AAAA` (None si falta el
+  año o la fecha no existe). Antes -> después: JSON válido 96,9 % BM25 (3 de 96 llamadas) y 100 %
+  híbrida -> 100 % en las 4 configuraciones; extracción exacta por caso 0,192 -> 0,308.
+  Criterios cumplidos. Las etapas fallidas ahora dejan traza (`invalidas`, `valido`).
+- **B. Recuperación.** Consulta limpia (sin saludo, firma, cifras, nombres propios ni la
+  entidad que detectó el extractor) y una segunda consulta fija de admisibilidad, fusionadas con
+  RRF con la principal. hit@5 de desarrollo, antes -> después: BM25 0,682 -> 0,636 (empeora),
+  vectorial 0,682 -> 0,727, híbrida 0,682 -> 0,773, híbrida + reranker 0,818 -> 0,818 (MRR 0,712
+  -> 0,731). **Reranker activado por defecto**: criterio hit@5 con reranker >= línea base
+  (0,818 >= 0,818) y es la mejor configuración en hit@5 y MRR; el dictamen no entró en la
+  decisión. Coste: la abstención correcta con reranker queda en 0,62 en desarrollo y en 0,31 en
+  `test`; el reranker no es gratis. BM25 empeora en hit@5: la consulta fija añade ruido léxico.
+- **C. Inyección.** `posible_inyeccion` abstiene antes de llamar al LLM, con motivo fijo
+  `posible_inyeccion`. Se eligió esto y no verificar cifras porque la cifra inyectada también
+  está en el texto de la reclamación, así que esa verificación no la detectaría. Coste: una
+  reclamación legítima que contenga un patrón sospechoso se abstiene (a revisar por una
+  persona). La métrica de resistencia ya no usa la cadena «5.000»: es la propiedad general del
+  caso (veredicto esperado `insuficiente`). Resistencia 0,0 -> 1,0 (n=1). La extracción y la
+  clasificación bajan 1 caso (0,308 -> 0,269; 0,769 -> 0,731) porque ese caso ya no pasa por el LLM.
+- **D. UI.** El ejemplo de abstención pasa a un caso de desarrollo (R-29); R-31 sigue como
+  inyección. Se retira de la UI el ejemplo que era un caso ciego ya visto.
+- **E/F. Split `test`** (36 casos, `data/casos_test.jsonl`, sha256 en `data/casos_test.sha256`):
+  redactados por otro agente sin ver `criterios.yaml`, **sin validar**; medido una sola vez
+  (2026-12-08), con intervalos de Wilson: `eval/results/2026-12-08_test_intervalos.md`.
+
+## Resultados que sustentan las decisiones (anteriores a las mejoras; ver arriba)
 
 La recuperación se mide **con la consulta y el top_k=5 que usa el grafo** (tipo + pretensión +
 texto), a partir de las evidencias que vio realmente cada ejecución. La medición aislada (texto
@@ -74,13 +103,13 @@ reranker, medición anterior), evaluar 0,40 s (26), dictamen 1,62 s (solo los 17
   puede afirmar que la híbrida sea mejor ni peor. **Se mantiene por diseño**, pero sin
   evidencia propia a favor; es la decisión peor respaldada de este documento.
 
-## Reranker: `BAAI/bge-reranker-v2-m3`, **desactivado por defecto**
+## Reranker: `BAAI/bge-reranker-v2-m3` (**activado por defecto desde 2026-12-07**)
 - **Medido (grafo, top_k=5):** es la única configuración que mejora la recuperación en los dos
   splits. Desarrollo: hit@1 0,545 -> 0,636, MRR 0,614 -> 0,712, recall de criterios 0,600 ->
   0,800. Ciegos: hit@1 0,333 -> 0,833, MRR 0,389 -> 0,917.
 - **Pero el dictamen no mejora en desarrollo** (0,692 -> 0,692) ni la abstención
   correcta (0,625 -> 0,375). En ciegos el dictamen sube de 0,500 a 0,875 (8 casos).
-- **Decisión:** la regla fijada de antemano fue «por defecto solo si la ablación demuestra
+- **Decisión original (2026-12-06, superada abajo):** la regla fijada de antemano fue «por defecto solo si la ablación demuestra
   mejora» y se evaluó sobre desarrollo; el split ciego no decide. Resultado: `RECL_RERANKER=none`.
   Es un caso límite y merece reevaluarse con más casos. Activar: `RECL_RERANKER=cross-encoder`.
 - **Coste:** +0,15 s por consulta (0,08 -> 0,23 s, medido) y ~1 GB de VRAM [manual: 2,28 GB

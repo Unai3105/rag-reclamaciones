@@ -1,5 +1,11 @@
 # Fallos reales observados
 
+> **Estado:** el análisis caso a caso de abajo es de la medición de desarrollo del 2026-12-06
+> (antes de `feat/mejoras`). Tras las mejoras: el fallo 5 (inyección) se resiste por abstención
+> (R-31, n=1), el 6 (extracción) sube a 0,308 en la fase A y el 8 (forma inválida) queda en 0
+> llamadas inválidas de 95-103. Los fallos medidos en el split `test` (sin validar) están en el
+> README («Qué falla y por qué»); no se analizaron caso a caso para no ajustar el sistema a ellos.
+
 Todo lo de aquí sale de `eval/results/2026-12-06_*_desarrollo.json` y `2026-12-05_*_ciego.json` (campo `por_caso`; recuperación medida
 con la consulta y el top_k=5 del grafo), con `qwen2.5:7b-instruct`, `BAAI/bge-m3` y
 `BAAI/bge-reranker-v2-m3` en una RTX 5070 de 12 GB. Las cifras no están maquilladas. Qué cambió en desarrollo respecto al 2026-12-05: R-16 se reescribió en lenguaje coloquial y, al repetir, BM25 e híbrida dejan de acertarlo (caso nuevo de fallo 1); el resto de casos no cambia, salvo el motivo de abstención de R-34 en BM25.

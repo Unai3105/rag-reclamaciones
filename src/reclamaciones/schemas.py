@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 Veredicto = Literal["procede", "no_procede", "insuficiente"]
 
@@ -31,6 +31,11 @@ class Campos(BaseModel):
     pretension: str | None = None
     reclamado_previamente_a_la_entidad: bool | None = None
     datos_faltantes: list[str] = Field(default_factory=list)
+
+    @field_validator("datos_faltantes", mode="before")
+    @classmethod
+    def _null_es_lista_vacia(cls, v):
+        return [] if v is None else v
 
 
 class Cita(BaseModel):

@@ -141,3 +141,9 @@ def test_ollama_no_reintenta_404_modelo_no_descargado():
     with pytest.raises(LLMUnavailable):
         llm.complete("s", "u")
     assert len(llamadas) == 1
+
+
+def test_campos_acepta_datos_faltantes_null_del_modelo():
+    from reclamaciones.schemas import Campos
+
+    assert Campos.model_validate({"datos_faltantes": None}).datos_faltantes == []

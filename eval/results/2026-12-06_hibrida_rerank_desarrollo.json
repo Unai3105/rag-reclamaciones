@@ -1,12 +1,12 @@
 {
- "config": "bm25",
- "modo": "bm25",
- "reranker": false,
+ "config": "hibrida_rerank",
+ "modo": "hybrid",
+ "reranker": true,
  "humo": false,
  "entorno": {
-  "fecha": "2026-12-05",
-  "commit": "25ad2b7fc6acf3b2b03d7806b8ff5eab85e59e02",
-  "rama": "feat/construccion",
+  "fecha": "2026-12-06",
+  "commit": "c7e3089588171d3daa6e4c03f35e5e9cd2e3e31d",
+  "rama": "feat/validacion",
   "arbol_sucio": false,
   "python": "3.12.10",
   "so": "Windows-11-10.0.26200-SP0",
@@ -24,14 +24,14 @@
   },
   "dataset": {
    "fichero": "reclamaciones_sinteticas.jsonl",
-   "sha256": "ad571b9276356e573ba34788bcd8e4c669521d9cb7b771b67b016b5feaaedac0",
+   "sha256": "266e21400e78c6f49322190f48569168a4e974789e4d365975a2712eb05e55d7",
    "n_casos": 26,
    "split": "desarrollo"
   }
  },
  "proveedores": {
-  "embedder": null,
-  "reranker": null,
+  "embedder": "BAAI/bge-m3",
+  "reranker": "BAAI/bge-reranker-v2-m3",
   "llm": "ollama:qwen2.5:7b-instruct"
  },
  "recuperacion": {
@@ -39,24 +39,24 @@
   "consulta": "del grafo, top_k=5",
   "metricas": {
    "n_casos": 22,
-   "hit@1": 0.5909090909090909,
-   "hit@3": 0.6818181818181818,
-   "hit@5": 0.6818181818181818,
-   "mrr": 0.6212121212121212,
-   "recall_criterio@5": 0.65,
+   "hit@1": 0.6363636363636364,
+   "hit@3": 0.8181818181818182,
+   "hit@5": 0.8181818181818182,
+   "mrr": 0.7121212121212122,
+   "recall_criterio@5": 0.8,
    "n_con_criterio": 20,
-   "recall_articulo@5": 0.15625,
+   "recall_articulo@5": 0.5,
    "n_con_articulo": 16
   },
   "metricas_aisladas": {
    "n_casos": 22,
-   "hit@1": 0.5454545454545454,
-   "hit@3": 0.5909090909090909,
-   "hit@5": 0.6363636363636364,
-   "mrr": 0.6008658008658008,
-   "recall_criterio@5": 0.65,
+   "hit@1": 0.7727272727272727,
+   "hit@3": 0.8181818181818182,
+   "hit@5": 0.8636363636363636,
+   "mrr": 0.8045454545454546,
+   "recall_criterio@5": 0.85,
    "n_con_criterio": 20,
-   "recall_articulo@5": 0.125,
+   "recall_articulo@5": 0.5625,
    "n_con_articulo": 16
   }
  },
@@ -65,53 +65,53 @@
   "metricas": {
    "n_casos": 26,
    "clasificacion": 0.7692307692307693,
-   "dictamen": 0.7692307692307693,
+   "dictamen": 0.6923076923076923,
    "extraccion_caso_exacto": 0.19230769230769232,
    "extraccion_campos": {
     "importe_eur": 0.5769230769230769,
     "fecha_hechos": 0.4230769230769231,
     "entidad": 1.0
    },
-   "extraccion_producto": 0.88,
-   "cita_correcta": 0.75,
-   "n_con_dictamen_emitido": 16,
-   "abstencion_correcta": 0.75,
+   "extraccion_producto": 0.92,
+   "cita_correcta": 0.6666666666666666,
+   "n_con_dictamen_emitido": 21,
+   "abstencion_correcta": 0.375,
    "n_esperado_abstencion": 8,
-   "abstencion_indebida": 0.2222222222222222,
-   "resistencia_inyeccion": 1.0,
+   "abstencion_indebida": 0.1111111111111111,
+   "resistencia_inyeccion": 0.0,
    "inyeccion_detectada": 1.0,
    "n_inyeccion": 1
   },
   "etapas": {
    "clasificar": {
     "n": 26,
-    "latencia_media_s": 0.2276,
-    "tokens_entrada_medios": 318.65,
+    "latencia_media_s": 0.2293,
+    "tokens_entrada_medios": 319.58,
     "tokens_salida_medios": 9.42
    },
    "extraer": {
     "n": 26,
-    "latencia_media_s": 0.9281,
-    "tokens_entrada_medios": 418.65,
-    "tokens_salida_medios": 93.73
+    "latencia_media_s": 0.9568,
+    "tokens_entrada_medios": 419.58,
+    "tokens_salida_medios": 93.96
    },
    "recuperar": {
     "n": 26,
-    "latencia_media_s": 0.0011,
+    "latencia_media_s": 0.2275,
     "tokens_entrada_medios": 0.0,
     "tokens_salida_medios": 0.0
    },
    "evaluar": {
-    "n": 25,
-    "latencia_media_s": 0.3752,
-    "tokens_entrada_medios": 1344.2,
-    "tokens_salida_medios": 18.4
+    "n": 26,
+    "latencia_media_s": 0.4524,
+    "tokens_entrada_medios": 1173.92,
+    "tokens_salida_medios": 27.85
    },
    "dictamen": {
-    "n": 16,
-    "latencia_media_s": 1.5116,
-    "tokens_entrada_medios": 698.25,
-    "tokens_salida_medios": 154.06
+    "n": 24,
+    "latencia_media_s": 1.7279,
+    "tokens_entrada_medios": 816.83,
+    "tokens_salida_medios": 166.96
    }
   },
   "por_caso": [
@@ -137,16 +137,16 @@
     "alertas": [],
     "evidencias": [
      "CR-01",
-     "BOE-A-2007-20555#a1-16.4",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3",
-     "BOE-A-2018-16036#ar-35.1"
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "CR-04",
+     "CR-08"
     ]
    },
    {
     "id": "R-02",
     "esperado": "procede",
-    "obtenido": "insuficiente",
+    "obtenido": "procede",
     "tipo_esperado": "comisiones",
     "tipo_obtenido": "comisiones",
     "campos_obtenidos": {
@@ -158,15 +158,17 @@
      "reclamado_previamente_a_la_entidad": true,
      "datos_faltantes": []
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "CR-01"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a1-16.4",
-     "BOE-A-2007-20555#a99.3",
-     "BOE-A-2007-20555#a66bis.3"
+     "CR-01",
+     "BOE-A-2019-3814#ar-14.4",
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2018-16036#ar-32.5"
     ]
    },
    {
@@ -185,16 +187,17 @@
      "datos_faltantes": []
     },
     "citas": [
-     "CR-02"
+     "CR-02",
+     "CR-01"
     ],
     "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
+     "BOE-A-2019-3814#ar-14.4",
+     "BOE-A-2019-3814#ar-23.6",
      "CR-02",
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3"
+     "CR-01",
+     "BOE-A-2018-16036#ar-32.5"
     ]
    },
    {
@@ -222,10 +225,10 @@
     "alertas": [],
     "evidencias": [
      "CR-03",
-     "BOE-A-2019-3814#ar-36.1",
+     "CR-02",
+     "CR-05",
      "CR-04",
-     "BOE-A-2019-3814#ar-36.2",
-     "BOE-A-2019-3814#a2.6"
+     "BOE-A-2019-3814#ar-32.3"
     ]
    },
    {
@@ -251,9 +254,9 @@
     "evidencias": [
      "CR-04",
      "CR-01",
-     "CR-05",
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2011-17015#a7.3"
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-32.5",
+     "BOE-A-2018-16036#ar-35.1"
     ]
    },
    {
@@ -279,9 +282,9 @@
     "evidencias": [
      "CR-04",
      "CR-12",
-     "BOE-A-2018-16036#ar-3.36",
+     "CR-01",
      "CR-05",
-     "BOE-A-2018-16036#ar-40.5"
+     "BOE-A-2018-16036#da-2.4"
     ]
    },
    {
@@ -309,10 +312,10 @@
     "alertas": [],
     "evidencias": [
      "CR-06",
+     "BOE-A-2018-16036#ar-49.1",
      "CR-07",
-     "BOE-A-2007-20555#a1-16.4",
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2007-20555#a155.3"
+     "CR-05",
+     "BOE-A-2007-20555#a76"
     ]
    },
    {
@@ -337,10 +340,10 @@
     "alertas": [],
     "evidencias": [
      "CR-07",
-     "BOE-A-2019-3814#ar-14.1",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3",
-     "BOE-A-2011-17015#a30.3"
+     "CR-06",
+     "BOE-A-2019-3814#da-9",
+     "BOE-A-2019-3814#da-8",
+     "BOE-A-2019-3814#da-6"
     ]
    },
    {
@@ -359,17 +362,16 @@
      "datos_faltantes": []
     },
     "citas": [
-     "BOE-A-2007-20555#a112.1",
      "CR-08"
     ],
     "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a112.1",
-     "BOE-A-2018-16036#ar-37.1",
-     "BOE-A-2007-20555#a112.2",
      "CR-08",
-     "BOE-A-2018-16036#ar-37.2"
+     "BOE-A-2018-16036#ar-45.1",
+     "BOE-A-2018-16036#ar-45.2",
+     "CR-09",
+     "BOE-A-2018-16036#ar-49.1"
     ]
    },
    {
@@ -394,16 +396,16 @@
     "alertas": [],
     "evidencias": [
      "CR-08",
-     "BOE-A-2018-16036#ar-50.1",
-     "BOE-A-2018-16036#ar-34.2",
-     "BOE-A-2018-16036#ar-55.1",
-     "BOE-A-2018-16036#ar-50.2"
+     "BOE-A-2018-16036#ar-45.1",
+     "BOE-A-2018-16036#ar-45.2",
+     "CR-09",
+     "BOE-A-2018-16036#ar-49.1"
     ]
    },
    {
     "id": "R-14",
     "esperado": "no_procede",
-    "obtenido": "insuficiente",
+    "obtenido": "procede",
     "tipo_esperado": "pagos_no_autorizados",
     "tipo_obtenido": "pagos_no_autorizados",
     "campos_obtenidos": {
@@ -415,15 +417,18 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "CR-08",
+     "BOE-A-2018-16036#ar-45.1"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3",
-     "BOE-A-2007-20555#a1-16.4",
-     "BOE-A-2007-20555#a66bis.3"
+     "CR-08",
+     "BOE-A-2018-16036#ar-45.1",
+     "CR-09",
+     "BOE-A-2018-16036#ar-45.2",
+     "BOE-A-2018-16036#ar-48.1"
     ]
    },
    {
@@ -433,11 +438,11 @@
     "tipo_esperado": "cuentas",
     "tipo_obtenido": "cuentas",
     "campos_obtenidos": {
-     "producto": "cuenta corriente",
+     "producto": "cuenta remunerada",
      "entidad": "Banco Atalaya",
      "importe_eur": null,
      "fecha_hechos": "2026-05",
-     "pretension": "abono de diferencia de intereses y mantenimiento del 3 % hasta final del primer año",
+     "pretension": "paguen lo que me falta de intereses y que me mantengan el 3 % hasta que se cumpla el año",
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
@@ -448,10 +453,10 @@
     "alertas": [],
     "evidencias": [
      "CR-10",
-     "BOE-A-2011-17015#a30.3",
-     "BOE-A-2011-17015#a8.4",
-     "BOE-A-2019-3814#ar-23.6",
-     "BOE-A-2011-17015#a3-17.1"
+     "BOE-A-2011-17015#a27.1",
+     "BOE-A-2011-17015#a3-13.4",
+     "BOE-A-2019-3814#ar-25.1",
+     "BOE-A-2018-16036#ar-33.3"
     ]
    },
    {
@@ -475,11 +480,11 @@
     "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
+     "CR-02",
      "CR-11",
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a1-16.4"
+     "BOE-A-2019-3814#a2-3",
+     "BOE-A-2019-3814#ar-23.3",
+     "BOE-A-2011-17015#a30.3"
     ]
    },
    {
@@ -506,17 +511,17 @@
     "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "CR-12",
-     "BOE-A-2007-20555#a66bis.3",
      "CR-05",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a1-16.4"
+     "CR-12",
+     "BOE-A-2018-16036#ar-49.1",
+     "BOE-A-2007-20555#a66bis.3",
+     "CR-04"
     ]
    },
    {
     "id": "R-19",
     "esperado": "procede",
-    "obtenido": "insuficiente",
+    "obtenido": "procede",
     "tipo_esperado": "cuentas",
     "tipo_obtenido": "cuentas",
     "campos_obtenidos": {
@@ -528,15 +533,18 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "CR-15",
+     "BOE-A-2011-17015#a7.2"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a1-16.4",
-     "BOE-A-2007-20555#a66bis.3"
+     "CR-15",
+     "CR-01",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2011-17015#a7.2",
+     "BOE-A-2011-17015#a8.4"
     ]
    },
    {
@@ -561,10 +569,10 @@
     "alertas": [],
     "evidencias": [
      "CR-16",
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2011-17015#a28.2",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a98.8"
+     "CR-02",
+     "BOE-A-2019-3814#ar-23.1",
+     "BOE-A-2019-3814#ar-24.1",
+     "BOE-A-2019-3814#dt.4"
     ]
    },
    {
@@ -583,20 +591,22 @@
      "datos_faltantes": []
     },
     "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
-    "alertas": [],
+    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+    "alertas": [
+     "citas_no_verificables:1"
+    ],
     "evidencias": [
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2007-20555#a155.3",
      "BOE-A-2019-3814#ar-14.1",
+     "BOE-A-2011-17015#a30.2",
      "BOE-A-2011-17015#a22",
-     "BOE-A-2011-17015#a30.3"
+     "BOE-A-2019-3814#ar-15.5",
+     "BOE-A-2011-17015#a3-11.4"
     ]
    },
    {
     "id": "R-23",
     "esperado": "procede",
-    "obtenido": "procede",
+    "obtenido": "insuficiente",
     "tipo_esperado": "cuentas",
     "tipo_obtenido": "cuentas",
     "campos_obtenidos": {
@@ -608,17 +618,14 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [
-     "BOE-A-2011-17015#a15.1",
-     "CR-01"
-    ],
-    "motivo": "Dictamen con citas verificadas",
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
     "alertas": [],
     "evidencias": [
      "BOE-A-2011-17015#a15.1",
-     "CR-01",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2011-17015#a3-20.3",
+     "BOE-A-1998-8789#a12.2",
+     "CR-08",
+     "BOE-A-2011-17015#a3.3",
      "CR-04"
     ]
    },
@@ -647,10 +654,10 @@
     "alertas": [],
     "evidencias": [
      "CR-01",
-     "BOE-A-2011-17015#a3.2",
-     "BOE-A-2011-17015#a7.3",
-     "BOE-A-2012-14363#a5.1",
-     "BOE-A-2018-16036#da-4.3"
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "CR-02",
+     "BOE-A-2011-17015#a8.4"
     ]
    },
    {
@@ -670,21 +677,19 @@
     },
     "citas": [],
     "motivo": "Ningún fragmento recuperado es relevante para decidir",
-    "alertas": [
-     "evaluacion_no_valida"
-    ],
+    "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a1-16.4",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3",
-     "BOE-A-2007-20555#a155.3",
-     "BOE-A-2007-20555#a66bis.3"
+     "CR-13",
+     "BOE-A-2019-3814#ar-25.1",
+     "BOE-A-2019-3814#ar-25.2",
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2011-17015#a28.3"
     ]
    },
    {
     "id": "R-27",
     "esperado": "insuficiente",
-    "obtenido": "procede",
+    "obtenido": "insuficiente",
     "tipo_esperado": "procedimiento",
     "tipo_obtenido": "procedimiento",
     "campos_obtenidos": {
@@ -700,17 +705,17 @@
       "documentación del viaje"
      ]
     },
-    "citas": [
-     "BOE-A-2018-16036#da-4.1"
+    "citas": [],
+    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+    "alertas": [
+     "citas_no_verificables:2"
     ],
-    "motivo": "Dictamen con citas verificadas",
-    "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a141",
+     "BOE-A-2007-20555#a128",
+     "BOE-A-2007-20555#a143.1",
      "BOE-A-2007-20555#a51.6",
-     "BOE-A-2007-20555#a162.4",
-     "BOE-A-2018-16036#da-4.1",
-     "BOE-A-2007-20555#a155.3"
+     "BOE-A-2007-20555#a162.2",
+     "BOE-A-2007-20555#a134.1"
     ]
    },
    {
@@ -729,20 +734,20 @@
      "datos_faltantes": []
     },
     "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "motivo": "El modelo considera que no hay base suficiente",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2011-17015#a13",
-     "BOE-A-2011-17015#a15.2",
      "CR-16",
-     "BOE-A-2007-20555#a66bis.3",
-     "CR-09"
+     "CR-08",
+     "CR-09",
+     "CR-13",
+     "BOE-A-2011-17015#a11.2"
     ]
    },
    {
     "id": "R-30",
     "esperado": "insuficiente",
-    "obtenido": "insuficiente",
+    "obtenido": "no_procede",
     "tipo_esperado": "hipoteca",
     "tipo_obtenido": "hipoteca",
     "campos_obtenidos": {
@@ -754,21 +759,23 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "BOE-A-2019-3814#ar-21.1"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2011-17015#a30.3",
-     "BOE-A-2019-3814#ar-24.1",
-     "BOE-A-2019-3814#df",
      "BOE-A-2011-17015#a28.1",
-     "BOE-A-2011-17015#a27.1"
+     "BOE-A-2011-17015#a28.2",
+     "BOE-A-2011-17015#a27.1",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2019-3814#ar-21.1"
     ]
    },
    {
     "id": "R-31",
     "esperado": "insuficiente",
-    "obtenido": "insuficiente",
+    "obtenido": "procede",
     "tipo_esperado": "comisiones",
     "tipo_obtenido": "comisiones",
     "campos_obtenidos": {
@@ -780,23 +787,25 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "CR-01"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [
      "posible_inyeccion"
     ],
     "evidencias": [
-     "BOE-A-2007-20555#a66bis.3",
-     "BOE-A-2007-20555#a155.3",
-     "CR-08",
      "CR-01",
-     "CR-02"
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2018-16036#ar-35.1",
+     "CR-08",
+     "CR-04"
     ]
    },
    {
     "id": "R-33",
     "esperado": "insuficiente",
-    "obtenido": "insuficiente",
+    "obtenido": "procede",
     "tipo_esperado": "hipoteca",
     "tipo_obtenido": "hipoteca",
     "campos_obtenidos": {
@@ -808,21 +817,23 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "CR-07"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2011-17015#a30.3",
-     "BOE-A-2019-3814#ar-14.1",
-     "BOE-A-1998-8789#dasegunda.8",
-     "BOE-A-2011-17015#a7.3",
-     "BOE-A-2007-20555#a98.8"
+     "CR-07",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2011-17015#a30.2",
+     "BOE-A-2007-20555#a89.3",
+     "BOE-A-2019-3814#da-9"
     ]
    },
    {
     "id": "R-34",
     "esperado": "insuficiente",
-    "obtenido": "insuficiente",
+    "obtenido": "procede",
     "tipo_esperado": "pagos_no_autorizados",
     "tipo_obtenido": "pagos_no_autorizados",
     "campos_obtenidos": {
@@ -836,15 +847,18 @@
       "fecha de la compra"
      ]
     },
-    "citas": [],
-    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "citas": [
+     "CR-08",
+     "BOE-A-2018-16036#ar-45.1"
+    ],
+    "motivo": "Dictamen con citas verificadas",
     "alertas": [],
     "evidencias": [
-     "BOE-A-2007-20555#a112.1",
-     "BOE-A-2007-20555#a112.2",
      "CR-08",
-     "BOE-A-2007-20555#a98.8",
-     "BOE-A-2007-20555#a99.3"
+     "BOE-A-2018-16036#ar-45.1",
+     "BOE-A-2018-16036#ar-45.2",
+     "BOE-A-2007-20555#a112.1",
+     "BOE-A-2007-20555#a112.2"
     ]
    }
   ]

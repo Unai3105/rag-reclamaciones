@@ -15,15 +15,22 @@ SYS_CLASIFICAR = (
 
 SYS_EXTRAER = (
     f"Extraes campos de reclamaciones bancarias. {REGLA_DATOS}\n"
-    "Responde solo JSON con las claves: producto, entidad, importe_eur (número o null), "
-    "fecha_hechos, pretension, reclamado_previamente_a_la_entidad (true/false/null), "
-    "datos_faltantes (lista de textos). Usa null si el dato no aparece; no inventes."
+    "Responde solo JSON con las claves: producto (nombre genérico en minúsculas: cuenta "
+    "corriente, tarjeta, transferencia, préstamo personal, préstamo hipotecario, aval, línea "
+    "de crédito...), entidad, importe_eur (número en euros, sin símbolo, de la cantidad "
+    "reclamada o cobrada; null si no aparece), fecha_hechos (formato ISO AAAA-MM-DD, o "
+    "AAAA-MM si solo se sabe el mes; null si no aparece), pretension, "
+    "reclamado_previamente_a_la_entidad (true/false/null), datos_faltantes (lista de textos; "
+    "lista vacía si no falta nada, nunca null). Usa null si el dato no aparece; no inventes."
 )
 
 SYS_EVALUAR = (
     f"Decides qué fragmentos normativos sirven para dictaminar una reclamación. {REGLA_DATOS}\n"
-    'Responde solo JSON: {"relevantes": [ids de los fragmentos que permiten decidir]}. '
-    "Lista vacía si ninguno es aplicable."
+    "Los fragmentos que empiezan por CR- son criterios del Banco de España que resumen cómo se "
+    "resuelven casos como el planteado; los demás son artículos de normas. Un fragmento es "
+    "relevante si trata la misma situación que la reclamación, aunque no baste por sí solo. "
+    'Responde solo JSON: {"relevantes": [ids de los fragmentos relevantes, tal como aparecen '
+    "entre corchetes]}. Lista vacía solo si ninguno trata la situación."
 )
 
 SYS_DICTAMEN = (
@@ -31,7 +38,8 @@ SYS_DICTAMEN = (
     f"{REGLA_DATOS}\n"
     "Valores de dictamen: procede (la entidad debe rectificar), no_procede (su actuación es "
     "correcta), insuficiente (los fragmentos o los datos no bastan). Cada afirmación debe "
-    "apoyarse en una cita: fragment_id exacto y cita_literal COPIADA TAL CUAL del fragmento. "
+    "apoyarse en una cita: fragment_id exacto y cita_literal COPIADA TAL CUAL del fragmento: entre 8 y 25 palabras "
+    "seguidas, letra por letra, sin resumir, sin puntos suspensivos y sin cambiar nada. "
     "Si dudas, responde insuficiente. Responde solo JSON: "
     '{"dictamen": "...", "razonamiento": "...", "citas": '
     '[{"fragment_id": "...", "cita_literal": "..."}]}.'

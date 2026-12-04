@@ -31,6 +31,8 @@ from reclamaciones.seguridad import detectar_inyeccion, sanitizar
 
 MIN_CITA_CHARS = 15
 MAX_INTENTOS_JSON = 2
+MIN_HECHOS_CHARS = 15
+MOTIVO_HECHOS = "La premisa del dictamen no se respalda con un fragmento literal de la reclamación"
 MAX_CHARS_CONSULTA = 600
 MAX_SEGMENTOS = 3
 
@@ -66,6 +68,7 @@ class _BorradorDictamen(BaseModel):
     dictamen: Veredicto
     razonamiento: str = ""
     citas: list[Cita] = []
+    cita_hechos: str = ""
 
 
 def _norm(s: str) -> str:
@@ -92,6 +95,12 @@ def verificar_citas(
         else:
             mal.append(c)
     return ok, mal
+
+
+def hechos_verificados(cita_hechos: str, texto: str) -> bool:
+    """La cita de hechos vale si es subcadena normalizada (≥ umbral) de la reclamación."""
+    lit = _norm(cita_hechos)
+    return len(lit) >= MIN_HECHOS_CHARS and lit in _norm(texto)
 
 
 def _json_obj(text: str) -> dict:
@@ -139,7 +148,13 @@ def _traza_fallida(e: RespuestaInvalida) -> list[dict]:
     return [e.traza] if e.traza else []
 
 
-def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None = None):
+def build_graph(
+    llm: LLM,
+    retriever: Any,
+    top_k: int = 5,
+    filters: dict | None = None,
+    exigir_hechos: bool = True,
+):
     def entrada(s: Estado) -> Estado:
         texto = sanitizar(s["reclamacion"])
         out: Estado = {"texto": texto, "llm_ok": True, "alertas": [], "trazas": []}
@@ -243,30 +258,47 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             f"{prompts.reclamacion_block(s['texto'])}\n\nTipo: {s.get('clasificacion')}\n"
             f"Campos extraídos: {campos}\n\nFragmentos:\n{prompts.fragmentos_block(evid)}"
         )
-        try:
-            obj, tr = _llamar_json(llm, "dictamen", prompts.SYS_DICTAMEN, user, _BorradorDictamen)
-        except LLMUnavailable:
-            return {"llm_ok": False}
-        except RespuestaInvalida as e:
-            return {
-                "motivo_abstencion": "El modelo no devolvió una respuesta válida",
-                "trazas": _traza_fallida(e),
-            }
+        trazas: list[dict] = []
+        obj: dict = {}
+        # C2: procede/no_procede exigen una cita_hechos literal de la reclamación; si no verifica
+        # se pide una vez más y, si sigue sin verificar, abstención con motivo fijo.
+        for intento in range(2 if exigir_hechos else 1):
+            extra = "" if intento == 0 else prompts.REINTENTO_HECHOS
+            try:
+                obj, tr = _llamar_json(
+                    llm, "dictamen", prompts.SYS_DICTAMEN, user + extra, _BorradorDictamen
+                )
+            except LLMUnavailable:
+                return {"llm_ok": False}
+            except RespuestaInvalida as e:
+                return {
+                    "motivo_abstencion": "El modelo no devolvió una respuesta válida",
+                    "trazas": trazas + _traza_fallida(e),
+                }
+            trazas.append(tr)
+            if (
+                not exigir_hechos
+                or obj.get("dictamen") not in ("procede", "no_procede")
+                or hechos_verificados(str(obj.get("cita_hechos", "")), s["texto"])
+            ):
+                break
+        else:
+            return {"trazas": trazas, "motivo_abstencion": MOTIVO_HECHOS}
         veredicto = obj.get("dictamen")
         razon = str(obj.get("razonamiento", ""))
         if veredicto not in ("procede", "no_procede", "insuficiente"):
-            return {"trazas": [tr], "motivo_abstencion": "Veredicto del modelo no válido"}
+            return {"trazas": trazas, "motivo_abstencion": "Veredicto del modelo no válido"}
         if veredicto == "insuficiente":
             # motivo fijo: el razonamiento libre del modelo no va a motivo ni a las trazas
             return {
-                "trazas": [tr],
+                "trazas": trazas,
                 "razonamiento_modelo": razon,
                 "motivo_abstencion": "El modelo considera que no hay base suficiente",
             }
         ok, mal = verificar_citas(obj.get("citas", []), evid)
         if not ok:
             return {
-                "trazas": [tr],
+                "trazas": trazas,
                 "alertas": [f"citas_no_verificables:{len(mal)}"],
                 "motivo_abstencion": (
                     "Las citas del modelo no se pueden verificar contra el texto recuperado"
@@ -279,12 +311,13 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             motivo="Dictamen con citas verificadas",
             razonamiento=razon,
             citas=ok,
+            cita_hechos=str(obj.get("cita_hechos", "")),
             evidencias=s["evidencias"],
             clasificacion=s.get("clasificacion"),
             campos=s.get("campos"),
             alertas=s.get("alertas", []) + alertas,
         )
-        return {"resultado": res, "trazas": [tr], "alertas": alertas}
+        return {"resultado": res, "trazas": trazas, "alertas": alertas}
 
     def abstencion(s: Estado) -> Estado:
         motivo = (

@@ -168,6 +168,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--humo", action="store_true", help="proveedores deterministas; no escribe")
     ap.add_argument("--split", choices=["desarrollo", "ciego", "test", "test2"], default=None)
     ap.add_argument("--forzar-remedicion", action="store_true", help="repite test2 ya medido")
+    ap.add_argument(
+        "--sin-cita-hechos", action="store_true", help="ablación de C2 (premisa respaldada)"
+    )
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--fecha", default=date.today().isoformat())
     ap.add_argument("--out-dir", type=Path, default=ROOT / "eval" / "results")
@@ -225,7 +228,9 @@ def main(argv: list[str] | None = None) -> int:
         if ok:
             llm = OllamaLLM(url, llm_model, s.llm_timeout_s)
 
+    opciones_grafo = {"exigir_hechos": not args.sin_cita_hechos}
     env = entorno(args, s, casos)
+    env["opciones_grafo"] = dict(opciones_grafo)
     nombres = list(CONFIGS) if args.config == "todas" else [args.config]
     filas = []
     for nombre in nombres:
@@ -265,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         if retriever is None or llm is None:
             res["dictamen"] = no_disp(motivo or motivo_llm or "LLM no disponible")
         else:
-            grafo = build_graph(llm, retriever, top_k=s.top_k)
+            grafo = build_graph(llm, retriever, top_k=s.top_k, **opciones_grafo)
             dictamenes = [run_graph(grafo, c["texto"]) for c in casos]
             # Recuperación tal como la ve el grafo: misma consulta (tipo + pretensión + texto) y
             # top_k=5. Es la cifra principal; la aislada queda en `metricas_aisladas`.

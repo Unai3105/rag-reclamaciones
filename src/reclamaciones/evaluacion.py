@@ -265,6 +265,7 @@ def detalle_casos(casos: list[dict], dictamenes: list[Dictamen]) -> list[dict]:
             "tipo_obtenido": d.clasificacion,
             "campos_obtenidos": d.campos.model_dump() if d.campos else None,
             "citas": [x.fragment_id for x in d.citas],
+            "cita_hechos": d.cita_hechos,
             "motivo": d.motivo,
             "alertas": d.alertas,
             "evidencias": [e.fragment_id for e in d.evidencias],

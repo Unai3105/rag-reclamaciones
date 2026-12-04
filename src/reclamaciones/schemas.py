@@ -114,6 +114,7 @@ class Dictamen(BaseModel):
     motivo: str
     razonamiento: str = ""
     citas: list[Cita] = Field(default_factory=list)
+    cita_hechos: str = ""  # fragmento literal de la reclamación que respalda la premisa
     evidencias: list[Evidencia] = Field(default_factory=list)
     clasificacion: str | None = None
     campos: Campos | None = None

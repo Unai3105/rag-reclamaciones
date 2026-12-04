@@ -42,9 +42,17 @@ SYS_DICTAMEN = (
     "apoyarse en una cita: fragment_id exacto y cita_literal COPIADA TAL CUAL del fragmento: "
     "entre 8 y 25 palabras "
     "seguidas, letra por letra, sin resumir, sin puntos suspensivos y sin cambiar nada. "
-    "Si dudas, responde insuficiente. Responde solo JSON: "
-    '{"dictamen": "...", "razonamiento": "...", "citas": '
+    "Si dudas, responde insuficiente. Para procede o no_procede añade además cita_hechos: un "
+    "fragmento COPIADO TAL CUAL de la reclamación (entre 8 y 25 palabras seguidas) que muestre "
+    "que se cumple la situación en la que se apoya la norma o el criterio citado; si la "
+    "reclamación no lo dice, responde insuficiente. Responde solo JSON: "
+    '{"dictamen": "...", "razonamiento": "...", "cita_hechos": "...", "citas": '
     '[{"fragment_id": "...", "cita_literal": "..."}]}.'
+)
+
+REINTENTO_HECHOS = (
+    "\n\nTu cita_hechos no es un fragmento literal de la reclamación. Cópiala tal cual de la "
+    "reclamación o responde insuficiente."
 )
 
 

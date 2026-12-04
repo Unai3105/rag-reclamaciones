@@ -24,6 +24,9 @@ RECLAMACION = (
 )
 
 
+HECHOS = "una comisión de 30 euros por un servicio que nunca solicité"
+
+
 def retriever():
     return HybridRetriever(NODES, HashEmbedder(), mode="bm25")
 
@@ -48,6 +51,7 @@ def llm_ok(**over):
         "dictamen": js(
             dictamen="procede",
             razonamiento="Comisión sin servicio solicitado.",
+            cita_hechos=HECHOS,
             citas=[{"fragment_id": "EHA#a3.1", "cita_literal": FRAG}],
         ),
     }
@@ -70,6 +74,7 @@ def test_cita_inventada_se_rechaza_y_el_sistema_se_abstiene():
         dictamen=js(
             dictamen="procede",
             razonamiento="x",
+            cita_hechos=HECHOS,
             citas=[{"fragment_id": "EHA#a3.1", "cita_literal": "texto que no figura en la norma"}],
         )
     )
@@ -83,6 +88,7 @@ def test_fragmento_no_recuperado_se_rechaza():
         dictamen=js(
             dictamen="procede",
             razonamiento="x",
+            cita_hechos=HECHOS,
             citas=[{"fragment_id": "OTRA#a9", "cita_literal": FRAG}],
         )
     )
@@ -346,3 +352,70 @@ def test_recuperar_no_trunca_un_texto_largo_y_manda_el_resto_como_consultas_extr
     query, extra = espia.llamadas[0]
     assert extra[0] == CONSULTA_ADMISIBILIDAD and 2 <= len(extra) <= 3
     assert "intereses de demora" in extra[-1]  # la petición final no se pierde
+
+
+# --- C2: premisa respaldada por un fragmento literal de la propia reclamación ---
+
+MOTIVO_HECHOS = "La premisa del dictamen no se respalda con un fragmento literal de la reclamación"
+
+
+def _dictamen_con_hechos(hechos):
+    return js(
+        dictamen="procede",
+        razonamiento="x",
+        cita_hechos=hechos,
+        citas=[{"fragment_id": "EHA#a3.1", "cita_literal": FRAG}],
+    )
+
+
+def test_el_dictamen_guarda_la_cita_de_hechos_verificada():
+    out = run_graph(build_graph(llm_ok(), retriever()), RECLAMACION)
+    assert out.dictamen == "procede" and out.cita_hechos == HECHOS
+
+
+def test_el_esquema_del_dictamen_pide_cita_de_hechos():
+    llm = llm_ok()
+    run_graph(build_graph(llm, retriever()), RECLAMACION)
+    esq = next(c["schema"] for c in llm.calls if c["stage"] == "dictamen")
+    assert "cita_hechos" in esq["properties"]
+
+
+def test_cita_de_hechos_inventada_se_reintenta_una_vez_y_luego_se_acepta():
+    respuestas = iter([_dictamen_con_hechos("hechos que la reclamante nunca escribió"),
+                       _dictamen_con_hechos(HECHOS)])  # fmt: skip
+    llm = llm_ok(dictamen=lambda s, u: next(respuestas))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.dictamen == "procede" and out.cita_hechos == HECHOS
+    assert sum(c["stage"] == "dictamen" for c in llm.calls) == 2
+
+
+def test_cita_de_hechos_que_no_verifica_dos_veces_abstiene_con_motivo_fijo():
+    llm = llm_ok(dictamen=_dictamen_con_hechos("fragmento que no está en la reclamación"))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and out.dictamen == "insuficiente" and out.motivo == MOTIVO_HECHOS
+    assert sum(c["stage"] == "dictamen" for c in llm.calls) == 2
+
+
+@pytest.mark.parametrize("hechos", ["", "comisión", "   "])
+def test_cita_de_hechos_vacia_o_trivial_no_vale(hechos):
+    llm = llm_ok(dictamen=_dictamen_con_hechos(hechos))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and out.motivo == MOTIVO_HECHOS
+
+
+def test_la_cita_de_hechos_se_normaliza_como_las_demas_citas():
+    llm = llm_ok(dictamen=_dictamen_con_hechos("«Una  COMISIÓN de 30 euros por un servicio» "))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.dictamen == "procede"
+
+
+def test_insuficiente_no_necesita_cita_de_hechos():
+    llm = llm_ok(dictamen=js(dictamen="insuficiente", razonamiento="faltan datos", citas=[]))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and "base suficiente" in out.motivo
+
+
+def test_la_ablacion_sin_cita_de_hechos_acepta_el_dictamen_sin_ella():
+    llm = llm_ok(dictamen=_dictamen_con_hechos(""))
+    out = run_graph(build_graph(llm, retriever(), exigir_hechos=False), RECLAMACION)
+    assert out.dictamen == "procede" and out.cita_hechos == ""

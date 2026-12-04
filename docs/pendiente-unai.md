@@ -3,7 +3,7 @@
 1. **Revisión humana del split `test`** (`docs/revision-unai-test.md`, 10 casos de muestra):
    ningún caso de `test` está validado. No bloquea nada, pero las cifras de `test` son
    provisionales hasta entonces. Si cambia una etiqueta, el fichero está congelado por hash:
-   habría que registrar el cambio y decidir si se vuelve a medir (hoy se midió una sola vez).
+   habría que registrar el cambio y decidir si se vuelve a medir (`test` se midió dos veces: 2026-12-08 sin las correcciones y 2026-12-10 con ellas; `test2` una).
 2. **Revisión humana de los 9 casos de desarrollo con validación asistida** y de R-06 y R-21
    (`docs/revision-unai.md`), como antes.
 3. **Política de inyección:** el sistema se abstiene ante cualquier patrón sospechoso

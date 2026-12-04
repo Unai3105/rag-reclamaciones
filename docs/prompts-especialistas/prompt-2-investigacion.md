@@ -30,7 +30,7 @@ Troceado por artículo/apartado frente a ventanas fijas; query rewriting y desco
 6. Sintetiza techo frente a mejora barata y formula la recomendación.
 
 ## FORMATO EXACTO DE SALIDA
-- Un único documento: `C:\Users\uroa3\AppData\Local\Temp\claude\s\830129319738\scratchpad\pasada2\investigacion2.md`.
+- Un único documento: `<DIR_DE_TRABAJO>\pasada2\investigacion2.md`.
 - Estructura: (1) Resumen ejecutivo (máx. 12 líneas) con la recomendación; (2) Consultas realizadas; (3) Hallazgos por técnica (fichas); (4) Resultados de referencia con qwen2.5-7b / bge-m3 / bge-reranker-v2-m3 (tabla: fuente, tarea, métrica, valor, idioma); (5) Lo que no funciona o es dudoso; (6) Techo realista frente a mejora barata; (7) 2-4 mejoras recomendadas (mejora esperada, esfuerzo, riesgo, cómo medirla); (8) Bibliografía numerada con enlaces y fecha de consulta.
 
 ## QUÉ NO HACER

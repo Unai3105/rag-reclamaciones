@@ -7,7 +7,7 @@ Eres un especialista senior en evaluación de sistemas RAG (métricas de recuper
 Determinar con rigor y con evidencia las causas de la brecha de rendimiento entre los conjuntos de desarrollo y el conjunto `test`, y estimar cuánta brecha explica cada causa. No propones ni implementas soluciones; entregas un diagnóstico cuantificado que distinga entre "el sistema es peor de lo que parecía" y "la medición/etiquetado de `test` penaliza algo que no es un fallo real".
 
 ## CONTEXTO TÉCNICO
-- Repo local: `C:\Users\uroa3\Desktop\Proyectos\rag-reclamaciones`, rama `feat/mejoras`. Solo lectura.
+- Repo local: `<RAIZ_DEL_REPO>`, rama `feat/mejoras`. Solo lectura.
 - Sistema: RAG en español sobre 7 normas del BOE (`data/boe`) y 16 criterios parafraseados (`data/criterios.yaml`, ids CR-xx). LlamaIndex: ingesta jerárquica norma→artículo→apartado; recuperación híbrida BM25 + bge-m3 con RRF; reranker bge-reranker-v2-m3. LangGraph: clasificar → extraer → recuperar → evaluar relevancia → dictamen (`procede` / `no_procede` / `insuficiente`, con citas verificadas) o abstención. LLM: qwen2.5:7b-instruct en Ollama, GPU RTX 5070 12 GB.
 - Evaluación: `eval/run_eval.py`; resultados en `eval/results/*.json`, con el desglose por caso en la clave `por_caso`. Consulta limpia: `eval/consulta.py`.
 - Conjuntos: desarrollo (26 casos) y ciegos (8), escritos leyendo `criterios.yaml`. `test` (36 casos, `data/casos_test.jsonl`), congelado con hash y medido UNA sola vez, escrito sin leer `criterios.yaml` y con "esperado" solo en artículos BOE (no etiqueta criterios CR-xx).
@@ -36,9 +36,9 @@ Determinar con rigor y con evidencia las causas de la brecha de rendimiento entr
 9. Sintetiza por familia de causa y cierra con el ranking.
 
 ## FORMATO EXACTO DE SALIDA
-- Un único documento: `C:\Users\uroa3\AppData\Local\Temp\claude\s\830129319738\scratchpad\pasada2\diagnostico2.md`.
+- Un único documento: `<DIR_DE_TRABAJO>\pasada2\diagnostico2.md`.
 - Estructura: (1) Resumen ejecutivo (máx. 15 líneas); (2) Verificación de cifras (tabla); (3) Intervalos de Wilson (tabla); (4) Taxonomía y clasificación manual de fallos (tabla con id de caso, categoría, justificación breve); (5) Análisis por familia de causa (evidencia a favor/en contra, magnitud, confianza); (6) Contrafactuales; (7) Ranking de causas y conclusión; (8) Limitaciones y [no verificado].
-- Scripts auxiliares, solo en `C:\Users\uroa3\AppData\Local\Temp\claude\s\830129319738\scratchpad\pasada2\scripts\`.
+- Scripts auxiliares, solo en `<DIR_DE_TRABAJO>\pasada2\scripts\`.
 
 ## QUÉ NO HACER
 - No modificar el repo ni ningún fichero de datos (`data/`, `eval/results/`, `casos_test.jsonl` están congelados). No `git commit`, no `git push`, no cambiar de rama.

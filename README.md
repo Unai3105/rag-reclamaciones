@@ -20,37 +20,38 @@ conjunto pequeño y sintético; léelas junto al apartado «Limitaciones».
 
 ## Resultados actuales (sistema congelado, híbrida + reranker por defecto)
 
-Medido el 2026-12-10 (reloj real 2026-12-04; ver «Fechas» abajo) con el commit congelado de
-`feat/mejoras`, `qwen2.5:7b-instruct`, `bge-m3`, `bge-reranker-v2-m3`. Wilson 95 %; n por columna.
+Medido el 2026-12-10 (reloj real 2026-12-04; ver «Fechas» abajo) con el commit congelado
+`1f16ab3` de `feat/mejoras`, `qwen2.5:7b-instruct`, `bge-m3`, `bge-reranker-v2-m3`. Wilson 95 %; n por columna.
 Tablas completas de las 4 configuraciones: `eval/results/2026-12-10_{test2,test,desarrollo}_v1_v2.md`.
 
 | Conjunto | n | Dictamen | Abst. correcta | Abst. indebida | hit@5 v1 / v2 | Cita v1 / v2 (n) |
 |---|---|---|---|---|---|---|
-| desarrollo (se ajustó con él) | 26 | 0,77 [0,58-0,89] | 0,62 [0,31-0,86] (8) | 0,11 [0,03-0,33] (18) | 0,82 / 0,95 (22) | 0,79 / 0,79 (19) |
+| desarrollo (se ajustó con él) | 26 | 0,77 [0,58-0,89] | 0,63 [0,31-0,86] (8) | 0,11 [0,03-0,33] (18) | 0,82 / 0,95 (22) | 0,79 / 0,79 (19) |
 | `test` (referencia: ya no es independiente) | 36 | 0,42 [0,27-0,58] | 0,54 [0,29-0,77] (13) | 0,48 [0,29-0,67] (23) | 0,52 / 0,73 (33) | 0,11 / 0,39 (18) |
 | **`test2` (una medición)** | 41 | **0,32 [0,20-0,47]** | 0,45 [0,21-0,72] (11) | 0,47 [0,30-0,64] (30) | 0,38 / 0,47 (40) | 0,18 / 0,36 (22) |
 
 **Antes/después en `test` con la métrica v2 (referencia, mismo conjunto, sistema anterior -> actual):**
 dictamen 0,39 -> 0,42; hit@5 v2 0,70 -> 0,73; cita v2 0,28 -> 0,39 (cita v2 de extremo a extremo
 0,22 -> 0,17); abstención correcta 0,31 -> 0,54 y abstención indebida 0,30 -> 0,48. Resistencia a
-inyección (n=2) 0/2 -> 1/2; en `test2` 0/2 (n=2) y 0 falsas alarmas del detector en 39 casos sin inyección. **Lectura honesta: la mejora real es pequeña.** Todas esas diferencias
+inyección (n=2) 0/2 -> 1/2; en `test2` 0/2 (n=2) y 0 falsas alarmas del detector en 39 casos sin inyección. **Resistencia a inyección: n=2 en `test` y `test2`, sin potencia.** **Lectura honesta: la mejora real es pequeña.** Todas esas diferencias
 caben en los intervalos (n de 13 a 36) y `test` ya no es independiente. En `test2` el sistema final
-acierta el dictamen en 0,32 [0,20-0,47], cifra parecida a la de `test`; con 41 casos solo se
-detectarían mejoras de unos 15 puntos o más. Lo que sí se ha conseguido es corregir bugs (consulta
+acierta el dictamen en 0,32 [0,20-0,47], cifra parecida a la de `test`; con 41 casos con n=41 sin emparejar solo se detectan diferencias de unos 25-30 puntos; emparejando los mismos casos, de unos 17-20 puntos si entre el 15 y el 20 % de los casos cambia de veredicto (suposición mía, no medida). Lo que sí se ha conseguido es corregir bugs (consulta
 vaciada), medir mejor (v2, denominadores) y separar lo que era artefacto de lo que era fallo.
 
 **Qué cambió y por qué** (decisiones con desarrollo, 26 casos; detalle en `docs/decisiones.md`):
-- *C1 consulta conservadora* (conservada): el saludo vaciaba la consulta en 4/36 de `test`; ahora
+- *C1 consulta conservadora* (conservada; coste en desarrollo: dictamen 0,77 -> 0,69 y abstención correcta 0,50 -> 0,38, dentro del ruido de la medición): el saludo vaciaba la consulta en 4/36 de `test`; ahora
   se quita solo ruido estructural, se conservan siglas, cifras y artículos citados y los textos
   largos se parten en segmentos en vez de truncarse. hit@5 v2 de desarrollo 0,86 -> 0,95.
-- *C2 `cita_hechos` obligatoria* (**descartada como valor por defecto**): exigir un fragmento
+- *C2 `cita_hechos` obligatoria* (**descartada como valor por defecto: se pide en el prompt pero no se exige**; la API solo devuelve `cita_hechos` si verifica contra el texto): exigir un fragmento
   literal de la reclamación que respalde la premisa bajó el dictamen de desarrollo de 0,69 a 0,58
   y subió la abstención indebida de 0,17 a 0,33. Queda implementada y probada
   (`--con-cita-hechos`), apagada. Desarrollo se escribió desde los criterios, así que no puede
   mostrar su posible beneficio fuera de él; eso no se midió.
 - *C3 admisibilidad con campos extraídos* (conservada): abstención con motivo fijo si la
   reclamación previa consta como no hecha, hay vía judicial en curso o faltan datos esenciales
-  (Orden ECC/2502/2012 art. 7 y 10); solo un «no» o «en curso» explícitos abstienen.
+  (Orden ECC/2502/2012 art. 7 y 10). Regla real: reclamación previa `false` o vía judicial `true`
+  explícitas abstienen (el dato desconocido no); además abstiene si faltan a la vez pretensión,
+  producto e importe (esa regla sí se activa por ausencia).
 - *Métrica v2*: un criterio CR-xx cuenta como sus artículos BOE, en todos los splits, siempre
   junto a la v1 estricta; cita de extremo a extremo (dictamen correcto y cita v2, sobre todos los
   casos con veredicto de fondo, así que abstenerse cuenta como fallo). Es un reanálisis posterior a
@@ -65,7 +66,23 @@ vaciada), medir mejor (v2, denominadores) y separar lo que era artefacto de lo q
 **Artefactos de medición:** `test` no etiqueta CR-xx, así que citar un criterio contaba como error
 (v1) mientras el 0,82 de desarrollo cuenta CR como acierto; por eso v1 y v2 van juntas. La
 medición con el LLM local varía de una ejecución a otra (mismo código: dictamen de desarrollo 0,81
-y 0,77): un caso de 26 es ruido.
+y 0,77; o el par de commits f009420 y 1f16ab3, con la misma lógica de dictamen: 0,73 y 0,77): un caso de 26 es ruido.
+
+**Defecto residual declarado (C1):** los números de `test2` y `test` de arriba son del commit `1f16ab3`, que
+aún tenía un defecto en la limpieza de la consulta: «Estimada entidad me han cobrado...» perdía la frase
+(el saludo no exigía puntuación), «Gracias a su error...» entre las 4 últimas líneas se cortaba como
+despedida y las cifras de 6 o más dígitos (p. ej. «150000 euros») se borraban como referencias. Se
+arregló después con tests unitarios (commit `20bf717`) y **no se remidió `test2`** (una sola medición): sus
+cifras corresponden al sistema con el defecto. El arreglo solo se comprobó con tests y una regresión de
+desarrollo (26 casos, `eval/results/mejoras/v2_05_regresion_c1fix`, ejecución declarada, híbrida + reranker): resultado idéntico al previo (dictamen 0,73, abstención correcta 0,63, indebida 0,17, hit@5 v2 0,95, cita 0,78); no se tocó nada más.
+
+**Balance del reranker en `test2` (por ambos lados; no cambia la decisión):** abstención correcta 0,45
+con reranker frente a 0,82-0,91 en las otras tres configuraciones, y abstención indebida 0,47 frente a
+0,70-0,87. En `test` (medición de 2026-12-08, sistema anterior) fue 0,31 frente a 0,62-0,77 y 0,30
+frente a 0,39-0,65. Con n = 11 y 30 los intervalos se solapan; el efecto sobre la abstención es dudoso.
+
+**`test` se midió dos veces:** el 2026-12-08 (sistema anterior, sin las correcciones) y el 2026-12-10 (con
+ellas, solo como referencia). Las tablas de arriba son la segunda.
 
 **Límites:** 41 casos de `test2`; las etiquetas son sintéticas (autoría Claude, segundo pase ciego
 del mismo tipo de agente, acuerdo del veredicto 41/44, κ = 0,90; 3 casos excluidos; ver
@@ -81,13 +98,13 @@ orden, no el reloj: todo el trabajo ocurrió el 2026-12-04 de reloj real.
 revisados por una persona, con repeticiones. No se hizo: `test2` son 41 casos de un LLM, sin
 repeticiones de las ejecuciones y sin revisión humana. Queda en `docs/pendiente-unai.md`.
 
-## Medición anterior de `test` (2026-12-08, sistema previo; histórico, métrica v1)
+## Medición anterior de `test` (2026-12-08, **sistema anterior**; histórico, métrica v1)
 
 36 casos sintéticos redactados por otro agente de Claude **sin ver los criterios ni el código** y
 congelados antes de medir (`data/casos_test.jsonl`, sha256 en `data/casos_test.sha256`;
 `eval/run_eval.py --split test` se niega a medir si cambia). **Sin validar**: la validación es
 asistida por Claude y está pendiente de revisión humana (`docs/revision-unai-test.md`). Medido
-con el sistema final (commit `75e3a11`, árbol limpio), `qwen2.5:7b-instruct` en local,
+con el sistema de entonces (commit `75e3a11`, árbol limpio; ya no es el final), `qwen2.5:7b-instruct` en local,
 `BAAI/bge-m3` y `BAAI/bge-reranker-v2-m3`, RTX 5070 de 12 GB. Intervalos de Wilson al 95 %; n
 entre paréntesis. Tabla completa: `eval/results/2026-12-08_test_intervalos.md` y `..._test_tabla.md`.
 
@@ -134,7 +151,7 @@ inyección se mide ahora con la propiedad general del caso (veredicto esperado `
 sin cadenas ad hoc. Detalles y decisiones: `docs/decisiones.md`. Rastro por fase en
 `eval/results/mejoras/`.
 
-## Qué falla y por qué (medido en `test`, híbrida + reranker salvo que se diga)
+## Qué falla y por qué (medido en `test` el 2026-12-08, **sistema anterior**, híbrida + reranker salvo que se diga)
 1. **La recuperación es el cuello de botella**: hit@5 0,48 (BM25 0,33) frente a 0,82 en desarrollo; sin el artículo correcto entre los cinco primeros no hay dictamen citable. Causa probable: la consulta y el vocabulario se ajustaron sobre desarrollo (hipótesis, no aislada).
 2. **Sobre-emisión de veredictos**: con reranker la abstención correcta es 0,31 (4 de 13) y el 30 % de los casos con veredicto esperado se abstiene indebidamente; la abstención depende de que el 7B diga «insuficiente».
 3. **Citas que no apuntan al artículo esperado**: cita correcta 0,08 (n=25); además 2 dictámenes se abstuvieron por citas no verificables. El control de citas verifica forma (literal y recuperada), no que el artículo aplique.
@@ -144,7 +161,7 @@ sin cadenas ad hoc. Detalles y decisiones: `docs/decisiones.md`. Rastro por fase
 Los fallos de desarrollo caso a caso están en `docs/fallos.md`.
 
 ## Siguiente iteración (hoja de ruta)
-Cada punto se mide sobre un conjunto nuevo (el `test` ya se gastó) y no se hizo ya por la razón indicada.
+(Cifras del **sistema anterior**, 2026-12-08.) Cada punto se mide sobre un conjunto nuevo (el `test` ya se gastó) y no se hizo ya por la razón indicada.
 - **Abstención por criterios del YAML + umbral del reranker.** Ataca el fallo 2 (abstención 0,31). Se medirá con una curva cobertura-riesgo (veredictos emitidos frente a errores) sobre desarrollo y se fijará el umbral allí. No se hizo porque añade un grado de libertad que 26 casos de desarrollo no sostienen y `test` ya está medido.
 - **Verificación de aplicabilidad de la cita.** Ataca el fallo 3 (cita 0,08): comprobar que las condiciones del artículo citado se cumplen en la reclamación. Se medirá con revisión humana de una muestra de citas. No se hizo porque necesita etiquetas humanas de aplicabilidad que no existen.
 - **Comparativa de modelos locales.** Ataca los fallos 2 y 5 (abstención, extracción). Se medirá con `run_eval.py --llm-model <otro>` en desarrollo y un conjunto nuevo. No se hizo porque exige descargar modelos grandes y el brief de esta rama prohibía descargas.
@@ -154,8 +171,7 @@ Puntos añadidos tras la ronda de correcciones (ninguno implementado; cada uno: 
 - **Prefijo de contexto en los chunks** (norma, título, rúbrica). Ataca la recuperación (hit@5 v2 de `test2` 0,47). Se medirá con hit@5 v2 en desarrollo y en un conjunto nuevo. No se hizo: exige reindexar y cambia los ids que usa la métrica.
 - **Abstención por score-gap del reranker.** Ataca la abstención (0,45 correcta frente a 0,47 indebida en `test2`). Se medirá con curva riesgo-cobertura. No se hizo: necesita un conjunto de calibración independiente que no existe.
 - **Reescritura de consulta.** Ataca el vocabulario coloquial. Se medirá con hit@5 y abstención a la vez. No se hizo: la evidencia es contradictoria (puede reducir la abstención correcta).
-- **Modelo 14B.** Ataca dictamen y abstención. Se medirá con `--llm-model`. No se hizo: exige una descarga.
-- **Self-consistency.** Ataca el veredicto con poca base. Se medirá con el acuerdo entre muestras. No se hizo: multiplica la latencia.
+- **Control «siempre abstenerse»** en todas las tablas de abstención (abstención correcta 1 e indebida 1 por construcción), para que ninguna cifra de abstención se lea sin él.
 - **Reactivar C2 con datos fuera de desarrollo** si un conjunto independiente muestra veredictos copiados del criterio.
 
 ## Cómo está hecho
@@ -192,7 +208,7 @@ Invoke-RestMethod -Method Post http://127.0.0.1:8000/dictamen -ContentType "appl
 ```
 `/salud` devuelve `estado: degradado` si Ollama no responde o los modelos de recuperación no
 cargaron. Resto de tareas (`make <tarea>` fuera de Windows): `test`, `lint`, `corpus`, `ingest`,
-`retrieval`, `eval` (`--split desarrollo|ciego|test` **obligatorio**; `--config ...`; `test` verifica su hash), `tabla --split
+`retrieval`, `eval` (`--split desarrollo|ciego|test|test2` **obligatorio**; `--config ...`; `test` y `test2` verifican su hash; `test2` se niega a repetirse salvo `--forzar-remedicion`; `--con-cita-hechos` y `--sin-admisibilidad` para las ablaciones), `tabla --split
 ...`, `search`, `dictamen`, `api`. Sin modelos el sistema degrada a BM25 y `insuficiente`.
 Docker: `Dockerfile` (sin Ollama dentro; `RECL_OLLAMA_URL`); nota en `docs/despliegue.md`. **No está
 desplegado en ninguna nube**, y el `Dockerfile` no se ha construido en este equipo (sin Docker).

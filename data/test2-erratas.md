@@ -27,9 +27,12 @@ entre pases, sin ejecutar el sistema sobre ellos.
   que los errores sistemáticos compartidos no se detectan con el acuerdo.
 - Pendiente de revisión humana independiente (véase `docs/pendiente-unai.md`). Hasta entonces
   las etiquetas son «sin validar» (`validado: false`).
-- 41 casos: la potencia es baja; solo se detectan diferencias grandes (aprox. 15 puntos o más).
+- 41 casos: la potencia es baja; con n=41 sin emparejar solo se detectan diferencias de unos 25-30 puntos; emparejando los mismos casos, de unos 17-20 puntos si entre el 15 y el 20 % de los casos cambia de veredicto (suposición mía, no medida).
 - Se retiró de cada caso el campo libre `justificacion` del primer pase para mantener el
   esquema del repo.
 
 ## Erratas posteriores
-(ninguna)
+- Declaración sobre el sistema medido: las cifras publicadas de `test2` son del commit `1f16ab3`,
+  que tenía un defecto residual en la limpieza de la consulta (saludo «Estimada entidad ...» sin
+  puntuación, «Gracias a ...» tomada por despedida y cifras largas borradas). Se arregló después
+  (commit `20bf717`) y `test2` NO se remidió: las cifras corresponden al sistema con el defecto.

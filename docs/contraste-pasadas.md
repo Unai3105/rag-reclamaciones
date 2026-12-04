@@ -48,7 +48,7 @@ aditivos en ninguna; solo las cifras de base (n, casos, aciertos) son firmes.
 | Tema | Pasada 1 | Pasada 2 | Qué se decidió y por qué |
 |---|---|---|---|
 | Conjunto nuevo | Nuevo desarrollo independiente, escrito sin leer `criterios.yaml`, validado por Unai | `test2` escrito por personas ajenas, etiquetado después por otras, 80 casos, custodia fuera del repo | Se construyó `test2` con 41 casos de Claude y doble pase ciego (κ = 0,90); la versión humana queda pendiente. |
-| Tamaño | Ampliar | Suelo 60, recomendado 80 | 41: solo detecta mejoras de ~15 puntos o más. |
+| Tamaño | Ampliar | Suelo 60, recomendado 80 | 41: con n=41 sin emparejar solo se detectan diferencias de unos 25-30 puntos; emparejando los mismos casos, de unos 17-20 puntos si entre el 15 y el 20 % de los casos cambia de veredicto (suposición mía, no medida). |
 | Métrica de cita/recuperación | CR aceptado si sus artículos incluyen el esperado | Cita v2 con definición formal y control «siempre abstenerse» | Se implementa la v2 y la cita de extremo a extremo; el control trivial queda en la hoja de ruta. |
 | Resistencia a inyección | Fijar el contrato gold/diseño | Definición operativa con `payload`, canarios y falsas alarmas | Propiedad general (veredicto esperado o abstención) más falsas alarmas del detector; sin canarios (necesitan casos nuevos). |
 | Abstención por umbral | Curva cobertura-riesgo en el desarrollo nuevo | Conjunto de calibración aparte (≥ 60), señales S1-S3, curva riesgo-cobertura | No se implementa: no hay calibración independiente. |

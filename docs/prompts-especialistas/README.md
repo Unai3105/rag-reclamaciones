@@ -42,3 +42,5 @@ está en `docs/contraste-pasadas.md`.
   ejecutaron; no son una configuración del proyecto.
 - Los informes se copian sin editar. Donde mencionan ficheros que no existen (por ejemplo,
   `eval/consulta.py`, que es `src/reclamaciones/consulta.py`), el error es del informe.
+
+- Las rutas personales de los prompts se sustituyeron por marcadores `<RAIZ_DEL_REPO>` y `<DIR_DE_TRABAJO>`.

@@ -39,7 +39,9 @@ Rastro por fase en `eval/results/mejoras/`; resultado final en `eval/results/202
   inyección. Se retira de la UI el ejemplo que era un caso ciego ya visto.
 - **E/F. Split `test`** (36 casos, `data/casos_test.jsonl`, sha256 en `data/casos_test.sha256`):
   redactados por otro agente sin ver `criterios.yaml`, **sin validar**; medido una sola vez
-  (2026-12-08), con intervalos de Wilson: `eval/results/2026-12-08_test_intervalos.md`.
+  (2026-12-08), con intervalos de Wilson: `eval/results/2026-12-08_test_intervalos.md`. Después se
+  volvió a medir el 2026-12-10 (con las correcciones, solo como referencia): son dos mediciones, la
+  primera sin las correcciones.
 
 ## Resultados que sustentan las decisiones (anteriores a las mejoras; ver arriba)
 
@@ -174,8 +176,8 @@ correcta (n=8) / abstención indebida (n=18) / hit@5 v2):
 | + C1 consulta conservadora | 0,69 | 0,38 | 0,11 | 0,95 |
 | + C2 `cita_hechos` obligatoria (ablación: solo pedirla, sin exigirla: 0,69 / 0,50 / 0,17) | 0,58 | 0,50 | 0,33 | 0,95 |
 | + C3 admisibilidad | 0,58 | 0,63 | 0,39 | 0,95 |
-| **Final: C1 + C3, C2 apagada** (ejecución aislada) | 0,73 | 0,62 | 0,11 | 0,95 |
-| Final, ejecución de las 4 configuraciones (2026-12-10) | 0,77 | 0,62 | 0,11 | 0,95 |
+| **Final: C1 + C3, C2 apagada** (ejecución aislada) | 0,73 | 0,63 | 0,17 | 0,95 |
+| Final, ejecución de las 4 configuraciones (2026-12-10) | 0,77 | 0,63 | 0,11 | 0,95 |
 
 - **C1 (conservada):** corrige un bug real (el saludo vaciaba la consulta en 4/36 de `test`),
   y sube hit@5 v2 de 0,86 a 0,95. El dictamen baja 2 casos, de los cuales 3 de 4 cambios son

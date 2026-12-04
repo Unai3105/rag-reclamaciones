@@ -7,7 +7,7 @@ Eres un especialista senior en diseño de evaluación y mejora de sistemas RAG: 
 (a) Diseñar un conjunto `test2` independiente (≥40 casos), con un procedimiento de construcción distinto del usado para desarrollo y para `test`, etiquetas con criterio BOE y criterios CR-xx cuando aplique, segundo pase de etiquetas ciego, hash de congelación y una sola medición; y escribir su protocolo. (b) Proponer correcciones generales al sistema y a la evaluación, con una forma concreta de medir cada una en `test2`.
 
 ## CONTEXTO TÉCNICO
-- Repo local `C:\Users\uroa3\Desktop\Proyectos\rag-reclamaciones`, rama `feat/mejoras`. Puedes LEER el repo (código, `eval/`, `data/`, `data/criterios.yaml`, `data/casos_test.jsonl`, `eval/results/*.json`) para fundamentar el diseño, pero NO modificarlo.
+- Repo local `<RAIZ_DEL_REPO>`, rama `feat/mejoras`. Puedes LEER el repo (código, `eval/`, `data/`, `data/criterios.yaml`, `data/casos_test.jsonl`, `eval/results/*.json`) para fundamentar el diseño, pero NO modificarlo.
 - Sistema: RAG en español sobre 7 normas del BOE (`data/boe`) y 16 criterios parafraseados (`data/criterios.yaml`, ids CR-xx). LlamaIndex: ingesta jerárquica norma→artículo→apartado; BM25 + bge-m3 con RRF; reranker bge-reranker-v2-m3. LangGraph: clasificar→extraer→recuperar→evaluar relevancia→dictamen (procede/no_procede/insuficiente con citas verificadas) o abstención. LLM qwen2.5:7b-instruct en Ollama, RTX 5070 12 GB. Evaluación en `eval/run_eval.py`; resultados con `por_caso`; consulta limpia en `eval/consulta.py`.
 - Conjuntos existentes: desarrollo (26) y ciegos (8), escritos leyendo `criterios.yaml`; `test` (36, `data/casos_test.jsonl`), congelado con hash, medido una vez, escrito sin leer `criterios.yaml`, con esperado solo en artículos BOE. Resultados de `test` (≈): dictamen 0,39 (desarrollo 0,81); hit@5 0,48 (0,82); abstención correcta 0,31 (0,62); cita casi nula.
 - Observaciones de un revisor: `test` no etiqueta CR-xx, por lo que citar un criterio se cuenta como error; la consulta limpia puede borrar texto útil. `test` ya está "quemado": no puede usarse para ajustar nada.
@@ -45,9 +45,9 @@ Parte (b), correcciones generales:
 7. Revisa tu propio diseño buscando fugas posibles y escríbelas en un apartado de riesgos.
 
 ## FORMATO EXACTO DE SALIDA
-- Un único documento: `C:\Users\uroa3\AppData\Local\Temp\claude\s\830129319738\scratchpad\pasada2\diseno-mejoras.md`.
+- Un único documento: `<DIR_DE_TRABAJO>\pasada2\diseno-mejoras.md`.
 - Estructura: (1) Resumen ejecutivo (máx. 15 líneas); (2) Diseño de `test2` (procedimiento, esquema de etiquetas JSON de ejemplo con 2 casos ficticios, doble anotación, tamaño y potencia, congelación); (3) Protocolo paso a paso; (4) Correcciones generales (una ficha por corrección); (5) Tabla de métricas primarias/exploratorias con criterios de aceptación a priori; (6) Amenazas a la validez y mitigación; (7) Decisiones pendientes para la persona usuaria; (8) [no verificado] / [no leído].
-- Cálculos auxiliares solo en `C:\Users\uroa3\AppData\Local\Temp\claude\s\830129319738\scratchpad\pasada2\scripts\`.
+- Cálculos auxiliares solo en `<DIR_DE_TRABAJO>\pasada2\scripts\`.
 
 ## QUÉ NO HACER
 - No implementar nada ni modificar el repo; no tocar datos congelados (`data/casos_test.jsonl`, `eval/results/`). No `git commit`, no `git push`.

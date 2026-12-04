@@ -437,3 +437,32 @@ def test_sin_exigir_hechos_la_api_no_devuelve_una_cita_de_hechos_no_verificada()
     assert out.dictamen == "procede" and out.cita_hechos == ""
     llm = llm_ok(dictamen=_dictamen_con_hechos(HECHOS))
     assert run_graph(build_graph(llm, retriever()), RECLAMACION).cita_hechos == HECHOS
+
+
+# --- normalización de ids copiados por el LLM (solo formato) ----------------------------------
+@pytest.mark.parametrize(
+    "copiado", ["[EHA#a3.1]", "[EHA#a3.1", " EHA#a3.1 ", '"EHA#a3.1"', "'[EHA#a3.1]'"]
+)
+def test_evaluar_acepta_ids_con_corchetes_espacios_o_comillas(copiado):
+    out = run_graph(build_graph(llm_ok(evaluar=js(relevantes=[copiado])), retriever()), RECLAMACION)
+    assert out.dictamen == "procede" and not out.abstain
+
+
+def test_evaluar_rechaza_un_id_inexistente_aunque_venga_con_corchetes():
+    llm = llm_ok(evaluar=js(relevantes=["[CR-1]", "ECC#a99"]))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain and "relevante" in out.motivo.lower()
+
+
+def test_dictamen_acepta_el_id_de_la_cita_con_corchetes():
+    cita = [{"fragment_id": "[EHA#a3.1]", "cita_literal": FRAG}]
+    llm = llm_ok(dictamen=js(dictamen="procede", razonamiento="x", cita_hechos=HECHOS, citas=cita))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.dictamen == "procede" and out.citas[0].fragment_id == "EHA#a3.1"
+
+
+def test_dictamen_rechaza_un_id_inventado_con_corchetes():
+    cita = [{"fragment_id": "[CR-1]", "cita_literal": FRAG}]
+    llm = llm_ok(dictamen=js(dictamen="procede", razonamiento="x", cita_hechos=HECHOS, citas=cita))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    assert out.abstain

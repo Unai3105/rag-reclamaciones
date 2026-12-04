@@ -164,6 +164,8 @@ def test_sin_modelos_se_registra_no_disponible(tmp_path, capsys):
         [
             "--config",
             "base",
+            "--split",
+            "desarrollo",
             "--out-dir",
             str(res_dir),
             "--fecha",
@@ -177,7 +179,7 @@ def test_sin_modelos_se_registra_no_disponible(tmp_path, capsys):
         ]
     )
     assert rc == 0
-    data = json.loads((res_dir / "2026-12-03_base.json").read_text("utf-8"))
+    data = json.loads((res_dir / "2026-12-03_base_desarrollo.json").read_text("utf-8"))
     assert data["estado"] == "no_disponible"
     assert data["recuperacion"]["estado"] == "no_disponible"
     assert "metricas" not in data["recuperacion"]
@@ -337,3 +339,10 @@ def test_tabla_muestra_n_de_cita_y_abstencion():
     md = tabla.generar([d])
     assert "0.722 (18)" in md and "0.625 (8)" in md
     assert "| hibrida | medido | n/d | 26 |" in md
+
+
+def test_split_es_obligatorio_para_medir(tmp_path):
+    run_eval = _cargar_run_eval()
+    with pytest.raises(SystemExit):
+        run_eval.main(["--out-dir", str(tmp_path / "r"), "--cache-dir", str(tmp_path)])
+    assert not (tmp_path / "r").exists()

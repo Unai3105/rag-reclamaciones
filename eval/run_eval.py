@@ -140,6 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--llm-model", default=None)
     ap.add_argument("--embed-model", default=None)
     args = ap.parse_args(argv)
+    if not args.humo and args.split is None:
+        # Sin defecto: ejecutar «todos» incluiría los ciegos sin querer.
+        ap.error("--split es obligatorio (desarrollo | ciego); los ciegos se miden una sola vez")
 
     s = get_settings()
     cache = args.cache_dir or s.cache_dir

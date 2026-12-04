@@ -45,6 +45,7 @@ def llm_ok(**over):
             fecha_hechos=None,
             pretension="devolución de la comisión",
             reclamado_previamente_a_la_entidad=True,
+            via_judicial_en_curso=None,
             datos_faltantes=[],
         ),
         "evaluar": js(relevantes=["EHA#a3.1"]),
@@ -300,6 +301,7 @@ def test_la_fecha_en_partes_se_compone_en_iso_por_codigo():
                 fecha_hechos=partes,
                 pretension=None,
                 reclamado_previamente_a_la_entidad=None,
+                via_judicial_en_curso=None,
                 datos_faltantes=[],
             )
         )
@@ -328,6 +330,7 @@ def test_recuperar_usa_consulta_limpia_y_la_de_admisibilidad():
             fecha_hechos=None,
             pretension="devolución de la comisión",
             reclamado_previamente_a_la_entidad=True,
+            via_judicial_en_curso=None,
             datos_faltantes=[],
         )
     )

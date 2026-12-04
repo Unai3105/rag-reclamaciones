@@ -21,7 +21,11 @@ SYS_EXTRAER = (
     "reclamada o cobrada; null si no aparece), fecha_hechos (objeto con dia, mes y anio, "
     "enteros; null en la parte que no aparezca, o todo el objeto null si no hay fecha), "
     "pretension, "
-    "reclamado_previamente_a_la_entidad (true/false/null), datos_faltantes (lista de textos; "
+    "reclamado_previamente_a_la_entidad (true solo si la reclamación dice que ya reclamó a la "
+    "entidad; false solo si dice expresamente que NO lo ha hecho; null si no se menciona), "
+    "via_judicial_en_curso (true solo si dice que hay un procedimiento judicial, arbitral o "
+    "administrativo abierto sobre lo mismo; false si dice que no; null si no se menciona), "
+    "datos_faltantes (lista de textos; "
     "lista vacía si no falta nada, nunca null). Usa null si el dato no aparece; no inventes."
 )
 

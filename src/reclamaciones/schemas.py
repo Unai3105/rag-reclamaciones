@@ -31,6 +31,7 @@ class Campos(BaseModel):
     fecha_hechos: str | None = None
     pretension: str | None = None
     reclamado_previamente_a_la_entidad: bool | None = None
+    via_judicial_en_curso: bool | None = None
     datos_faltantes: list[str] = Field(default_factory=list)
 
     @field_validator("datos_faltantes", mode="before")
@@ -57,6 +58,7 @@ class CamposExtraidos(BaseModel):
     fecha_hechos: FechaPartes | None
     pretension: str | None
     reclamado_previamente_a_la_entidad: bool | None
+    via_judicial_en_curso: bool | None
     datos_faltantes: list[str]
 
     def a_campos(self) -> Campos:

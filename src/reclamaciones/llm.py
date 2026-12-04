@@ -99,7 +99,8 @@ class OllamaLLM:
 
 EXTRAER_VACIO = (
     '{"producto": null, "entidad": null, "importe_eur": null, "fecha_hechos": null, '
-    '"pretension": null, "reclamado_previamente_a_la_entidad": null, "datos_faltantes": []}'
+    '"pretension": null, "reclamado_previamente_a_la_entidad": null, '
+    '"via_judicial_en_curso": null, "datos_faltantes": []}'
 )
 
 

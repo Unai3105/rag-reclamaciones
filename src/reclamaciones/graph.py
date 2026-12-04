@@ -14,6 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ValidationError
 
 from reclamaciones import prompts
+from reclamaciones.admisibilidad import MOTIVOS, regla_inadmision
 from reclamaciones.consulta import CONSULTA_ADMISIBILIDAD, limpiar_consulta, segmentar
 from reclamaciones.errors import LLMUnavailable
 from reclamaciones.llm import LLM
@@ -154,6 +155,7 @@ def build_graph(
     top_k: int = 5,
     filters: dict | None = None,
     exigir_hechos: bool = True,
+    admisibilidad: bool = True,
 ):
     def entrada(s: Estado) -> Estado:
         texto = sanitizar(s["reclamacion"])
@@ -228,6 +230,16 @@ def build_graph(
             "n_evidencias": len(evid),
         }
         return {"evidencias": evid, "trazas": [tr]}
+
+    def admitir(s: Estado) -> Estado:
+        """C3: reglas generales de inadmisión sobre los campos extraídos (antes del dictamen)."""
+        # una extracción fallida deja Campos() vacío: no es «datos omitidos» del reclamante
+        if not admisibilidad or "extraccion_no_valida" in s.get("alertas", []):
+            return {}
+        regla = regla_inadmision(s.get("campos") or Campos())
+        if not regla:
+            return {}
+        return {"alertas": [f"inadmision:{regla}"], "motivo_abstencion": MOTIVOS[regla]}
 
     def evaluar(s: Estado) -> Estado:
         evid = s["evidencias"]
@@ -344,6 +356,7 @@ def build_graph(
         ("clasificar", clasificar),
         ("extraer", extraer),
         ("recuperar", recuperar),
+        ("admitir", admitir),
         ("evaluar", evaluar),
         ("dictamen", dictamen),
         ("abstencion", abstencion),
@@ -358,7 +371,12 @@ def build_graph(
     g.add_edge("clasificar", "extraer")
     g.add_edge("extraer", "recuperar")
     g.add_conditional_edges(
-        "recuperar", lambda s: "evaluar" if s["llm_ok"] else "abstencion", ["evaluar", "abstencion"]
+        "recuperar", lambda s: "admitir" if s["llm_ok"] else "abstencion", ["admitir", "abstencion"]
+    )
+    g.add_conditional_edges(
+        "admitir",
+        lambda s: "abstencion" if s.get("motivo_abstencion") else "evaluar",
+        ["evaluar", "abstencion"],
     )
     g.add_conditional_edges(
         "evaluar",

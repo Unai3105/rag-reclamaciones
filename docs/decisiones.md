@@ -1,13 +1,13 @@
 # Decisiones de diseño
 
-**Qué respalda cada cifra.** Las tablas salen de `eval/results/2026-12-05_*.json` (árbol limpio;
+**Qué respalda cada cifra.** Las tablas salen de `eval/results/2026-12-06_*_desarrollo.json` y `2026-12-05_*_ciego.json` (árbol limpio;
 commit anotado en cada JSON). Las pasadas de ajuste de prompts están en
 `eval/iteracion-prompts/`. Lo etiquetado **[manual]** se anotó a mano durante el trabajo y **no
 se conservó** en ningún fichero (tamaños de descarga, VRAM, tiempos de una ejecución
 interrumpida). Lo que no se ha medido se dice «no medido».
 
 Hardware: RTX 5070 12 GB, 32 GB RAM, Windows 11. Datos: 34 reclamaciones sintéticas (26
-desarrollo, 8 ciegos) escritas por Claude y aún sin validar por una persona. **Resolución:**
+desarrollo, 8 ciegos) generadas por Claude; validación: revisión asistida por Claude por delegación de Unai el 2026-12-04, pendiente de revisión humana independiente (R-16 se reescribió tras esa revisión; R-06 y R-21 pendientes de Unai). **Qué cambió en desarrollo respecto al 2026-12-05:** al reescribir R-16 y repetir la medición, BM25 (dictamen 0,769 -> 0,731; cita 0,750 (16) -> 0,733 (15); recall de criterios 0,650 -> 0,600) y la híbrida (0,731 -> 0,692; cita 0,722 (18) -> 0,706 (17); recall 0,650 -> 0,600) pierden R-16; base y reranker no cambian. **Resolución:**
 en desarrollo un caso mueve el dictamen 3,8 puntos y la recuperación 4,5 (n=22); la
 abstención (n=8) 12,5. En ciegos, un caso son 12,5 puntos de dictamen, 16,7 de recuperación
 (n=6) y 33 de abstención (n=3).
@@ -22,9 +22,9 @@ Desarrollo (26 casos; recuperación sobre 22 con ancla):
 
 | Config | hit@1 | hit@5 | MRR | recall crit.@5 (n=20) | recall art.@5 (n=16) | Dictamen (26) | Cita (n) | Abst. correcta (8) |
 |---|---|---|---|---|---|---|---|---|
-| bm25 | 0,591 | 0,682 | 0,621 | 0,650 | 0,156 | 0,769 | 0,750 (16) | 0,750 |
+| bm25 | 0,591 | 0,682 | 0,621 | 0,600 | 0,156 | 0,731 | 0,733 (15) | 0,750 |
 | base (bge-m3) | 0,500 | 0,636 | 0,545 | 0,650 | 0,500 | 0,615 | 0,524 (21) | 0,375 |
-| hibrida | 0,545 | 0,682 | 0,614 | 0,650 | 0,406 | 0,731 | 0,722 (18) | 0,625 |
+| hibrida | 0,545 | 0,682 | 0,614 | 0,600 | 0,406 | 0,692 | 0,706 (17) | 0,625 |
 | hibrida_rerank | 0,636 | 0,818 | 0,712 | 0,800 | 0,500 | 0,692 | 0,667 (21) | 0,375 |
 
 Ciegos (8 casos; recuperación sobre 6; abstención sobre 3). Ejecutados al final, sin tocar nada
@@ -38,8 +38,8 @@ después de verlos (ver «Contaminación» abajo):
 | hibrida_rerank | 0,833 | 1,000 | 0,917 | 0,875 | 0,833 (6) | 0,667 |
 
 Latencia media por etapa, `hibrida`, desarrollo (qwen en GPU, sin concurrencia; **n distinto por
-etapa**): clasificar 0,15 s (n=26), extraer 0,95 s (26), recuperar 0,08 s (26; 0,23 s con
-reranker), evaluar 0,39 s (26), dictamen 1,65 s (solo los 18 casos que llegan a esa etapa).
+etapa**): clasificar 0,15 s (n=26), extraer 0,93 s (26), recuperar 0,08 s (26; 0,23 s con
+reranker, medición anterior), evaluar 0,40 s (26), dictamen 1,62 s (solo los 17 casos que llegan a esa etapa).
 
 ## Modelo de lenguaje: `qwen2.5:7b-instruct` (Ollama)
 - **Por qué:** cabe en 12 GB de VRAM junto a los modelos de recuperación (Ollama informó 4,8 GB
@@ -76,9 +76,9 @@ reranker), evaluar 0,39 s (26), dictamen 1,65 s (solo los 18 casos que llegan a 
 
 ## Reranker: `BAAI/bge-reranker-v2-m3`, **desactivado por defecto**
 - **Medido (grafo, top_k=5):** es la única configuración que mejora la recuperación en los dos
-  splits. Desarrollo: hit@1 0,545 -> 0,636, MRR 0,614 -> 0,712, recall de criterios 0,650 ->
+  splits. Desarrollo: hit@1 0,545 -> 0,636, MRR 0,614 -> 0,712, recall de criterios 0,600 ->
   0,800. Ciegos: hit@1 0,333 -> 0,833, MRR 0,389 -> 0,917.
-- **Pero el dictamen no mejora en desarrollo** (0,731 -> 0,692; un caso) ni la abstención
+- **Pero el dictamen no mejora en desarrollo** (0,692 -> 0,692) ni la abstención
   correcta (0,625 -> 0,375). En ciegos el dictamen sube de 0,500 a 0,875 (8 casos).
 - **Decisión:** la regla fijada de antemano fue «por defecto solo si la ablación demuestra
   mejora» y se evaluó sobre desarrollo; el split ciego no decide. Resultado: `RECL_RERANKER=none`.
@@ -106,7 +106,7 @@ a «inadmisión»), pero el reranker recupera R-14, R-19 y R-22 sin reescribir, 
 ruido del primer escalón más que a vocabulario. No hay evidencia limpia: no se añade.
 
 ## Prompts: dos pasadas, solo con desarrollo
-Registro en `eval/iteracion-prompts/` (híbrida, desarrollo): dictamen 0,615 -> 0,654 -> 0,731;
+Registro en `eval/iteracion-prompts/` (híbrida, desarrollo, con el texto antiguo de R-16; no se repite): dictamen 0,615 -> 0,654 -> 0,731;
 extracción exacta 0,038 -> 0,192; abstención correcta 0,875 -> 0,875 -> 0,625; cita 0,900 ->
 0,833 -> 0,722. Se paró ahí: más pasadas sobre 26 casos serían sobreajuste. Se corrigió además
 un fallo real de esquema (`datos_faltantes: null`, 2 de 26 casos en la pasada inicial).

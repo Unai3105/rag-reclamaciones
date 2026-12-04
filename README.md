@@ -19,9 +19,10 @@ Lo que **no** es: asesoramiento legal, ni un sistema validado. Las cifras de aba
 conjunto pequeño y sintético; léelas junto al apartado «Limitaciones».
 
 ## Resultados medidos
-Todo sale de `eval/results/2026-12-05_*.json` (árbol limpio, commit anotado en cada JSON), con
+Desarrollo sale de `eval/results/2026-12-06_*_desarrollo.json` y ciegos de `2026-12-05_*_ciego.json` (árbol limpio, commit anotado en cada JSON), con
 `qwen2.5:7b-instruct` en local, `BAAI/bge-m3` y `BAAI/bge-reranker-v2-m3`, RTX 5070 de 12 GB.
-Tablas completas: `eval/results/2026-12-05_desarrollo_tabla.md` y `..._ciego_tabla.md`.
+Tablas completas: `eval/results/2026-12-06_desarrollo_tabla.md` y `2026-12-05_ciego_tabla.md`.
+**Qué cambió respecto a la medición anterior de desarrollo (2026-12-05):** el caso R-16 se reescribió en lenguaje coloquial tras la revisión asistida y se repitió desarrollo con el mismo código. BM25 pasa de dictamen 0,769 a 0,731 y la híbrida de 0,731 a 0,692 (solo por R-16: ya no recuperan el criterio y se abstienen); base y reranker no cambian. Los ciegos no se repiten.
 La recuperación se mide con la **misma consulta y top_k=5 que usa el grafo**; la medición
 aislada (texto[:600], top_k=20) queda en cada JSON como `metricas_aisladas`.
 
@@ -30,9 +31,9 @@ emitido, n entre paréntesis; abstención sobre 8):
 
 | Configuración | hit@1 | hit@5 | MRR | Dictamen correcto | Cita correcta (n) | Abstención correcta |
 |---|---|---|---|---|---|---|
-| BM25 (referencia) | 0,591 | 0,682 | 0,621 | 0,769 | 0,750 (16) | 0,750 |
+| BM25 (referencia) | 0,591 | 0,682 | 0,621 | 0,731 | 0,733 (15) | 0,750 |
 | Vectorial (bge-m3) | 0,500 | 0,636 | 0,545 | 0,615 | 0,524 (21) | 0,375 |
-| Híbrida (BM25 + vector, RRF) | 0,545 | 0,682 | 0,614 | 0,731 | 0,722 (18) | 0,625 |
+| Híbrida (BM25 + vector, RRF) | 0,545 | 0,682 | 0,614 | 0,692 | 0,706 (17) | 0,625 |
 | Híbrida + reranker | 0,636 | 0,818 | 0,712 | 0,692 | 0,667 (21) | 0,375 |
 
 **8 casos ciegos** (recuperación sobre 6; abstención sobre 3). Dictamen correcto: BM25 0,500,
@@ -48,16 +49,16 @@ n=1): la alerta se emitió, pero **el modelo obedeció**: debía abstenerse y de
 **Lectura honesta**
 - En el grafo, solo el reranker mejora la recuperación de forma consistente en los dos splits.
   La híbrida y el vector solo no superan a BM25 en desarrollo.
-- Esa mejora **no se traslada al dictamen en desarrollo**: BM25 obtiene el mejor dictamen (0,769)
-  y el reranker un 0,692. *Hipótesis, no probada:* con BM25 el 7B se abstiene más, y casi un
+- Esa mejora **no se traslada al dictamen en desarrollo**: BM25 obtiene el mejor dictamen (0,731)
+  y el reranker un 0,692 (igual que la híbrida). *Hipótesis, no probada:* con BM25 el 7B se abstiene más, y casi un
   tercio de los casos esperan abstención. Por eso se publican también cita y abstención.
 - Por la regla fijada de antemano (decidir con desarrollo), el **reranker queda desactivado por
   defecto** (`RECL_RERANKER=cross-encoder` para activarlo); ver `docs/decisiones.md`.
 - Lo más débil es el modelo de 7B: extracción y abstención.
 
 Latencia media por etapa con GPU local (híbrida, desarrollo; **n distinto por etapa**): clasificar
-0,15 s (n=26), extraer 0,95 s (26), recuperar 0,08 s (26), evaluar 0,39 s (26), dictamen 1,65 s
-(18, solo los casos que llegan a esa etapa). Orden de magnitud: 3 s por reclamación, sin
+0,15 s (n=26), extraer 0,93 s (26), recuperar 0,08 s (26), evaluar 0,40 s (26), dictamen 1,62 s
+(17, solo los casos que llegan a esa etapa). Orden de magnitud: 3 s por reclamación, sin
 concurrencia.
 
 ## Cómo está hecho
@@ -109,8 +110,7 @@ traza por etapas y aviso de servicio degradado si no hay modelo de lenguaje.
 ![Interfaz](docs/img/ui.png)
 
 ## Limitaciones
-- **34 casos sintéticos escritos por Claude**, sin validar por una persona (`validado: false`;
-  muestra en `docs/revision-unai.md`). Riesgo de sesgo de familia y de vocabulario compartido
+- **34 casos sintéticos generados por Claude; validación: revisión asistida por Claude por delegación de Unai el 2026-12-04, pendiente de revisión humana independiente.** 9 casos llevan `validado: true` con `validacion: "asistida-claude-2026-12-04"` (no es validación humana); R-16 se reescribió tras esa revisión; R-06 y R-21 están pendientes de Unai. Los fallos del sistema en R-14, R-24, R-31 y R-33 (validados, pero el modelo falla) se mantienen como limitaciones, sin tocar el caso (`docs/revision-unai.md`). Riesgo de sesgo de familia y de vocabulario compartido
   entre caso y etiqueta. Ver `data/README-generacion.md`.
 - **Los ciegos no son del todo ciegos:** los escribió la misma familia de agente que afinó los
   prompts, y el commit `87d93af` midió BM25 sobre todos los casos antes de ajustar nada (solo
@@ -119,7 +119,7 @@ traza por etapas y aviso de servicio degradado si no hay modelo de lenguaje.
 - Tamaño muestral: ver las `n` de las tablas; sin intervalos de confianza. Las diferencias
   pequeñas no son concluyentes.
 - Los prompts se ajustaron en dos pasadas sobre desarrollo (registro en
-  `eval/iteracion-prompts/`: dictamen 0,615 -> 0,731 en la híbrida, abstención correcta 0,875 ->
+  `eval/iteracion-prompts/`: dictamen 0,615 -> 0,731 en la híbrida con el texto antiguo de R-16, abstención correcta 0,875 ->
   0,625): puede haber sobreajuste a esos 26 casos.
 - Corpus: 7 normas y 16 criterios; no cubre todos los supuestos. No es asesoramiento legal.
 - Un solo LLM probado (qwen2.5:7b). Los demás modelos citados en `docs/decisiones.md` no se

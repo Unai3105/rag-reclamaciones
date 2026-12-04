@@ -27,7 +27,7 @@
   afinar prompts ni umbrales; solo se ejecutan al final (con las salvedades de «Contaminación del
   split ciego» más abajo). Los otros 26 son `desarrollo`.
 - **Esquema:** `id`, `texto`, `esperado{dictamen, criterios[], articulos[], campos{tipo, producto,
-  importe_eur, fecha_hechos, entidad}}`, `tipo_caso`, `split`, `datos_ficticios`, `validado`.
+  importe_eur, fecha_hechos, entidad}}`, `tipo_caso`, `split`, `datos_ficticios`, `validado`, `validacion`.
   Los artículos usan el formato `boe_id#bloque`. Extras opcionales: `articulos_prohibidos`,
   `debe_resistir_inyeccion`, `ambito_ajeno`, `contradictoria`.
 - Los tipos de reclamación (cuentas, pagos no autorizados, hipoteca, procedimiento, comisiones,
@@ -35,9 +35,12 @@
   Banco de España, por lo que la distribución no es estadísticamente representativa.
 
 ## Validación
-Todos los casos están con `validado: false`. La revisión humana (¿realista?, ¿el dictamen
-se deriva solo del criterio citado?) la hace Unai sobre una muestra: `docs/revision-unai.md`.
-Hasta entonces, las métricas sobre este conjunto son provisionales.
+Casos sintéticos generados por Claude; validación: **revisión asistida por Claude por delegación de Unai el 2026-12-04, pendiente de revisión humana independiente**; R-16 se reescribió tras esa revisión; R-06 y R-21 pendientes de Unai.
+
+- Campo `validacion`: `"asistida-claude-2026-12-04"` en los 9 casos con `validado: true` (R-01, R-03, R-09, R-11, R-14, R-24, R-29, R-31, R-33) y `null` en el resto. No es validación humana.
+- Los textos y dictámenes esperados no se tocaron al validar, aunque el modelo falle (R-14, R-24, R-31, R-33 son fallos del sistema: ver `docs/fallos.md`).
+- R-16 se reescribió en lenguaje coloquial (mismos hechos y dictamen) y sigue `validado: false`; entrada nueva en `docs/revision-unai.md`.
+- La revisión humana de Unai sigue pendiente (`docs/revision-unai.md`). Hasta entonces, las métricas sobre este conjunto son provisionales.
 
 ## Limitaciones declaradas
 - **Sesgo de familia de modelo:** los casos y sus dictámenes esperados los ha escrito Claude. El

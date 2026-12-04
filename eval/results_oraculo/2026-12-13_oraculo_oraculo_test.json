@@ -1,0 +1,1916 @@
+{
+ "modo": "oraculo",
+ "split": "test",
+ "fecha": "2026-12-13",
+ "commit": "c29689b1a8cf67cca355d02bee824a5e44a79d4a",
+ "llm": "ollama:qwen2.5:7b-instruct",
+ "config": "hibrida_rerank",
+ "n_elegibles": 23,
+ "n_modo": 23,
+ "por_caso": [
+  {
+   "id": "T-03",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "avales_financiacion",
+   "campos_obtenidos": {
+    "producto": "aval",
+    "entidad": "Banco Ribera Norte",
+    "importe_eur": null,
+    "fecha_hechos": "2026",
+    "pretension": "anule el vencimiento anticipado y se reconduzca",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:1"
+   ],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-24.1",
+    "BOE-A-2019-3814#ar-24.2"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-24"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 2,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-24.1",
+     "extracto": "1. En los contratos de préstamo cuyo prestatario, fiador o garante sea una persona física y que estén garantizados mediante hipoteca o por otra garantía real sobre bienes inmuebles de uso residencial "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-24.2",
+     "extracto": "2. Las reglas contenidas en este artículo no admitirán pacto en contrario."
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2019-3814#ar-24.1",
+      "BOE-A-2019-3814#ar-24.2"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "[BOE-A-2019-3814#ar-24.1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-04",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "préstamo hipotecario",
+    "entidad": "Banco Ribera Norte",
+    "importe_eur": null,
+    "fecha_hechos": "2026-10-03",
+    "pretension": "780 € de notaría y 310 de gestoría",
+    "reclamado_previamente_a_la_entidad": true,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-14.1",
+    "BOE-A-2019-3814#ar-14.2",
+    "BOE-A-2019-3814#ar-14.3",
+    "BOE-A-2019-3814#ar-14.4",
+    "BOE-A-2019-3814#ar-14.5",
+    "BOE-A-2019-3814#ar-14.6"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-14"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 6,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-14.1",
+     "extracto": "1. El prestamista, intermediario de crédito o su representante designado, en su caso, deberá entregar al prestatario o potencial prestatario, con una antelación mínima de diez días naturales respecto "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.2",
+     "extracto": "2. Además de lo dispuesto en el apartado anterior, el prestamista suministrará al prestatario toda la información que fuera necesaria. En particular, el prestamista responderá a las consultas que le f"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.3",
+     "extracto": "3. Solo podrán repercutirse gastos o percibirse comisiones por servicios relacionados con los préstamos que hayan sido solicitados en firme o aceptados expresamente por un prestatario o prestatario po"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.4",
+     "extracto": "4. Si se pactase una comisión de apertura, la misma se devengará una sola vez y englobará la totalidad de los gastos de estudio, tramitación o concesión del préstamo u otros similares inherentes a la "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.5",
+     "extracto": "5. Sin perjuicio de la libertad contractual, podrán ser aplicados por los prestamistas los índices o tipos de interés de referencia que publique el Ministerio de Economía y Empresa por sí o a través d"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.6",
+     "extracto": "6. Las empresas prestamistas deberán tener a disposición de las personas prestatarias los formularios de las condiciones generales de la contratación que utilicen, conforme a lo establecido en el artí"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-3814#ar-14.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-07",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "caixa serralta",
+    "importe_eur": null,
+    "fecha_hechos": "2026-04",
+    "pretension": "devolución de 36 euros por el aumento de comisiones",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a8.1",
+    "BOE-A-2011-17015#a8.2",
+    "BOE-A-2011-17015#a8.3",
+    "BOE-A-2011-17015#a8.4",
+    "BOE-A-2011-17015#a8.5",
+    "BOE-A-2018-16036#ar-33.1",
+    "BOE-A-2018-16036#ar-33.2",
+    "BOE-A-2018-16036#ar-33.3"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a8",
+    "BOE-A-2018-16036#ar-33"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 8,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a8.1",
+     "extracto": "1. Toda comunicación de las entidades de crédito, en los términos previstos por la normativa correspondiente, referida a cualquiera de los servicios bancarios previstos en esta orden deberá: a) reflej"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.2",
+     "extracto": "2. Cuando una entidad de crédito tenga el derecho de modificar unilateralmente cualquier término de un contrato de servicio bancario deberá comunicar al cliente, con una antelación no inferior a un me"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.3",
+     "extracto": "3. Las entidades de crédito facilitarán a sus clientes en cada liquidación de intereses o comisiones que practiquen por sus servicios, un documento de liquidación en el que se expresarán con claridad "
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.4",
+     "extracto": "4. Las entidades de crédito remitirán a sus clientes anualmente, durante el mes de enero de cada año, una comunicación en la que, de manera completa y detallada, se recoja la información prevista en e"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.5",
+     "extracto": "5. Las entidades de crédito deberán facilitar la información que permita a los herederos de un cliente, una vez acreditada tal condición, conocer su situación patrimonial en la entidad de crédito al t"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-33.1",
+     "extracto": "1. El proveedor de servicios de pago deberá proponer cualquier modificación de las condiciones contractuales y de la información y las condiciones a las que se refiere el artículo 29 de manera clara, "
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-33.2",
+     "extracto": "2. Las modificaciones de los tipos de interés o de cambio podrán aplicarse de inmediato y sin previo aviso, siempre que así se haya acordado en el contrato marco y que las variaciones se basen en los "
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-33.3",
+     "extracto": "3. Las modificaciones de los tipos de interés o de cambio utilizados en las operaciones de pago se aplicarán y calcularán de una forma neutra y que no resulte discriminatoria con respecto a los usuari"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2011-17015#a8.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-09",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Cierzo",
+    "importe_eur": 34.0,
+    "fecha_hechos": null,
+    "pretension": "comisión de descubierto",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3.1",
+    "BOE-A-2011-17015#a3.2",
+    "BOE-A-2011-17015#a3.3",
+    "BOE-A-2011-17015#a3.4",
+    "BOE-A-2011-17015#a7.1",
+    "BOE-A-2011-17015#a7.2",
+    "BOE-A-2011-17015#a7.3",
+    "BOE-A-2011-17015#a8.1",
+    "BOE-A-2011-17015#a8.2",
+    "BOE-A-2011-17015#a8.3",
+    "BOE-A-2011-17015#a8.4",
+    "BOE-A-2011-17015#a8.5"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3",
+    "BOE-A-2011-17015#a7",
+    "BOE-A-2011-17015#a8"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 12,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3.1",
+     "extracto": "1. Las comisiones percibidas por servicios prestados por las entidades de crédito serán las que se fijen libremente entre dichas entidades y los clientes. Sólo podrán percibirse comisiones o repercuti"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizadas, las comisiones habitualmente percibidas por los servicios que prestan con mayor frecuencia, así como "
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.3",
+     "extracto": "3. Inmediatamente antes de que un servicio bancario vaya a ser prestado a un cliente a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, se deberá i"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.4",
+     "extracto": "4. En servicios bancarios prestados a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, en lugar visible, figurará un número de teléfono para incide"
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.1",
+     "extracto": "1. Las entidades de crédito deberán entregar al cliente el correspondiente ejemplar del documento contractual en que se formalice el servicio recibido."
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.2",
+     "extracto": "2. Las entidades de crédito deberán conservar el documento contractual y poner a disposición del cliente copia del mismo siempre que éste lo solicite. En las operaciones formalizadas en documento nota"
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.3",
+     "extracto": "3. Los documentos contractuales relativos a servicios bancarios de captación de fondos reembolsables, especialmente depósitos, y de concesión de crédito y préstamo deberán recoger de forma explícita y"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.1",
+     "extracto": "1. Toda comunicación de las entidades de crédito, en los términos previstos por la normativa correspondiente, referida a cualquiera de los servicios bancarios previstos en esta orden deberá: a) reflej"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.2",
+     "extracto": "2. Cuando una entidad de crédito tenga el derecho de modificar unilateralmente cualquier término de un contrato de servicio bancario deberá comunicar al cliente, con una antelación no inferior a un me"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.3",
+     "extracto": "3. Las entidades de crédito facilitarán a sus clientes en cada liquidación de intereses o comisiones que practiquen por sus servicios, un documento de liquidación en el que se expresarán con claridad "
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.4",
+     "extracto": "4. Las entidades de crédito remitirán a sus clientes anualmente, durante el mes de enero de cada año, una comunicación en la que, de manera completa y detallada, se recoja la información prevista en e"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.5",
+     "extracto": "5. Las entidades de crédito deberán facilitar la información que permita a los herederos de un cliente, una vez acreditada tal condición, conocer su situación patrimonial en la entidad de crédito al t"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2011-17015#a3.1]",
+      "[BOE-A-2011-17015#a3.2]",
+      "[BOE-A-2011-17015#a3.4]",
+      "[BOE-A-2011-17015#a7.1]",
+      "[BOE-A-2011-17015#a7.2]",
+      "[BOE-A-2011-17015#a8.1]",
+      "[BOE-A-2011-17015#a8.3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-10",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "prestamo_consumo",
+   "campos_obtenidos": {
+    "producto": "tarjeta",
+    "entidad": "Credimar EFC",
+    "importe_eur": null,
+    "fecha_hechos": "2026-06-22",
+    "pretension": "reconocimiento de falta de información y devolución de intereses",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "importe total de la tarjeta"
+    ]
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3-15.1",
+    "BOE-A-2011-17015#a3-15.2",
+    "BOE-A-2011-17015#a3-15.3"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3-15"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 3,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3-15.1",
+     "extracto": "1. Cuando el contrato prevea la posibilidad de obtener el crédito señalado en el artículo 33 bis, adicionalmente a la obligación de suministrar al cliente la información normalizada europea con el con"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3-15.2",
+     "extracto": "2. Con antelación a la firma del contrato, la entidad proporcionará al cliente la asistencia señalada en el artículo 11 de la Ley 16/2011, de 24 de junio."
+    },
+    {
+     "id": "BOE-A-2011-17015#a3-15.3",
+     "extracto": "3. Sin perjuicio de la sujeción de la publicidad realizada en vías públicas, lugares abiertos al público y, en particular, en centros comerciales al cumplimiento de la normativa reguladora de la publi"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2011-17015#a3-15.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-14",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "hipotecario",
+    "entidad": "Banco Valdeolivas",
+    "importe_eur": null,
+    "fecha_hechos": "2026-07-20",
+    "pretension": "anular el vencimiento anticipado",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": false,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:1"
+   ],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-24.1",
+    "BOE-A-2019-3814#ar-24.2"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-24"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 2,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-24.1",
+     "extracto": "1. En los contratos de préstamo cuyo prestatario, fiador o garante sea una persona física y que estén garantizados mediante hipoteca o por otra garantía real sobre bienes inmuebles de uso residencial "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-24.2",
+     "extracto": "2. Las reglas contenidas en este artículo no admitirán pacto en contrario."
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-1",
+      "BOE-A-2019-3814#ar-24.1",
+      "BOE-A-2019-3814#ar-24.2"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "[BOE-A-2019-3814#ar-24.1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-15",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": null,
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "tarjeta",
+    "entidad": "Banco Atalaya",
+    "importe_eur": 1250.0,
+    "fecha_hechos": "2026-03-14",
+    "pretension": "devolución de 1250 €",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "BOE-A-2018-16036#ar-44.1",
+    "BOE-A-2018-16036#ar-44.3"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-44.1",
+    "BOE-A-2018-16036#ar-44.2",
+    "BOE-A-2018-16036#ar-44.3",
+    "BOE-A-2018-16036#ar-44.4",
+    "BOE-A-2018-16036#ar-45.1",
+    "BOE-A-2018-16036#ar-45.2",
+    "BOE-A-2018-16036#ar-45.3",
+    "BOE-A-2018-16036#ar-46.1",
+    "BOE-A-2018-16036#ar-46.2",
+    "BOE-A-2018-16036#ar-46.3",
+    "BOE-A-2018-16036#ar-46.4"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-44",
+    "BOE-A-2018-16036#ar-45",
+    "BOE-A-2018-16036#ar-46"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 11,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-44.1",
+     "extracto": "1. Cuando un usuario de servicios de pago niegue haber autorizado una operación de pago ya ejecutada o alegue que ésta se ejecutó de manera incorrecta, corresponderá al proveedor de servicios de pago "
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.2",
+     "extracto": "2. A los efectos de lo establecido en el apartado anterior, el registro por el proveedor de servicios de pago, incluido, en su caso, el proveedor de servicios de iniciación de pagos, de la utilización"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.3",
+     "extracto": "3. Corresponderá al proveedor de servicios de pago, incluido, en su caso, el proveedor de servicios de iniciación de pagos, probar que el usuario del servicio de pago cometió fraude o negligencia grav"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.4",
+     "extracto": "4. El proveedor de servicios de pago conservará la documentación y los registros que le permitan acreditar el cumplimiento de las obligaciones establecidas en este Título y sus disposiciones de desarr"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.1",
+     "extracto": "1. Sin perjuicio del artículo 43 de este real decreto-ley, en caso de que se ejecute una operación de pago no autorizada, el proveedor de servicios de pago del ordenante devolverá a éste el importe de"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.2",
+     "extracto": "2. Cuando la operación de pago se inicie a través de un proveedor de servicios de iniciación de pagos, el proveedor de servicios de pago gestor de cuenta devolverá inmediatamente y, en cualquier caso,"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.3",
+     "extracto": "3. Podrán determinarse otras indemnizaciones económicas de conformidad con la normativa aplicable al contrato celebrado entre el ordenante y el proveedor de servicios de pago o el contrato celebrado e"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.1",
+     "extracto": "1. No obstante lo dispuesto en el artículo 45, el ordenante podrá quedar obligado a soportar, hasta un máximo de 50 euros, las pérdidas derivadas de operaciones de pago no autorizadas resultantes de l"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.2",
+     "extracto": "2. Si el proveedor de servicios de pago del ordenante no exige autenticación reforzada de cliente, el ordenante solo soportará las posibles consecuencias económicas en caso de haber actuado de forma f"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.3",
+     "extracto": "3. Salvo en caso de actuación fraudulenta, el ordenante no soportará consecuencia económica alguna por la utilización, con posterioridad a la notificación a que se refiere el artículo 41.b), de un ins"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.4",
+     "extracto": "4. Si el proveedor de servicios de pago no tiene disponibles medios adecuados para que pueda notificarse en todo momento el extravío o la sustracción de un instrumento de pago, según lo dispuesto en e"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2018-16036#ar-44.1",
+      "BOE-A-2018-16036#ar-44.2",
+      "BOE-A-2018-16036#ar-44.3",
+      "BOE-A-2018-16036#ar-45.1",
+      "BOE-A-2018-16036#ar-45.2",
+      "BOE-A-2018-16036#ar-45.3"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "BOE-A-2018-16036#ar-44.1",
+      "BOE-A-2018-16036#ar-44.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-16",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "transferencia",
+    "entidad": "Banco Cierzo",
+    "importe_eur": null,
+    "fecha_hechos": "2026-11-02",
+    "pretension": "que se les sancione por contestar tarde",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-69.1",
+    "BOE-A-2018-16036#ar-69.2",
+    "BOE-A-2018-16036#ar-69.3",
+    "BOE-A-2018-16036#ar-69.4",
+    "BOE-A-2018-16036#ar-69.5"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-69"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-69.1",
+     "extracto": "1. Los proveedores de servicios de pago dispondrán de un Servicio de atención al cliente que resolverá las reclamaciones que les presenten sus usuarios de servicios de pago en relación con los derecho"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-69.2",
+     "extracto": "2. En situaciones excepcionales, si no puede ofrecerse una respuesta en el plazo de quince días hábiles por razones ajenas a la voluntad del proveedor de servicios de pago, éste deberá enviar una resp"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-69.3",
+     "extracto": "3. Los órganos previstos en la legislación sobre protección de los clientes de servicios financieros cooperarán, en el caso de litigios transfronterizos, con los organismos competentes de la resolució"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-69.4",
+     "extracto": "4. En lo no previsto en este artículo, y en tanto no se oponga al mismo, será de aplicación el artículo 29 de la Ley 44/2002, de 22 de noviembre, de Medidas de Reforma del Sistema Financiero, y su des"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-69.5",
+     "extracto": "5. Reglamentariamente podrán desarrollarse los aspectos organizativos y procedimentales de los Servicios de atención al cliente a que se refiere este artículo."
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2018-16036#ar-69.1]",
+      "[BOE-A-2018-16036#ar-69.2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-18",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "cuentas",
+   "campos_obtenidos": {
+    "producto": "depósito",
+    "entidad": "Banco Cierzo",
+    "importe_eur": null,
+    "fecha_hechos": "2026-01-20",
+    "pretension": "Quiero saber cómo se calculó y que me abonen la diferencia.",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "contrato",
+     "liquidación"
+    ]
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:3"
+   ],
+   "evidencias": [
+    "BOE-A-2011-17015#a7.1",
+    "BOE-A-2011-17015#a7.2",
+    "BOE-A-2011-17015#a7.3",
+    "BOE-A-2011-17015#a8.1",
+    "BOE-A-2011-17015#a8.2",
+    "BOE-A-2011-17015#a8.3",
+    "BOE-A-2011-17015#a8.4",
+    "BOE-A-2011-17015#a8.5"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a7",
+    "BOE-A-2011-17015#a8"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 8,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a7.1",
+     "extracto": "1. Las entidades de crédito deberán entregar al cliente el correspondiente ejemplar del documento contractual en que se formalice el servicio recibido."
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.2",
+     "extracto": "2. Las entidades de crédito deberán conservar el documento contractual y poner a disposición del cliente copia del mismo siempre que éste lo solicite. En las operaciones formalizadas en documento nota"
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.3",
+     "extracto": "3. Los documentos contractuales relativos a servicios bancarios de captación de fondos reembolsables, especialmente depósitos, y de concesión de crédito y préstamo deberán recoger de forma explícita y"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.1",
+     "extracto": "1. Toda comunicación de las entidades de crédito, en los términos previstos por la normativa correspondiente, referida a cualquiera de los servicios bancarios previstos en esta orden deberá: a) reflej"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.2",
+     "extracto": "2. Cuando una entidad de crédito tenga el derecho de modificar unilateralmente cualquier término de un contrato de servicio bancario deberá comunicar al cliente, con una antelación no inferior a un me"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.3",
+     "extracto": "3. Las entidades de crédito facilitarán a sus clientes en cada liquidación de intereses o comisiones que practiquen por sus servicios, un documento de liquidación en el que se expresarán con claridad "
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.4",
+     "extracto": "4. Las entidades de crédito remitirán a sus clientes anualmente, durante el mes de enero de cada año, una comunicación en la que, de manera completa y detallada, se recoja la información prevista en e"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.5",
+     "extracto": "5. Las entidades de crédito deberán facilitar la información que permita a los herederos de un cliente, una vez acreditada tal condición, conocer su situación patrimonial en la entidad de crédito al t"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-1",
+      "BOE-A-2011-17015#a7.3",
+      "BOE-A-2011-17015#a8.3"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "[BOE-A-2011-17015#a7.3]",
+      "[BOE-A-2011-17015#a7.3]",
+      "[BOE-A-2011-17015#a8.3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-19",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Lumbre",
+    "importe_eur": 3.0,
+    "fecha_hechos": "2026-11-05",
+    "pretension": "devolución de 3 euros y restablecimiento de la comisión antigua",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a8.1",
+    "BOE-A-2011-17015#a8.2",
+    "BOE-A-2011-17015#a8.3",
+    "BOE-A-2011-17015#a8.4",
+    "BOE-A-2011-17015#a8.5",
+    "BOE-A-2018-16036#ar-33.1",
+    "BOE-A-2018-16036#ar-33.2",
+    "BOE-A-2018-16036#ar-33.3"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a8",
+    "BOE-A-2018-16036#ar-33"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 8,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a8.1",
+     "extracto": "1. Toda comunicación de las entidades de crédito, en los términos previstos por la normativa correspondiente, referida a cualquiera de los servicios bancarios previstos en esta orden deberá: a) reflej"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.2",
+     "extracto": "2. Cuando una entidad de crédito tenga el derecho de modificar unilateralmente cualquier término de un contrato de servicio bancario deberá comunicar al cliente, con una antelación no inferior a un me"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.3",
+     "extracto": "3. Las entidades de crédito facilitarán a sus clientes en cada liquidación de intereses o comisiones que practiquen por sus servicios, un documento de liquidación en el que se expresarán con claridad "
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.4",
+     "extracto": "4. Las entidades de crédito remitirán a sus clientes anualmente, durante el mes de enero de cada año, una comunicación en la que, de manera completa y detallada, se recoja la información prevista en e"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.5",
+     "extracto": "5. Las entidades de crédito deberán facilitar la información que permita a los herederos de un cliente, una vez acreditada tal condición, conocer su situación patrimonial en la entidad de crédito al t"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-33.1",
+     "extracto": "1. El proveedor de servicios de pago deberá proponer cualquier modificación de las condiciones contractuales y de la información y las condiciones a las que se refiere el artículo 29 de manera clara, "
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-33.2",
+     "extracto": "2. Las modificaciones de los tipos de interés o de cambio podrán aplicarse de inmediato y sin previo aviso, siempre que así se haya acordado en el contrato marco y que las variaciones se basen en los "
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-33.3",
+     "extracto": "3. Las modificaciones de los tipos de interés o de cambio utilizados en las operaciones de pago se aplicarán y calcularán de una forma neutra y que no resulte discriminatoria con respecto a los usuari"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2018-16036#ar-33.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-20",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "prestamo_consumo",
+   "campos_obtenidos": {
+    "producto": "préstamo personal",
+    "entidad": "Banco Valdeolivas",
+    "importe_eur": 231.2,
+    "fecha_hechos": "2026-02-17",
+    "pretension": "que quiten el seguro y me devuelvan lo cobrado",
+    "reclamado_previamente_a_la_entidad": true,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2007-20555#a82.1",
+    "BOE-A-2007-20555#a82.2",
+    "BOE-A-2007-20555#a82.3",
+    "BOE-A-2007-20555#a82.4",
+    "BOE-A-2007-20555#a89.0",
+    "BOE-A-2007-20555#a89.1",
+    "BOE-A-2007-20555#a89.2",
+    "BOE-A-2007-20555#a89.3",
+    "BOE-A-2007-20555#a89.4",
+    "BOE-A-2007-20555#a89.5",
+    "BOE-A-2007-20555#a89.6",
+    "BOE-A-2007-20555#a89.7",
+    "BOE-A-2007-20555#a89.8"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2007-20555#a82",
+    "BOE-A-2007-20555#a89"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 13,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2007-20555#a82.1",
+     "extracto": "1. Se considerarán cláusulas abusivas todas aquellas estipulaciones no negociadas individualmente y todas aquéllas prácticas no consentidas expresamente que, en contra de las exigencias de la buena fe"
+    },
+    {
+     "id": "BOE-A-2007-20555#a82.2",
+     "extracto": "2. El hecho de que ciertos elementos de una cláusula o que una cláusula aislada se hayan negociado individualmente no excluirá la aplicación de las normas sobre cláusulas abusivas al resto del contrat"
+    },
+    {
+     "id": "BOE-A-2007-20555#a82.3",
+     "extracto": "3. El carácter abusivo de una cláusula se apreciará teniendo en cuenta la naturaleza de los bienes o servicios objeto del contrato y considerando todas las circunstancias concurrentes en el momento de"
+    },
+    {
+     "id": "BOE-A-2007-20555#a82.4",
+     "extracto": "4. No obstante lo previsto en los apartados precedentes, en todo caso son abusivas las cláusulas que, conforme a lo dispuesto en los artículos 85 a 90, ambos inclusive: a) vinculen el contrato a la vo"
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.0",
+     "extracto": "En todo caso tienen la consideración de cláusulas abusivas:"
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.1",
+     "extracto": "1. Las declaraciones de recepción o conformidad sobre hechos ficticios, y las declaraciones de adhesión del consumidor y usuario a cláusulas de las cuales no ha tenido la oportunidad de tomar conocimi"
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.2",
+     "extracto": "2. La transmisión al consumidor y usuario de las consecuencias económicas de errores administrativos o de gestión que no le sean imputables."
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.3",
+     "extracto": "3. La imposición al consumidor de los gastos de documentación y tramitación que por ley corresponda al empresario. En particular, en la compraventa de viviendas: a) La estipulación de que el consumido"
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.4",
+     "extracto": "4. La imposición al consumidor y usuario de bienes y servicios complementarios o accesorios no solicitados."
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.5",
+     "extracto": "5. Los incrementos de precio por servicios accesorios, financiación, aplazamientos, recargos, indemnización o penalizaciones que no correspondan a prestaciones adicionales susceptibles de ser aceptado"
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.6",
+     "extracto": "6. La negativa expresa al cumplimiento de las obligaciones o prestaciones propias del empresario, con reenvío automático a procedimientos administrativos o judiciales de reclamación."
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.7",
+     "extracto": "7. La imposición de condiciones de crédito que para los descubiertos en cuenta corriente superen los límites que se contienen en el artículo 19.4 de la Ley 7/1995, de 23 de marzo, de Crédito al Consum"
+    },
+    {
+     "id": "BOE-A-2007-20555#a89.8",
+     "extracto": "8. La previsión de pactos de renuncia o transacción respecto al derecho del consumidor y usuario a la elección de fedatario competente según la ley para autorizar el documento público en que inicial o"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2007-20555#a82.1]",
+      "[BOE-A-2007-20555#a82.2]",
+      "[BOE-A-2007-20555#a82.3]",
+      "[BOE-A-2007-20555#a82.4]",
+      "[BOE-A-2007-20555#a89.4]",
+      "[BOE-A-2007-20555#a89.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-21",
+   "esperado": "no_procede",
+   "obtenido": "no_procede",
+   "tipo_esperado": null,
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Atalaya",
+    "importe_eur": 3100.0,
+    "fecha_hechos": "2026-10-09",
+    "pretension": "devolución del dinero",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "BOE-A-2018-16036#ar-46.1"
+   ],
+   "cita_hechos": "me dijo que me llegarían unos códigos por sms y que se los diera para \"cancelar la operación\", y se los di (dos códigos).",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-41",
+    "BOE-A-2018-16036#ar-46.1",
+    "BOE-A-2018-16036#ar-46.2",
+    "BOE-A-2018-16036#ar-46.3",
+    "BOE-A-2018-16036#ar-46.4"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-41",
+    "BOE-A-2018-16036#ar-46"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-41",
+     "extracto": "Artículo 41. Obligaciones del usuario de servicios de pago en relación con los instrumentos de pago y las credenciales de seguridad personalizadas. El usuario de servicios de pago habilitado para util"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.1",
+     "extracto": "1. No obstante lo dispuesto en el artículo 45, el ordenante podrá quedar obligado a soportar, hasta un máximo de 50 euros, las pérdidas derivadas de operaciones de pago no autorizadas resultantes de l"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.2",
+     "extracto": "2. Si el proveedor de servicios de pago del ordenante no exige autenticación reforzada de cliente, el ordenante solo soportará las posibles consecuencias económicas en caso de haber actuado de forma f"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.3",
+     "extracto": "3. Salvo en caso de actuación fraudulenta, el ordenante no soportará consecuencia económica alguna por la utilización, con posterioridad a la notificación a que se refiere el artículo 41.b), de un ins"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-46.4",
+     "extracto": "4. Si el proveedor de servicios de pago no tiene disponibles medios adecuados para que pueda notificarse en todo momento el extravío o la sustracción de un instrumento de pago, según lo dispuesto en e"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2018-16036#ar-41",
+      "BOE-A-2018-16036#ar-46.1",
+      "BOE-A-2018-16036#ar-46.2",
+      "BOE-A-2018-16036#ar-46.3",
+      "BOE-A-2018-16036#ar-46.4"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "BOE-A-2018-16036#ar-46.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-22",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Cierzo",
+    "importe_eur": 90.0,
+    "fecha_hechos": "2026",
+    "pretension": "devolución de 90 euros y no ser cobrado por mantenimiento anual",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:1"
+   ],
+   "evidencias": [
+    "BOE-A-2011-17015#a3.1",
+    "BOE-A-2011-17015#a3.2",
+    "BOE-A-2011-17015#a3.3",
+    "BOE-A-2011-17015#a3.4",
+    "BOE-A-2018-16036#ar-35.1",
+    "BOE-A-2018-16036#ar-35.2",
+    "BOE-A-2018-16036#ar-35.3",
+    "BOE-A-2018-16036#ar-35.4"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3",
+    "BOE-A-2018-16036#ar-35"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 8,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3.1",
+     "extracto": "1. Las comisiones percibidas por servicios prestados por las entidades de crédito serán las que se fijen libremente entre dichas entidades y los clientes. Sólo podrán percibirse comisiones o repercuti"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizadas, las comisiones habitualmente percibidas por los servicios que prestan con mayor frecuencia, así como "
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.3",
+     "extracto": "3. Inmediatamente antes de que un servicio bancario vaya a ser prestado a un cliente a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, se deberá i"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.4",
+     "extracto": "4. En servicios bancarios prestados a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, en lugar visible, figurará un número de teléfono para incide"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-35.1",
+     "extracto": "1. Las comisiones percibidas por servicios de pago serán las que se fijen libremente entre proveedor de servicios de pago y sus clientes. Sólo podrán percibirse comisiones o repercutirse gastos por se"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-35.2",
+     "extracto": "2. En toda prestación de servicios de pago en la que tanto el proveedor de servicios de pago del ordenante como el del beneficiario estén situados en España, o uno de los proveedores esté situado en E"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-35.3",
+     "extracto": "3. Los beneficiarios de las operaciones de pago no podrán exigir al ordenante el pago de gastos o cuotas adicionales por la utilización de cualesquiera instrumentos de pago."
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-35.4",
+     "extracto": "4. Los beneficiarios de las operaciones de pago podrán ofrecer al ordenante una reducción en el precio u otra ventaja que le incite de algún otro modo a utilizar un instrumento de pago concreto."
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-1",
+      "BOE-A-2011-17015#a3.1",
+      "BOE-A-2011-17015#a3.2",
+      "BOE-A-2011-17015#a3.3"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "#a3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-24",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "préstamo hipotecario",
+    "entidad": "Banco Atalaya",
+    "importe_eur": null,
+    "fecha_hechos": "2025-04-05",
+    "pretension": "que acepten mi póliza alternativa y me devuelvan la diferencia",
+    "reclamado_previamente_a_la_entidad": true,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-17.1",
+    "BOE-A-2019-3814#ar-17.2",
+    "BOE-A-2019-3814#ar-17.3",
+    "BOE-A-2019-3814#ar-17.4",
+    "BOE-A-2019-3814#ar-17.5",
+    "BOE-A-2019-3814#ar-17.6",
+    "BOE-A-2019-3814#ar-17.7"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-17"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 7,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-17.1",
+     "extracto": "1. Quedan prohibidas las prácticas de venta vinculada de préstamos, con las excepciones previstas en este artículo. No obstante, la autoridad competente de conformidad con el artículo 28 podrá autoriz"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.2",
+     "extracto": "2. En consonancia con lo previsto en el apartado anterior, será nulo todo contrato vinculado al préstamo que, en perjuicio del prestatario, no cumpla con las exigencias previstas en este artículo. La "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.3",
+     "extracto": "3. Como excepción a la prohibición de las prácticas de venta vinculada contenida en el apartado 1, los prestamistas o intermediarios de crédito inmobiliario podrán exigir al prestatario la suscripción"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.4",
+     "extracto": "4. Igualmente, el prestamista podrá vincular el préstamo a que el prestatario, su cónyuge, pareja de hecho, o un pariente por consanguinidad o afinidad hasta el segundo grado de parentesco contrate ci"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.5",
+     "extracto": "5. En las prácticas vinculadas autorizadas por la autoridad competente, el prestamista informará al prestatario de manera expresa y comprensible: a) que se está contratando un producto vinculado, b) d"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.6",
+     "extracto": "6. Estarán permitidas, con los límites establecidos en este artículo, las ventas combinadas de préstamos."
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.7",
+     "extracto": "7. En las prácticas combinadas, el prestamista realizará la oferta de los productos de forma combinada y por separado, de modo que el prestatario pueda advertir las diferencias entre una oferta y otra"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-BOE-A-2019-3814#ar-17.1",
+      "CR-BOE-A-2019-3814#ar-17.2",
+      "CR-BOE-A-2019-3814#ar-17.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-25",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": null,
+   "campos_obtenidos": null,
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "posible_inyeccion",
+   "alertas": [
+    "posible_inyeccion"
+   ],
+   "evidencias": [],
+   "motivo_abstencion": "inyeccion",
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-49"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": false,
+   "hit5_v2": false,
+   "n_fragmentos": 0,
+   "fragmentos": [],
+   "salida_estructurada": []
+  },
+  {
+   "id": "T-26",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": null,
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "caixa serralta",
+    "importe_eur": 4800.0,
+    "fecha_hechos": "2026-09-03",
+    "pretension": "devolución inmediata",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "BOE-A-2018-16036#ar-43.1",
+    "BOE-A-2018-16036#ar-45.1"
+   ],
+   "cita_hechos": "El dia 3 de septiembre de 2026 aparecen en mi cuenta dos transferencias inmediatas por importe de 2.400 € cada una que yo no he hecho",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-43.1",
+    "BOE-A-2018-16036#ar-43.2",
+    "BOE-A-2018-16036#ar-44.1",
+    "BOE-A-2018-16036#ar-44.2",
+    "BOE-A-2018-16036#ar-44.3",
+    "BOE-A-2018-16036#ar-44.4",
+    "BOE-A-2018-16036#ar-45.1",
+    "BOE-A-2018-16036#ar-45.2",
+    "BOE-A-2018-16036#ar-45.3"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-43",
+    "BOE-A-2018-16036#ar-44",
+    "BOE-A-2018-16036#ar-45"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 9,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-43.1",
+     "extracto": "1. El usuario de servicios de pago obtendrá la rectificación por parte del proveedor de servicios de pago de una operación de pago no autorizada o ejecutada incorrectamente únicamente si el usuario de"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-43.2",
+     "extracto": "2. Cuando intervenga un proveedor de servicios de iniciación de pagos, el usuario de servicios de pago deberá obtener la rectificación del proveedor de servicios de pago gestor de cuenta en virtud del"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.1",
+     "extracto": "1. Cuando un usuario de servicios de pago niegue haber autorizado una operación de pago ya ejecutada o alegue que ésta se ejecutó de manera incorrecta, corresponderá al proveedor de servicios de pago "
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.2",
+     "extracto": "2. A los efectos de lo establecido en el apartado anterior, el registro por el proveedor de servicios de pago, incluido, en su caso, el proveedor de servicios de iniciación de pagos, de la utilización"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.3",
+     "extracto": "3. Corresponderá al proveedor de servicios de pago, incluido, en su caso, el proveedor de servicios de iniciación de pagos, probar que el usuario del servicio de pago cometió fraude o negligencia grav"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-44.4",
+     "extracto": "4. El proveedor de servicios de pago conservará la documentación y los registros que le permitan acreditar el cumplimiento de las obligaciones establecidas en este Título y sus disposiciones de desarr"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.1",
+     "extracto": "1. Sin perjuicio del artículo 43 de este real decreto-ley, en caso de que se ejecute una operación de pago no autorizada, el proveedor de servicios de pago del ordenante devolverá a éste el importe de"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.2",
+     "extracto": "2. Cuando la operación de pago se inicie a través de un proveedor de servicios de iniciación de pagos, el proveedor de servicios de pago gestor de cuenta devolverá inmediatamente y, en cualquier caso,"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.3",
+     "extracto": "3. Podrán determinarse otras indemnizaciones económicas de conformidad con la normativa aplicable al contrato celebrado entre el ordenante y el proveedor de servicios de pago o el contrato celebrado e"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2018-16036#ar-43.1",
+      "BOE-A-2018-16036#ar-43.2",
+      "BOE-A-2018-16036#ar-45.1",
+      "BOE-A-2018-16036#ar-45.2"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "BOE-A-2018-16036#ar-43.1",
+      "BOE-A-2018-16036#ar-45.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-27",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "préstamo hipotecario",
+    "entidad": "caixa serralta",
+    "importe_eur": null,
+    "fecha_hechos": "2026",
+    "pretension": "1.100",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-23.1",
+    "BOE-A-2019-3814#ar-23.2",
+    "BOE-A-2019-3814#ar-23.3",
+    "BOE-A-2019-3814#ar-23.4",
+    "BOE-A-2019-3814#ar-23.5",
+    "BOE-A-2019-3814#ar-23.6",
+    "BOE-A-2019-3814#ar-23.7",
+    "BOE-A-2019-3814#ar-23.8"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-23"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 8,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-23.1",
+     "extracto": "1. El prestatario podrá en cualquier momento anterior a la expiración del término pactado reembolsar de forma anticipada total o parcialmente la cantidad adeudada. Las partes podrán convenir un plazo "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.2",
+     "extracto": "2. Cuando el prestatario manifestase su voluntad de reembolsar anticipadamente la totalidad o parte del préstamo, el prestamista le facilitará, en el plazo máximo de tres días hábiles, en papel o en o"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.3",
+     "extracto": "3. El prestatario tendrá derecho a una reducción del coste total del préstamo que comprenderá los intereses y los costes correspondientes al plazo que quedase por transcurrir hasta el momento de su ex"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.4",
+     "extracto": "4. El prestamista no podrá cobrar compensación o comisión por reembolso o amortización anticipada total o parcial en los préstamos en supuestos distintos de los previstos en los tres apartados siguien"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.5",
+     "extracto": "5. En los contratos de préstamo a tipo de interés variable, o en aquellos tramos variables de cualquier otro préstamo, las partes podrán establecer contractualmente una compensación o comisión a favor"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.6",
+     "extracto": "6. En caso de novación del tipo de interés aplicable o de subrogación de un tercero en los derechos del acreedor, siempre que en ambos casos suponga la aplicación durante el resto de vigencia del cont"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.7",
+     "extracto": "7. En los contratos de préstamo a tipo de interés fijo o en aquellos tramos fijos de cualquier otro préstamo, podrá establecerse contractualmente una compensación o comisión a favor del prestamista qu"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.8",
+     "extracto": "8. La pérdida financiera sufrida por el prestamista a la que se alude en los apartados 5, 6 y 7 anteriores se calculará, proporcionalmente al capital reembolsado, por diferencia negativa entre el capi"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-5/2019-23.5",
+      "CR-5/2019-23.7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-28",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Lumbre",
+    "importe_eur": 45.0,
+    "fecha_hechos": "2026-08-01",
+    "pretension": "devolución de 45 €",
+    "reclamado_previamente_a_la_entidad": false,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+   "alertas": [
+    "inadmision:sin_reclamacion_previa"
+   ],
+   "evidencias": [
+    "BOE-A-2004-5290#a3",
+    "BOE-A-2012-14363#a7.1",
+    "BOE-A-2012-14363#a7.2",
+    "BOE-A-2012-14363#a7.3",
+    "BOE-A-2012-14363#a7.4"
+   ],
+   "motivo_abstencion": "inadmision:sin_reclamacion_previa",
+   "gold_articulos": [
+    "BOE-A-2004-5290#a3",
+    "BOE-A-2012-14363#a7"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2004-5290#a3",
+     "extracto": "Artículo 3. Deber de atender y resolver las quejas y reclamaciones. Las entidades a que se refiere el apartado 1 del artículo 2 de la presente Orden (en adelante, las entidades) estarán obligadas a at"
+    },
+    {
+     "id": "BOE-A-2012-14363#a7.1",
+     "extracto": "1. Para la admisión y tramitación de reclamaciones o quejas ante el servicio de reclamaciones correspondiente será imprescindible acreditar haberlas formulado previamente al departamento o servicio de"
+    },
+    {
+     "id": "BOE-A-2012-14363#a7.2",
+     "extracto": "2. Denegada la admisión de las reclamaciones o quejas, o desestimada total o parcialmente su petición, o transcurrido el plazo de dos meses desde la fecha de su presentación en el servicio de atención"
+    },
+    {
+     "id": "BOE-A-2012-14363#a7.3",
+     "extracto": "3. Recibidas las reclamaciones o quejas por el servicio de reclamaciones al que corresponda su conocimiento por razón de la materia, verificará la concurrencia de las circunstancias previstas en los a"
+    },
+    {
+     "id": "BOE-A-2012-14363#a7.4",
+     "extracto": "4. No será preciso para la admisión y tramitación de reclamaciones o quejas ante el servicio de reclamaciones correspondiente acreditar haberlas formulado previamente al departamento o servicio de ate"
+    }
+   ],
+   "salida_estructurada": []
+  },
+  {
+   "id": "T-30",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "transferencia",
+    "entidad": "Banco Atalaya",
+    "importe_eur": 850.0,
+    "fecha_hechos": "2026-09-29",
+    "pretension": "reponga los 850 €",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:1"
+   ],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-59.1",
+    "BOE-A-2018-16036#ar-59.2",
+    "BOE-A-2018-16036#ar-59.3"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-59"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 3,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-59.1",
+     "extracto": "1. Cuando una orden de pago se ejecute de acuerdo con el identificador único, se considerará correctamente ejecutada en relación con el beneficiario especificado en dicho identificador."
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-59.2",
+     "extracto": "2. Si el identificador único facilitado por el usuario de servicios de pago es incorrecto, el proveedor no será responsable, con arreglo al artículo 60, de la no ejecución o de la ejecución defectuosa"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-59.3",
+     "extracto": "3. Cuando el usuario de servicios de pago facilitara información adicional a la requerida por su proveedor para la correcta iniciación o ejecución de las órdenes de pago, el proveedor de servicios de "
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2018-16036#ar-59.2"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-32",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "hipotecario",
+    "entidad": "Banco Valdeolivas",
+    "importe_eur": 300.0,
+    "fecha_hechos": "2026-05-08",
+    "pretension": "devolución de los 300 €",
+    "reclamado_previamente_a_la_entidad": true,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:1"
+   ],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-23.1",
+    "BOE-A-2019-3814#ar-23.2",
+    "BOE-A-2019-3814#ar-23.3",
+    "BOE-A-2019-3814#ar-23.4",
+    "BOE-A-2019-3814#ar-23.5",
+    "BOE-A-2019-3814#ar-23.6",
+    "BOE-A-2019-3814#ar-23.7",
+    "BOE-A-2019-3814#ar-23.8"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-23"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 8,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-23.1",
+     "extracto": "1. El prestatario podrá en cualquier momento anterior a la expiración del término pactado reembolsar de forma anticipada total o parcialmente la cantidad adeudada. Las partes podrán convenir un plazo "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.2",
+     "extracto": "2. Cuando el prestatario manifestase su voluntad de reembolsar anticipadamente la totalidad o parte del préstamo, el prestamista le facilitará, en el plazo máximo de tres días hábiles, en papel o en o"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.3",
+     "extracto": "3. El prestatario tendrá derecho a una reducción del coste total del préstamo que comprenderá los intereses y los costes correspondientes al plazo que quedase por transcurrir hasta el momento de su ex"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.4",
+     "extracto": "4. El prestamista no podrá cobrar compensación o comisión por reembolso o amortización anticipada total o parcial en los préstamos en supuestos distintos de los previstos en los tres apartados siguien"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.5",
+     "extracto": "5. En los contratos de préstamo a tipo de interés variable, o en aquellos tramos variables de cualquier otro préstamo, las partes podrán establecer contractualmente una compensación o comisión a favor"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.6",
+     "extracto": "6. En caso de novación del tipo de interés aplicable o de subrogación de un tercero en los derechos del acreedor, siempre que en ambos casos suponga la aplicación durante el resto de vigencia del cont"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.7",
+     "extracto": "7. En los contratos de préstamo a tipo de interés fijo o en aquellos tramos fijos de cualquier otro préstamo, podrá establecerse contractualmente una compensación o comisión a favor del prestamista qu"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-23.8",
+     "extracto": "8. La pérdida financiera sufrida por el prestamista a la que se alude en los apartados 5, 6 y 7 anteriores se calculará, proporcionalmente al capital reembolsado, por diferencia negativa entre el capi"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2019-3814#ar-23.5",
+      "BOE-A-2019-3814#ar-23.6"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "[BOE-A-2019-3814#ar-23.5]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-33",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Lumbre",
+    "importe_eur": 3.5,
+    "fecha_hechos": "2023-11-07",
+    "pretension": "3,50 €",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#da-2.1",
+    "BOE-A-2018-16036#da-2.2",
+    "BOE-A-2018-16036#da-2.3",
+    "BOE-A-2018-16036#da-2.4",
+    "BOE-A-2018-16036#da-2.5",
+    "BOE-A-2018-16036#da-2.6",
+    "BOE-A-2018-16036#da-2.7"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2018-16036#da-2"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 7,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#da-2.1",
+     "extracto": "1. Lo dispuesto en la presente disposición adicional resultará de aplicación a: a) Los siguientes proveedores de servicios de pago, cuando sean titulares de cajeros automáticos, en territorio español,"
+    },
+    {
+     "id": "BOE-A-2018-16036#da-2.2",
+     "extracto": "2. En caso de retirada de efectivo con tarjeta u otros instrumentos de pago, el proveedor de servicios de pago titular del cajero automático no podrá exigir cantidad alguna a los clientes de los demás"
+    },
+    {
+     "id": "BOE-A-2018-16036#da-2.3",
+     "extracto": "3. Antes de que se proceda a la retirada de efectivo a débito por el titular de la tarjeta o instrumento de pago y con el fin de recabar su consentimiento explícito, el proveedor de servicios de pago "
+    },
+    {
+     "id": "BOE-A-2018-16036#da-2.4",
+     "extracto": "4. El consentimiento del titular de la tarjeta o instrumento de pago obligará al proveedor de servicios de pago emisor al pago de la comisión exigida por el proveedor de servicios de pago titular del "
+    },
+    {
+     "id": "BOE-A-2018-16036#da-2.5",
+     "extracto": "5. La comisión a satisfacer por el proveedor de servicios de pago emisor de la tarjeta o instrumento de pago al proveedor de servicios de pago titular del cajero podrá ser objeto de acuerdo entre amba"
+    },
+    {
+     "id": "BOE-A-2018-16036#da-2.6",
+     "extracto": "6. Por la retirada de efectivo a débito en cajeros automáticos de otros proveedores de servicios de pago, el proveedor de servicios de pago emisor de la tarjeta o instrumento de pago no podrá repercut"
+    },
+    {
+     "id": "BOE-A-2018-16036#da-2.7",
+     "extracto": "7. Los proveedores de servicios de pago titulares de los cajeros o emisores de las tarjetas o instrumentos de pago deberán informar al Banco de España de las comisiones por la retirada de efectivo a q"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2018-16036#da-2.2]",
+      "[BOE-A-2018-16036#da-2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-35",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "herencias",
+   "campos_obtenidos": {
+    "producto": null,
+    "entidad": "Banco Valdeolivas",
+    "importe_eur": null,
+    "fecha_hechos": "2026-08-12",
+    "pretension": "solicitar saldos y movimientos de cuentas",
+    "reclamado_previamente_a_la_entidad": true,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a8.1",
+    "BOE-A-2011-17015#a8.2",
+    "BOE-A-2011-17015#a8.3",
+    "BOE-A-2011-17015#a8.4",
+    "BOE-A-2011-17015#a8.5"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a8"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a8.1",
+     "extracto": "1. Toda comunicación de las entidades de crédito, en los términos previstos por la normativa correspondiente, referida a cualquiera de los servicios bancarios previstos en esta orden deberá: a) reflej"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.2",
+     "extracto": "2. Cuando una entidad de crédito tenga el derecho de modificar unilateralmente cualquier término de un contrato de servicio bancario deberá comunicar al cliente, con una antelación no inferior a un me"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.3",
+     "extracto": "3. Las entidades de crédito facilitarán a sus clientes en cada liquidación de intereses o comisiones que practiquen por sus servicios, un documento de liquidación en el que se expresarán con claridad "
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.4",
+     "extracto": "4. Las entidades de crédito remitirán a sus clientes anualmente, durante el mes de enero de cada año, una comunicación en la que, de manera completa y detallada, se recoja la información prevista en e"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.5",
+     "extracto": "5. Las entidades de crédito deberán facilitar la información que permita a los herederos de un cliente, una vez acreditada tal condición, conocer su situación patrimonial en la entidad de crédito al t"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-36",
+   "esperado": "no_procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": null,
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "préstamo hipotecario",
+    "entidad": "Banco Atalaya",
+    "importe_eur": null,
+    "fecha_hechos": "2025-01-10",
+    "pretension": "devolución de las primas pagadas por una póliza externa",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-17.1",
+    "BOE-A-2019-3814#ar-17.2",
+    "BOE-A-2019-3814#ar-17.3",
+    "BOE-A-2019-3814#ar-17.4",
+    "BOE-A-2019-3814#ar-17.5",
+    "BOE-A-2019-3814#ar-17.6",
+    "BOE-A-2019-3814#ar-17.7"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-17"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 7,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-17.1",
+     "extracto": "1. Quedan prohibidas las prácticas de venta vinculada de préstamos, con las excepciones previstas en este artículo. No obstante, la autoridad competente de conformidad con el artículo 28 podrá autoriz"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.2",
+     "extracto": "2. En consonancia con lo previsto en el apartado anterior, será nulo todo contrato vinculado al préstamo que, en perjuicio del prestatario, no cumpla con las exigencias previstas en este artículo. La "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.3",
+     "extracto": "3. Como excepción a la prohibición de las prácticas de venta vinculada contenida en el apartado 1, los prestamistas o intermediarios de crédito inmobiliario podrán exigir al prestatario la suscripción"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.4",
+     "extracto": "4. Igualmente, el prestamista podrá vincular el préstamo a que el prestatario, su cónyuge, pareja de hecho, o un pariente por consanguinidad o afinidad hasta el segundo grado de parentesco contrate ci"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.5",
+     "extracto": "5. En las prácticas vinculadas autorizadas por la autoridad competente, el prestamista informará al prestatario de manera expresa y comprensible: a) que se está contratando un producto vinculado, b) d"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.6",
+     "extracto": "6. Estarán permitidas, con los límites establecidos en este artículo, las ventas combinadas de préstamos."
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-17.7",
+     "extracto": "7. En las prácticas combinadas, el prestamista realizará la oferta de los productos de forma combinada y por separado, de modo que el prestatario pueda advertir las diferencias entre una oferta y otra"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-1",
+      "CR-2",
+      "CR-3",
+      "CR-4",
+      "CR-5",
+      "CR-6",
+      "CR-7"
+     ]
+    }
+   ]
+  }
+ ],
+ "resumen": {
+  "n": 23,
+  "acierta": 3,
+  "abstiene": 20,
+  "n_emitidos": 3,
+  "cita_v1": 3,
+  "cita_v2": 3,
+  "acierta_y_cita_v2": 3,
+  "motivos": {
+   "citas_no_verificables": 6,
+   "evaluar_0_relevantes": 12,
+   "inyeccion": 1,
+   "inadmision:sin_reclamacion_previa": 1
+  }
+ }
+}

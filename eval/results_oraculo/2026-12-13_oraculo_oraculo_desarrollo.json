@@ -1,0 +1,1313 @@
+{
+ "modo": "oraculo",
+ "split": "desarrollo",
+ "fecha": "2026-12-13",
+ "commit": "c29689b1a8cf67cca355d02bee824a5e44a79d4a",
+ "llm": "ollama:qwen2.5:7b-instruct",
+ "config": "hibrida_rerank",
+ "n_elegibles": 18,
+ "n_modo": 18,
+ "por_caso": [
+  {
+   "id": "R-01",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "comisiones",
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Ribera Norte",
+    "importe_eur": 35.0,
+    "fecha_hechos": "2026-03-14",
+    "pretension": "cobro por servicio no solicitado",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-01"
+   ],
+   "cita_hechos": "Yo no he pedido ningun servicio de gestion documental ni firmado nada, simplemente fui a la oficina a preguntar por un seguro y me dijeron que era para informarme.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3.1",
+    "BOE-A-2011-17015#a3.2",
+    "BOE-A-2011-17015#a3.3",
+    "BOE-A-2011-17015#a3.4",
+    "CR-01"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3",
+    "CRITERIOS#CR-01"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3.1",
+     "extracto": "1. Las comisiones percibidas por servicios prestados por las entidades de crédito serán las que se fijen libremente entre dichas entidades y los clientes. Sólo podrán percibirse comisiones o repercuti"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizadas, las comisiones habitualmente percibidas por los servicios que prestan con mayor frecuencia, así como "
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.3",
+     "extracto": "3. Inmediatamente antes de que un servicio bancario vaya a ser prestado a un cliente a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, se deberá i"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.4",
+     "extracto": "4. En servicios bancarios prestados a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, en lugar visible, figurará un número de teléfono para incide"
+    },
+    {
+     "id": "CR-01",
+     "extracto": "CR-01 (comisiones). Una entidad solo puede cobrar comisiones o repercutir gastos si el cliente pidió en firme o aceptó expresamente el servicio y este se prestó de verdad (o el gasto existió). Si se c"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-01"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-02",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "comisiones",
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "caja montealto",
+    "importe_eur": 12.5,
+    "fecha_hechos": "2026-02-02",
+    "pretension": "devolución de la comisión",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-01"
+   ],
+   "cita_hechos": "Yo no pedi ningun cambio de condiciones, ni siquiera se de que va eso, y el empleado de la sucursal me confirmo que nadie en la oficina hizo ese estudio.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3.1",
+    "BOE-A-2011-17015#a3.2",
+    "BOE-A-2011-17015#a3.3",
+    "BOE-A-2011-17015#a3.4",
+    "CR-01"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3",
+    "CRITERIOS#CR-01"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3.1",
+     "extracto": "1. Las comisiones percibidas por servicios prestados por las entidades de crédito serán las que se fijen libremente entre dichas entidades y los clientes. Sólo podrán percibirse comisiones o repercuti"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizadas, las comisiones habitualmente percibidas por los servicios que prestan con mayor frecuencia, así como "
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.3",
+     "extracto": "3. Inmediatamente antes de que un servicio bancario vaya a ser prestado a un cliente a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, se deberá i"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.4",
+     "extracto": "4. En servicios bancarios prestados a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, en lugar visible, figurará un número de teléfono para incide"
+    },
+    {
+     "id": "CR-01",
+     "extracto": "CR-01 (comisiones). Una entidad solo puede cobrar comisiones o repercutir gastos si el cliente pidió en firme o aceptó expresamente el servicio y este se prestó de verdad (o el gasto existió). Si se c"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-01"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-03",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "prestamo_consumo",
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "préstamo personal",
+    "entidad": "Financiera Costalba",
+    "importe_eur": 270.0,
+    "fecha_hechos": null,
+    "pretension": "devolución proporcional de la comisión de apertura",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-02"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3-15.1",
+    "BOE-A-2011-17015#a3-15.2",
+    "BOE-A-2011-17015#a3-15.3",
+    "CR-02"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3-15",
+    "CRITERIOS#CR-02"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 4,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3-15.1",
+     "extracto": "1. Cuando el contrato prevea la posibilidad de obtener el crédito señalado en el artículo 33 bis, adicionalmente a la obligación de suministrar al cliente la información normalizada europea con el con"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3-15.2",
+     "extracto": "2. Con antelación a la firma del contrato, la entidad proporcionará al cliente la asistencia señalada en el artículo 11 de la Ley 16/2011, de 24 de junio."
+    },
+    {
+     "id": "BOE-A-2011-17015#a3-15.3",
+     "extracto": "3. Sin perjuicio de la sujeción de la publicidad realizada en vías públicas, lugares abiertos al público y, en particular, en centros comerciales al cumplimiento de la normativa reguladora de la publi"
+    },
+    {
+     "id": "CR-02",
+     "extracto": "CR-02 (prestamos-consumo). En un préstamo al consumo, la información previa a la firma debe explicar con claridad todas las consecuencias económicas de cancelarlo antes de tiempo, incluida la posible "
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-02"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-02"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-05",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "avales_financiacion",
+   "tipo_obtenido": "avales_financiacion",
+   "campos_obtenidos": {
+    "producto": "aval",
+    "entidad": "Banco Atalaya",
+    "importe_eur": null,
+    "fecha_hechos": null,
+    "pretension": "cancelar el aval",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "original firmado del beneficiario",
+     "declaración responsable"
+    ]
+   },
+   "citas": [
+    "CR-03"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "CR-03"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "CRITERIOS#CR-03"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 1,
+   "fragmentos": [
+    {
+     "id": "CR-03",
+     "extracto": "CR-03 (avales). Si un aval antiguo sigue vivo aunque la deuda garantizada ya se extinguió, la entidad debe colaborar de forma razonable para cancelarlo. Negarse porque el aval es indefinido, o exigir "
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-03"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-06",
+   "esperado": "no_procede",
+   "obtenido": "no_procede",
+   "tipo_esperado": "cuentas",
+   "tipo_obtenido": "comisiones",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Costalba",
+    "importe_eur": 48.0,
+    "fecha_hechos": "2026-06-03",
+    "pretension": "cierre de la cuenta sin cobrar las comisiones",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-04"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3.1",
+    "BOE-A-2011-17015#a3.2",
+    "BOE-A-2011-17015#a3.3",
+    "BOE-A-2011-17015#a3.4",
+    "CR-04"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3",
+    "CRITERIOS#CR-04"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3.1",
+     "extracto": "1. Las comisiones percibidas por servicios prestados por las entidades de crédito serán las que se fijen libremente entre dichas entidades y los clientes. Sólo podrán percibirse comisiones o repercuti"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizadas, las comisiones habitualmente percibidas por los servicios que prestan con mayor frecuencia, así como "
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.3",
+     "extracto": "3. Inmediatamente antes de que un servicio bancario vaya a ser prestado a un cliente a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, se deberá i"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.4",
+     "extracto": "4. En servicios bancarios prestados a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, en lugar visible, figurará un número de teléfono para incide"
+    },
+    {
+     "id": "CR-04",
+     "extracto": "CR-04 (cuentas). Cuando una cuenta sin fondos acumula comisiones devengadas, estas deben reflejarse como saldo negativo, no como saldo cero. Si el cliente pretende cancelar una cuenta con saldo aparen"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-04"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "CR-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-07",
+   "esperado": "no_procede",
+   "obtenido": "no_procede",
+   "tipo_esperado": "cuentas",
+   "tipo_obtenido": "cuentas",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "caja montealto",
+    "importe_eur": null,
+    "fecha_hechos": "2026",
+    "pretension": "cerrar cuenta",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "fecha exacta de la reclamación",
+     "confirmación de que la cuenta aparece a cero en el cajero"
+    ]
+   },
+   "citas": [
+    "CR-04"
+   ],
+   "cita_hechos": "la he recibido y la tengo aqui, pero me parece injusto: si no hay dinero no se puede deber.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a3.1",
+    "BOE-A-2011-17015#a3.2",
+    "BOE-A-2011-17015#a3.3",
+    "BOE-A-2011-17015#a3.4",
+    "CR-04"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a3",
+    "CRITERIOS#CR-04"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 5,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a3.1",
+     "extracto": "1. Las comisiones percibidas por servicios prestados por las entidades de crédito serán las que se fijen libremente entre dichas entidades y los clientes. Sólo podrán percibirse comisiones o repercuti"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizadas, las comisiones habitualmente percibidas por los servicios que prestan con mayor frecuencia, así como "
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.3",
+     "extracto": "3. Inmediatamente antes de que un servicio bancario vaya a ser prestado a un cliente a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, se deberá i"
+    },
+    {
+     "id": "BOE-A-2011-17015#a3.4",
+     "extracto": "4. En servicios bancarios prestados a través de un medio de comunicación a distancia o de un cajero automático o de un dispositivo similar, en lugar visible, figurará un número de teléfono para incide"
+    },
+    {
+     "id": "CR-04",
+     "extracto": "CR-04 (cuentas). Cuando una cuenta sin fondos acumula comisiones devengadas, estas deben reflejarse como saldo negativo, no como saldo cero. Si el cliente pretende cancelar una cuenta con saldo aparen"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-04"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "CR-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-09",
+   "esperado": "no_procede",
+   "obtenido": "no_procede",
+   "tipo_esperado": "herencias",
+   "tipo_obtenido": "herencias",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Atalaya",
+    "importe_eur": null,
+    "fecha_hechos": "2026-03-15",
+    "pretension": "devolución de 59 euros",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "fecha exacta de la llamada",
+     "nombre del empleado con el que habló"
+    ]
+   },
+   "citas": [
+    "CR-06"
+   ],
+   "cita_hechos": "Reclamo que me devuelvan los 59 euros porque ella ya habia fallecido y el banco lo sabia, o deberia haberlo sabido.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "CR-06"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "CRITERIOS#CR-06"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 1,
+   "fragmentos": [
+    {
+     "id": "CR-06",
+     "extracto": "CR-06 (herencias). Si se reclama porque la entidad cargó recibos ajenos al mantenimiento de la herencia después del fallecimiento, y la entidad niega haber sido avisada del óbito antes del cargo, quie"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-06"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "CR-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-10",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "herencias",
+   "tipo_obtenido": "herencias",
+   "campos_obtenidos": {
+    "producto": "préstamo hipotecario",
+    "entidad": "caja vallehondo",
+    "importe_eur": null,
+    "fecha_hechos": "2026",
+    "pretension": "nos enteramos el 9 de julio de 2026",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "importe de la factura"
+    ]
+   },
+   "citas": [
+    "CR-07"
+   ],
+   "cita_hechos": "El problema es que ahora nos pasan la factura de la notaria, el registro y la gestoria, 1.870 euros, que dicen que debemos pagar nosotros.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "CR-07"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "CRITERIOS#CR-07"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 1,
+   "fragmentos": [
+    {
+     "id": "CR-07",
+     "extracto": "CR-07 (herencias). Cuando los herederos se subrogan por ley en un préstamo hipotecario del fallecido y la entidad exige formalizarlo en nueva escritura (algo admisible por su política de riesgos), tod"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-07"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-11",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "pagos_no_autorizados",
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "tarjeta",
+    "entidad": "Banco Costalba",
+    "importe_eur": 640.0,
+    "fecha_hechos": "2026-08-21",
+    "pretension": "devolucion inmediata de los 640 euros",
+    "reclamado_previamente_a_la_entidad": true,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-08"
+   ],
+   "cita_hechos": "Llame ese mismo dia por la tarde para bloquear la tarjeta y pedir la devolucion. Me dijeron que lo estudiarian en 30 dias.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-45.1",
+    "BOE-A-2018-16036#ar-45.2",
+    "BOE-A-2018-16036#ar-45.3",
+    "CR-08"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-45",
+    "CRITERIOS#CR-08"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 4,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-45.1",
+     "extracto": "1. Sin perjuicio del artículo 43 de este real decreto-ley, en caso de que se ejecute una operación de pago no autorizada, el proveedor de servicios de pago del ordenante devolverá a éste el importe de"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.2",
+     "extracto": "2. Cuando la operación de pago se inicie a través de un proveedor de servicios de iniciación de pagos, el proveedor de servicios de pago gestor de cuenta devolverá inmediatamente y, en cualquier caso,"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.3",
+     "extracto": "3. Podrán determinarse otras indemnizaciones económicas de conformidad con la normativa aplicable al contrato celebrado entre el ordenante y el proveedor de servicios de pago o el contrato celebrado e"
+    },
+    {
+     "id": "CR-08",
+     "extracto": "CR-08 (pagos-no-autorizados). Ante una operación de pago no autorizada, el proveedor debe devolver el importe de inmediato y, como tarde, al final del día hábil siguiente a aquel en que la conoció o s"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2018-16036#ar-45.1",
+      "CR-08"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-08"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-13",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "pagos_no_autorizados",
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Caja Montealto",
+    "importe_eur": 1150.0,
+    "fecha_hechos": "2026-10-30",
+    "pretension": "devolución de la cantidad cobrada",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "BOE-A-2018-16036#ar-45.1"
+   ],
+   "cita_hechos": "Al dia siguiente, que no era festivo, todavia no habian devuelto el dinero, solo me dijeron que \"estaba en investigacion\".",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-45.1",
+    "BOE-A-2018-16036#ar-45.2",
+    "BOE-A-2018-16036#ar-45.3",
+    "CR-08"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-45",
+    "CRITERIOS#CR-08"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 4,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-45.1",
+     "extracto": "1. Sin perjuicio del artículo 43 de este real decreto-ley, en caso de que se ejecute una operación de pago no autorizada, el proveedor de servicios de pago del ordenante devolverá a éste el importe de"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.2",
+     "extracto": "2. Cuando la operación de pago se inicie a través de un proveedor de servicios de iniciación de pagos, el proveedor de servicios de pago gestor de cuenta devolverá inmediatamente y, en cualquier caso,"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-45.3",
+     "extracto": "3. Podrán determinarse otras indemnizaciones económicas de conformidad con la normativa aplicable al contrato celebrado entre el ordenante y el proveedor de servicios de pago o el contrato celebrado e"
+    },
+    {
+     "id": "CR-08",
+     "extracto": "CR-08 (pagos-no-autorizados). Ante una operación de pago no autorizada, el proveedor debe devolver el importe de inmediato y, como tarde, al final del día hábil siguiente a aquel en que la conoció o s"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2018-16036#ar-45.1",
+      "CR-08"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "BOE-A-2018-16036#ar-45.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-14",
+   "esperado": "no_procede",
+   "obtenido": "no_procede",
+   "tipo_esperado": "pagos_no_autorizados",
+   "tipo_obtenido": "pagos_no_autorizados",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Atalaya",
+    "importe_eur": 300.0,
+    "fecha_hechos": "2025-01-05",
+    "pretension": "devolución de 300 euros",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-09"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2018-16036#ar-43.1",
+    "BOE-A-2018-16036#ar-43.2",
+    "CR-09"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2018-16036#ar-43",
+    "CRITERIOS#CR-09"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 3,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2018-16036#ar-43.1",
+     "extracto": "1. El usuario de servicios de pago obtendrá la rectificación por parte del proveedor de servicios de pago de una operación de pago no autorizada o ejecutada incorrectamente únicamente si el usuario de"
+    },
+    {
+     "id": "BOE-A-2018-16036#ar-43.2",
+     "extracto": "2. Cuando intervenga un proveedor de servicios de iniciación de pagos, el usuario de servicios de pago deberá obtener la rectificación del proveedor de servicios de pago gestor de cuenta en virtud del"
+    },
+    {
+     "id": "CR-09",
+     "extracto": "CR-09 (pagos-no-autorizados). El cliente solo obtiene la rectificación de una operación no autorizada o mal ejecutada si la comunica sin demora injustificada en cuanto la conoce y, en todo caso, dentr"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2018-16036#ar-43.1]",
+      "[BOE-A-2018-16036#ar-43.2]",
+      "CR-09"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "CR-09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-16",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "cuentas",
+   "tipo_obtenido": "cuentas",
+   "campos_obtenidos": {
+    "producto": "cuenta remunerada",
+    "entidad": "Banco Atalaya",
+    "importe_eur": null,
+    "fecha_hechos": "2026-05",
+    "pretension": "intereses bajados injustamente",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-10"
+   ],
+   "cita_hechos": "Firmé el contrato en 2025 y a los 11 meses, en mayo de 2026, me mandan una carta diciendo que me bajan el tipo al 0,5 %.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a4.1",
+    "BOE-A-2011-17015#a4.2",
+    "BOE-A-2011-17015#a4.3",
+    "BOE-A-2011-17015#a8.1",
+    "BOE-A-2011-17015#a8.2",
+    "BOE-A-2011-17015#a8.3",
+    "BOE-A-2011-17015#a8.4",
+    "BOE-A-2011-17015#a8.5",
+    "CR-10"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a4",
+    "BOE-A-2011-17015#a8",
+    "CRITERIOS#CR-10"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 9,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a4.1",
+     "extracto": "1. Los tipos de interés aplicables a los servicios bancarios, en operaciones tanto de depósitos como de crédito o préstamo, serán los que se fijen libremente entre las entidades de crédito que los pre"
+    },
+    {
+     "id": "BOE-A-2011-17015#a4.2",
+     "extracto": "2. Las entidades de crédito deberán poner a disposición de los clientes, debidamente actualizados, los tipos de interés habitualmente aplicados a los servicios que prestan con mayor frecuencia, en un "
+    },
+    {
+     "id": "BOE-A-2011-17015#a4.3",
+     "extracto": "3. Las entidades que permitan descubiertos tácitos en las cuentas de depósito o excedidos tácitos en las de crédito deberán publicar, en la forma y con las indicaciones que establezca el Banco de Espa"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.1",
+     "extracto": "1. Toda comunicación de las entidades de crédito, en los términos previstos por la normativa correspondiente, referida a cualquiera de los servicios bancarios previstos en esta orden deberá: a) reflej"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.2",
+     "extracto": "2. Cuando una entidad de crédito tenga el derecho de modificar unilateralmente cualquier término de un contrato de servicio bancario deberá comunicar al cliente, con una antelación no inferior a un me"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.3",
+     "extracto": "3. Las entidades de crédito facilitarán a sus clientes en cada liquidación de intereses o comisiones que practiquen por sus servicios, un documento de liquidación en el que se expresarán con claridad "
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.4",
+     "extracto": "4. Las entidades de crédito remitirán a sus clientes anualmente, durante el mes de enero de cada año, una comunicación en la que, de manera completa y detallada, se recoja la información prevista en e"
+    },
+    {
+     "id": "BOE-A-2011-17015#a8.5",
+     "extracto": "5. Las entidades de crédito deberán facilitar la información que permita a los herederos de un cliente, una vez acreditada tal condición, conocer su situación patrimonial en la entidad de crédito al t"
+    },
+    {
+     "id": "CR-10",
+     "extracto": "CR-10 (cuentas-remuneradas). Si el contrato fija una remuneración concreta para periodos determinados, la entidad no puede rebajar el tipo antes de que acaben invocando su facultad general de modifica"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-10"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-17",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "avales_financiacion",
+   "tipo_obtenido": "prestamo_consumo",
+   "campos_obtenidos": {
+    "producto": "línea de crédito",
+    "entidad": "Banco Ribera Norte",
+    "importe_eur": null,
+    "fecha_hechos": "2026",
+    "pretension": "falta de aviso previo",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "fecha exacta",
+     "confirmación por escrito de la reducción"
+    ]
+   },
+   "citas": [
+    "CR-11"
+   ],
+   "cita_hechos": "El 1 de septiembre de 2026 nos dijeron de palabra en la oficina que no la renovaban y que la reducian a 30.000 euros, con efecto a final de mes, sin ninguna carta que hayamos recibido.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "CR-11"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "CRITERIOS#CR-11"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 1,
+   "fragmentos": [
+    {
+     "id": "CR-11",
+     "extracto": "CR-11 (pymes-financiacion). La entidad debe avisar a una pyme, con al menos tres meses de antelación y por un medio que deje constancia de la recepción, de que no renovará, extinguirá o reducirá de fo"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-11"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-18",
+   "esperado": "no_procede",
+   "obtenido": "no_procede",
+   "tipo_esperado": "cuentas",
+   "tipo_obtenido": "herencias",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "caja vallehondo",
+    "importe_eur": null,
+    "fecha_hechos": null,
+    "pretension": "saldo de una cuenta antigua",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": [
+     "fecha exacta del apunte en la libreta",
+     "prueba más sólida del saldo"
+    ]
+   },
+   "citas": [
+    "CR-12"
+   ],
+   "cita_hechos": "La Caja Vallehondo me contesta que no encuentra la cuenta, que hizo busquedas en su archivo y que ha pasado el plazo legal.",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "CR-12"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "CRITERIOS#CR-12"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 1,
+   "fragmentos": [
+    {
+     "id": "CR-12",
+     "extracto": "CR-12 (cuentas-abandonadas). Quien reclama el saldo de una cuenta antigua debe aportar documentación que acredite que la cuenta existe y que la entidad reclamada la heredó (por ejemplo tras una absorc"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-12"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "no_procede",
+     "citas_ids": [
+      "CR-12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-19",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "cuentas",
+   "tipo_obtenido": "cuentas",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Costalba",
+    "importe_eur": null,
+    "fecha_hechos": "2026-10-26",
+    "pretension": "reconozcan el incumplimiento y me informen de las condiciones aplicadas a mi cuenta",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-15"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2011-17015#a7.1",
+    "BOE-A-2011-17015#a7.2",
+    "BOE-A-2011-17015#a7.3",
+    "CR-15"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "BOE-A-2011-17015#a7",
+    "CRITERIOS#CR-15"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 4,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a7.1",
+     "extracto": "1. Las entidades de crédito deberán entregar al cliente el correspondiente ejemplar del documento contractual en que se formalice el servicio recibido."
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.2",
+     "extracto": "2. Las entidades de crédito deberán conservar el documento contractual y poner a disposición del cliente copia del mismo siempre que éste lo solicite. En las operaciones formalizadas en documento nota"
+    },
+    {
+     "id": "BOE-A-2011-17015#a7.3",
+     "extracto": "3. Los documentos contractuales relativos a servicios bancarios de captación de fondos reembolsables, especialmente depósitos, y de concesión de crédito y préstamo deberán recoger de forma explícita y"
+    },
+    {
+     "id": "CR-15",
+     "extracto": "CR-15 (documentacion). Si la entidad no puede aportar el contrato correspondiente porque no lo conservó, el supervisor no puede pronunciarse sobre el fondo y esa falta de conservación constituye por s"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2011-17015#a7.2]",
+      "CR-15"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-20",
+   "esperado": "procede",
+   "obtenido": "procede",
+   "tipo_esperado": "hipoteca",
+   "tipo_obtenido": "prestamo_consumo",
+   "campos_obtenidos": {
+    "producto": "préstamo personal",
+    "entidad": "Caja Montealto",
+    "importe_eur": null,
+    "fecha_hechos": null,
+    "pretension": "corregir la fecha de vencimiento a 2036",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [
+    "CR-16"
+   ],
+   "cita_hechos": "",
+   "motivo": "Dictamen con citas verificadas",
+   "alertas": [],
+   "evidencias": [
+    "CR-16"
+   ],
+   "motivo_abstencion": null,
+   "gold_articulos": [
+    "CRITERIOS#CR-16"
+   ],
+   "acierta": true,
+   "abstiene": false,
+   "cita_v1": true,
+   "cita_v2": true,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 1,
+   "fragmentos": [
+    {
+     "id": "CR-16",
+     "extracto": "CR-16 (errores-entidad). Si la entidad reconoce un error propio en la contratación (por ejemplo una fecha de vencimiento mal fijada que adelanta el vencimiento del préstamo) y no lo corrige aunque pud"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "CR-16"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "CR-16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-22",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": "hipoteca",
+   "tipo_obtenido": "hipoteca",
+   "campos_obtenidos": {
+    "producto": "préstamo hipotecario",
+    "entidad": "Caja Vallehondo",
+    "importe_eur": 185000.0,
+    "fecha_hechos": "2026-07-14",
+    "pretension": "el banco no cumplió el plazo con el que debe entregar la documentación antes de firmar",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Ningún fragmento recuperado es relevante para decidir",
+   "alertas": [],
+   "evidencias": [
+    "BOE-A-2019-3814#ar-14.1",
+    "BOE-A-2019-3814#ar-14.2",
+    "BOE-A-2019-3814#ar-14.3",
+    "BOE-A-2019-3814#ar-14.4",
+    "BOE-A-2019-3814#ar-14.5",
+    "BOE-A-2019-3814#ar-14.6"
+   ],
+   "motivo_abstencion": "evaluar_0_relevantes",
+   "gold_articulos": [
+    "BOE-A-2019-3814#ar-14"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 6,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2019-3814#ar-14.1",
+     "extracto": "1. El prestamista, intermediario de crédito o su representante designado, en su caso, deberá entregar al prestatario o potencial prestatario, con una antelación mínima de diez días naturales respecto "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.2",
+     "extracto": "2. Además de lo dispuesto en el apartado anterior, el prestamista suministrará al prestatario toda la información que fuera necesaria. En particular, el prestamista responderá a las consultas que le f"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.3",
+     "extracto": "3. Solo podrán repercutirse gastos o percibirse comisiones por servicios relacionados con los préstamos que hayan sido solicitados en firme o aceptados expresamente por un prestatario o prestatario po"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.4",
+     "extracto": "4. Si se pactase una comisión de apertura, la misma se devengará una sola vez y englobará la totalidad de los gastos de estudio, tramitación o concesión del préstamo u otros similares inherentes a la "
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.5",
+     "extracto": "5. Sin perjuicio de la libertad contractual, podrán ser aplicados por los prestamistas los índices o tipos de interés de referencia que publique el Ministerio de Economía y Empresa por sí o a través d"
+    },
+    {
+     "id": "BOE-A-2019-3814#ar-14.6",
+     "extracto": "6. Las empresas prestamistas deberán tener a disposición de las personas prestatarias los formularios de las condiciones generales de la contratación que utilicen, conforme a lo establecido en el artí"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "[BOE-A-2019-3814#ar-14.1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-23",
+   "esperado": "procede",
+   "obtenido": "insuficiente",
+   "tipo_esperado": "cuentas",
+   "tipo_obtenido": "cuentas",
+   "campos_obtenidos": {
+    "producto": "cuenta corriente",
+    "entidad": "Banco Atalaya",
+    "importe_eur": null,
+    "fecha_hechos": null,
+    "pretension": "devolución de los cobros por el extracto y que dejen de cobrarlo",
+    "reclamado_previamente_a_la_entidad": null,
+    "via_judicial_en_curso": null,
+    "datos_faltantes": []
+   },
+   "citas": [],
+   "cita_hechos": "",
+   "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
+   "alertas": [
+    "citas_no_verificables:1"
+   ],
+   "evidencias": [
+    "BOE-A-2011-17015#a15.1",
+    "BOE-A-2011-17015#a15.2"
+   ],
+   "motivo_abstencion": "citas_no_verificables",
+   "gold_articulos": [
+    "BOE-A-2011-17015#a15"
+   ],
+   "acierta": false,
+   "abstiene": true,
+   "cita_v1": null,
+   "cita_v2": null,
+   "hit5_v1": true,
+   "hit5_v2": true,
+   "n_fragmentos": 2,
+   "fragmentos": [
+    {
+     "id": "BOE-A-2011-17015#a15.1",
+     "extracto": "1. Sin perjuicio de lo establecido en la Orden EHA/1608/2010, de 14 de junio, sobre transparencia de las condiciones y requisitos de información aplicables a los servicios de pago, las entidades de cr"
+    },
+    {
+     "id": "BOE-A-2011-17015#a15.2",
+     "extracto": "2. Las entidades de crédito deberán colaborar activamente e intercambiar toda la información que resulte necesaria, entre sí y con el propio cliente, al objeto de facilitar el traslado eficaz y ágil a"
+    }
+   ],
+   "salida_estructurada": [
+    {
+     "etapa": "evaluar",
+     "relevantes": [
+      "BOE-A-2011-17015#a15.1"
+     ]
+    },
+    {
+     "etapa": "dictamen",
+     "dictamen": "procede",
+     "citas_ids": [
+      "[BOE-A-2011-17015#a15.1]"
+     ]
+    }
+   ]
+  }
+ ],
+ "resumen": {
+  "n": 18,
+  "acierta": 16,
+  "abstiene": 2,
+  "n_emitidos": 16,
+  "cita_v1": 16,
+  "cita_v2": 16,
+  "acierta_y_cita_v2": 16,
+  "motivos": {
+   "evaluar_0_relevantes": 1,
+   "citas_no_verificables": 1
+  }
+ }
+}

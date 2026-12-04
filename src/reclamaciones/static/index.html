@@ -212,7 +212,7 @@ function pintar(d) {
 
   r.append(el("div", { class: "tarjeta" }, el("h2", {}, "Datos extraídos"), pintarCampos(d.campos)));
   const traza = el("div", { class: "tarjeta" }, el("h2", {}, "Traza por etapas"), pintarTraza(d.trazas));
-  if (d.clasificacion) traza.prepend(el("p", { class: "razon" }, "Tipo clasificado: " + d.clasificacion));
+  if (d.clasificacion) traza.querySelector("h2").after(el("p", { class: "razon" }, "Tipo clasificado: " + d.clasificacion));
   r.append(traza);
 }
 

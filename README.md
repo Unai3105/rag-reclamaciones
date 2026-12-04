@@ -96,6 +96,18 @@ desplegado en ninguna nube**, y el `Dockerfile` no se ha construido en este equi
 Config por variables `RECL_*` (`.env.example`, sin secretos). CI en `.github/workflows/ci.yml`
 (ruff + pytest sin modelos). Trazas JSONL por etapa en `.cache/trazas.jsonl` (`RECL_TRACE_PATH`).
 
+## Interfaz
+
+Mini interfaz web local, servida por la propia API (sin build ni CDN): ejemplos ficticios
+precargados, dictamen con color e icono, cita resaltada en su fragmento, datos extraídos,
+traza por etapas y aviso de servicio degradado si no hay modelo de lenguaje.
+
+```powershell
+.\scripts	areas.ps1 ui   # o: make ui  -> http://127.0.0.1:8000
+```
+
+![Interfaz](docs/img/ui.png)
+
 ## Limitaciones
 - **34 casos sintéticos escritos por Claude**, sin validar por una persona (`validado: false`;
   muestra en `docs/revision-unai.md`). Riesgo de sesgo de familia y de vocabulario compartido

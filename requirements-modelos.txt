@@ -1,0 +1,11 @@
+# Pines con los que se midió (2026-12-04, Windows, RTX 5070 / Blackwell -> CUDA 12.8).
+# torch de PyPI para Windows es solo CPU: la build CUDA sale del índice oficial de PyTorch.
+# Sin GPU NVIDIA: quita la línea del índice y usa `torch==2.11.0`.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+transformers==5.25.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.5.0
+sentence-transformers==6.3.0
+llama-index-embeddings-huggingface==0.9.0

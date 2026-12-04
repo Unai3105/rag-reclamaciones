@@ -13,7 +13,9 @@ if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
 }
 ollama pull qwen2.5:7b-instruct
 
-& $py -m pip install -e "$raiz[modelos]"
+# torch con CUDA (el de PyPI en Windows es solo CPU) y el resto con los pines medidos.
+& $py -m pip install -r (Join-Path $raiz "requirements-modelos.txt")
+& $py -m pip install -e "$raiz[modelos]" --no-deps
 & $py -c @"
 from sentence_transformers import CrossEncoder, SentenceTransformer
 SentenceTransformer('BAAI/bge-m3')

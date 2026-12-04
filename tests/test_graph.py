@@ -247,3 +247,18 @@ def test_abstencion_del_modelo_no_copia_su_razonamiento_al_motivo():
     out = run_graph(build_graph(llm, retriever()), RECLAMACION)
     assert out.abstain and secreto not in out.motivo
     assert secreto not in json.dumps(out.trazas) and secreto not in json.dumps(out.alertas)
+
+
+def test_llamada_sin_json_valido_deja_traza_con_invalidas():
+    llm = llm_ok(clasificar="siempre basura")
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    tr = next(t for t in out.trazas if t["etapa"] == "clasificar")
+    assert tr["intentos"] == 2 and tr["invalidas"] == 2 and tr["valido"] is False
+
+
+def test_traza_de_llamada_correcta_cuenta_invalidas_previas():
+    respuestas = iter(["no es json", llm_ok().responses["clasificar"]])
+    llm = llm_ok(clasificar=lambda s, u: next(respuestas))
+    out = run_graph(build_graph(llm, retriever()), RECLAMACION)
+    tr = next(t for t in out.trazas if t["etapa"] == "clasificar")
+    assert tr["intentos"] == 2 and tr["invalidas"] == 1 and tr["valido"] is True

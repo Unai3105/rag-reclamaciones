@@ -41,7 +41,9 @@ class Estado(TypedDict, total=False):
 
 
 class RespuestaInvalida(ValueError):
-    pass
+    def __init__(self, msg: str, traza: dict | None = None):
+        super().__init__(msg)
+        self.traza = traza  # coste de los intentos fallidos, para medir la validez del JSON
 
 
 class _Evaluacion(BaseModel):
@@ -107,6 +109,8 @@ def _llamar_json(
         traza["tokens_entrada"] += r.prompt_tokens
         traza["tokens_salida"] += r.completion_tokens
         traza["intentos"] = intento + 1
+        traza["invalidas"] = intento
+        traza["valido"] = True
         try:
             obj = _json_obj(r.text)
             if modelo is not None:
@@ -114,7 +118,12 @@ def _llamar_json(
             return obj, traza
         except (RespuestaInvalida, ValidationError) as e:
             ultimo = e
-    raise RespuestaInvalida(f"{stage}: {ultimo}")
+    traza["invalidas"], traza["valido"] = MAX_INTENTOS_JSON, False
+    raise RespuestaInvalida(f"{stage}: {ultimo}", traza)
+
+
+def _traza_fallida(e: RespuestaInvalida) -> list[dict]:
+    return [e.traza] if e.traza else []
 
 
 def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None = None):
@@ -134,8 +143,12 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             return {"clasificacion": obj["tipo"], "trazas": [tr]}
         except LLMUnavailable:
             return {"llm_ok": False, "clasificacion": "otros"}
-        except RespuestaInvalida:
-            return {"clasificacion": "otros", "alertas": ["clasificacion_no_valida"]}
+        except RespuestaInvalida as e:
+            return {
+                "clasificacion": "otros",
+                "alertas": ["clasificacion_no_valida"],
+                "trazas": _traza_fallida(e),
+            }
 
     def extraer(s: Estado) -> Estado:
         if not s["llm_ok"]:
@@ -146,8 +159,12 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             return {"campos": Campos(**obj), "trazas": [tr]}
         except LLMUnavailable:
             return {"llm_ok": False, "campos": Campos()}
-        except RespuestaInvalida:
-            return {"campos": Campos(), "alertas": ["extraccion_no_valida"]}
+        except RespuestaInvalida as e:
+            return {
+                "campos": Campos(),
+                "alertas": ["extraccion_no_valida"],
+                "trazas": _traza_fallida(e),
+            }
 
     def recuperar(s: Estado) -> Estado:
         t0 = time.perf_counter()
@@ -186,8 +203,12 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             obj, tr = _llamar_json(llm, "evaluar", prompts.SYS_EVALUAR, user, _Evaluacion)
         except LLMUnavailable:
             return {"llm_ok": False}
-        except RespuestaInvalida:
-            return {"relevantes": [], "alertas": ["evaluacion_no_valida"]}
+        except RespuestaInvalida as e:
+            return {
+                "relevantes": [],
+                "alertas": ["evaluacion_no_valida"],
+                "trazas": _traza_fallida(e),
+            }
         validos = {e.fragment_id for e in evid}
         rel = [i for i in obj.get("relevantes", []) if i in validos]
         return {"relevantes": rel, "trazas": [tr]}
@@ -203,8 +224,11 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
             obj, tr = _llamar_json(llm, "dictamen", prompts.SYS_DICTAMEN, user, _BorradorDictamen)
         except LLMUnavailable:
             return {"llm_ok": False}
-        except RespuestaInvalida:
-            return {"motivo_abstencion": "El modelo no devolvió una respuesta válida"}
+        except RespuestaInvalida as e:
+            return {
+                "motivo_abstencion": "El modelo no devolvió una respuesta válida",
+                "trazas": _traza_fallida(e),
+            }
         veredicto = obj.get("dictamen")
         razon = str(obj.get("razonamiento", ""))
         if veredicto not in ("procede", "no_procede", "insuficiente"):

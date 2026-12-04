@@ -346,3 +346,17 @@ def test_split_es_obligatorio_para_medir(tmp_path):
     with pytest.raises(SystemExit):
         run_eval.main(["--out-dir", str(tmp_path / "r"), "--cache-dir", str(tmp_path)])
     assert not (tmp_path / "r").exists()
+
+
+def test_json_valido_es_la_fraccion_de_llamadas_validas():
+    d1, d2 = _dict("insuficiente"), _dict("insuficiente")
+    d1.trazas = [
+        {"etapa": "clasificar", "intentos": 1, "invalidas": 0, "valido": True},
+        {"etapa": "extraer", "intentos": 2, "invalidas": 1, "valido": True},
+    ]
+    d2.trazas = [
+        {"etapa": "evaluar", "intentos": 2, "invalidas": 2, "valido": False},
+        {"etapa": "recuperar", "latencia_s": 0.1},  # sin LLM: no cuenta
+    ]
+    r = ev.json_valido([d1, d2])
+    assert r == {"llamadas": 5, "invalidas": 3, "json_valido": 0.4}

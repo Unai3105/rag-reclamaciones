@@ -202,6 +202,22 @@ def resumen_trazas(dictamenes: list[Dictamen]) -> dict[str, dict]:
     return out
 
 
+def json_valido(dictamenes: list[Dictamen]) -> dict:
+    """Fracción de llamadas al LLM cuya salida fue JSON válido (cada reintento es una llamada)."""
+    llamadas = invalidas = 0
+    for d in dictamenes:
+        for t in d.trazas:
+            if "intentos" not in t:
+                continue
+            llamadas += t["intentos"]
+            invalidas += t.get("invalidas", t["intentos"] - 1)
+    return {
+        "llamadas": llamadas,
+        "invalidas": invalidas,
+        "json_valido": (llamadas - invalidas) / llamadas if llamadas else None,
+    }
+
+
 def es_determinista(nombre: str) -> bool:
     return any(nombre.startswith(p) or nombre == p for p in DETERMINISTAS)
 

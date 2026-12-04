@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Gestor de reclamaciones fundamentado</title>
+<style>
+:root {
+  --bg: #fafafa; --panel: #ffffff; --texto: #171717; --suave: #525252; --borde: #e5e5e5;
+  --acento: #1d4ed8; --acento-texto: #ffffff; --foco: #1d4ed8; --mark: #fde68a; --mark-texto: #422006;
+  --ok-bg: #dcfce7; --ok: #14532d; --no-bg: #fee2e2; --no: #7f1d1d; --ins-bg: #fef3c7; --ins: #78350f;
+  --aviso-bg: #fffbeb; --aviso: #78350f; --aviso-borde: #f59e0b; --codigo: #f5f5f5;
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a; --panel: #111111; --texto: #ededed; --suave: #a3a3a3; --borde: #2a2a2a;
+    --acento: #60a5fa; --acento-texto: #0a0a0a; --foco: #93c5fd; --mark: #854d0e; --mark-texto: #fef9c3;
+    --ok-bg: #052e16; --ok: #bbf7d0; --no-bg: #450a0a; --no: #fecaca; --ins-bg: #422006; --ins: #fde68a;
+    --aviso-bg: #1c1405; --aviso: #fde68a; --aviso-borde: #b45309; --codigo: #1a1a1a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--texto); font: 16px/1.55 var(--fuente); }
+.pagina { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 4px; }
+header p { margin: 0; color: var(--suave); }
+.demo { margin: 20px 0; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 8px;
+  background: var(--panel); font-size: .9rem; color: var(--suave); }
+.demo strong { color: var(--texto); }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 20px; margin-top: 16px; }
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 12px; font-weight: 600; }
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .9rem; }
+select, textarea, button { font: inherit; color: inherit; }
+select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; }
+textarea { min-height: 170px; resize: vertical; margin-bottom: 4px; }
+.fila { margin-bottom: 14px; }
+.contador { font-size: .8rem; color: var(--suave); text-align: right; }
+button { cursor: pointer; border-radius: 8px; padding: 10px 18px; min-height: 44px; font-weight: 600; }
+.primario { background: var(--acento); color: var(--acento-texto); border: 1px solid var(--acento); }
+.primario:disabled { opacity: .6; cursor: progress; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.acciones { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spinner { width: 18px; height: 18px; border: 3px solid var(--borde); border-top-color: var(--acento);
+  border-radius: 50%; animation: giro .8s linear infinite; display: none; }
+.cargando .spinner { display: inline-block; }
+@keyframes giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+.estado { color: var(--suave); font-size: .9rem; }
+.alerta { border-left: 4px solid var(--aviso-borde); background: var(--aviso-bg); color: var(--aviso);
+  padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+.alerta.error { border-color: #dc2626; background: var(--no-bg); color: var(--no); }
+.veredicto { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; font-weight: 700; font-size: 1.25rem; }
+.veredicto svg { width: 28px; height: 28px; flex: none; }
+.v-procede { background: var(--ok-bg); color: var(--ok); }
+.v-no_procede { background: var(--no-bg); color: var(--no); }
+.v-insuficiente { background: var(--ins-bg); color: var(--ins); }
+.motivo { margin: 12px 0 0; }
+.razon { color: var(--suave); }
+.cita { border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; overflow: hidden; }
+.cita header { padding: 8px 12px; background: var(--codigo); font-size: .85rem; font-weight: 600; }
+.cita blockquote { margin: 0; padding: 12px; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { background: var(--mark); color: var(--mark-texto); padding: 1px 2px; border-radius: 3px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+dt { color: var(--suave); } dd { margin: 0; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); }
+th { color: var(--suave); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+details summary { cursor: pointer; font-weight: 600; margin-top: 12px; }
+.chip { display: inline-block; font-family: var(--mono); font-size: .8rem; padding: 2px 8px; border-radius: 999px;
+  background: var(--codigo); border: 1px solid var(--borde); margin: 2px 4px 2px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pie { margin-top: 32px; font-size: .85rem; color: var(--suave); }
+@media (max-width: 520px) { .pagina { padding: 20px 14px 48px; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Gestor de reclamaciones fundamentado</h1>
+    <p>Dictamen con citas literales verificadas; si no hay base, se abstiene.</p>
+  </header>
+  <p class="demo" role="note"><strong>Demostración con datos ficticios, no es asesoramiento legal.</strong> No pegues datos personales reales.</p>
+
+  <main>
+    <form id="form" class="tarjeta" novalidate>
+      <div class="fila">
+        <label for="ejemplo">Ejemplo precargado</label>
+        <select id="ejemplo"><option value="">Escribir mi propia reclamación…</option></select>
+      </div>
+      <div class="fila">
+        <label for="texto">Reclamación</label>
+        <textarea id="texto" maxlength="8000" required aria-describedby="contador" placeholder="Pega aquí el texto de la reclamación"></textarea>
+        <div id="contador" class="contador">0 / 8000</div>
+      </div>
+      <div class="acciones">
+        <button type="submit" id="enviar" class="primario">Dictaminar</button>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="estado" class="estado" role="status"></span>
+      </div>
+    </form>
+
+    <section id="resultado" aria-live="polite" aria-label="Resultado del dictamen"></section>
+  </main>
+  <p class="pie">Las etapas y latencias no incluyen el texto de la reclamación: la traza del servidor nunca lo guarda.</p>
+</div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const ETAPAS = ["clasificar", "extraer", "recuperar", "evaluar", "dictamen"];
+const VEREDICTOS = {
+  procede: { texto: "Procede", clase: "v-procede",
+    icono: '<path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' },
+  no_procede: { texto: "No procede", clase: "v-no_procede",
+    icono: '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' },
+  insuficiente: { texto: "Insuficiente: no hay base para decidir", clase: "v-insuficiente",
+    icono: '<path d="M12 8v5M12 17h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>' },
+};
+const AVISO_DEGRADADO = "Servicio degradado: sin modelo de lenguaje, se muestran solo las evidencias";
+
+function el(tag, props = {}, ...hijos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const h of hijos) e.append(h);
+  return e;
+}
+
+// Marca la cita dentro del texto fuente (tolerante a espacios y mayúsculas); sin innerHTML.
+function resaltar(texto, cita) {
+  const esc = cita.trim().split(/\s+/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+");
+  const m = esc ? new RegExp(esc, "i").exec(texto) : null;
+  if (!m) return [document.createTextNode(texto)];
+  return [texto.slice(0, m.index), el("mark", {}, m[0]), texto.slice(m.index + m[0].length)];
+}
+
+function fmtEuros(n) {
+  return n == null ? null : new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n);
+}
+
+function pintarCampos(c) {
+  const filas = [
+    ["Entidad", c && c.entidad], ["Importe", c && fmtEuros(c.importe_eur)],
+    ["Fecha de los hechos", c && c.fecha_hechos], ["Pretensión", c && c.pretension],
+  ];
+  const dl = el("dl");
+  for (const [k, v] of filas) {
+    dl.append(el("dt", {}, k), el("dd", {}, v == null || v === "" ? "No detectado" : String(v)));
+  }
+  return dl;
+}
+
+function pintarTraza(trazas) {
+  const por = new Map((trazas || []).map((t) => [t.etapa, t]));
+  const cuerpo = el("tbody");
+  let total = 0;
+  for (const etapa of ETAPAS) {
+    const t = por.get(etapa);
+    if (t) total += t.latencia_s || 0;
+    cuerpo.append(el("tr", {},
+      el("td", {}, etapa),
+      el("td", { class: "num" }, t ? t.latencia_s.toFixed(2) + " s" : "no ejecutada"),
+      el("td", { class: "num" }, t && t.tokens_entrada != null ? String(t.tokens_entrada + (t.tokens_salida || 0)) : "–")));
+  }
+  const cab = el("thead", {}, el("tr", {}, el("th", {}, "Etapa"), el("th", { class: "num" }, "Latencia"), el("th", { class: "num" }, "Tokens")));
+  const tabla = el("table", {}, el("caption", { class: "sr" }, "Traza por etapas"), cab, cuerpo);
+  tabla.append(el("tfoot", {}, el("tr", {}, el("th", {}, "Suma de etapas"), el("th", { class: "num" }, total.toFixed(2) + " s"), el("th"))));
+  return tabla;
+}
+
+function pintar(d) {
+  const r = $("resultado");
+  r.replaceChildren();
+  if (d.servicio_degradado) r.append(el("div", { class: "alerta", role: "alert" }, AVISO_DEGRADADO));
+
+  const v = VEREDICTOS[d.dictamen] || VEREDICTOS.insuficiente;
+  const icono = el("span"); icono.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + v.icono + "</svg>";
+  const tarjeta = el("div", { class: "tarjeta" }, el("h2", {}, "Dictamen"),
+    el("div", { class: "veredicto " + v.clase }, icono.firstChild, el("span", {}, v.texto)),
+    el("p", { class: "motivo" }, d.motivo));
+  if (d.razonamiento) tarjeta.append(el("p", { class: "razon" }, d.razonamiento));
+  if (d.alertas && d.alertas.length) {
+    const p = el("p", {}, "Alertas: ");
+    for (const a of d.alertas) p.append(el("span", { class: "chip" }, a));
+    tarjeta.append(p);
+  }
+  r.append(tarjeta);
+
+  const base = el("div", { class: "tarjeta" }, el("h2", {}, d.citas.length ? "Artículos citados" : "Evidencias recuperadas"));
+  const evid = new Map(d.evidencias.map((e) => [e.fragment_id, e]));
+  if (d.citas.length) {
+    for (const c of d.citas) {
+      const e = evid.get(c.fragment_id);
+      const q = el("blockquote", {});
+      if (e) q.append(...resaltar(e.texto, c.cita_literal)); else q.append(c.cita_literal);
+      base.append(el("div", { class: "cita" },
+        el("header", {}, e ? e.norma + " · artículo " + e.articulo : c.fragment_id), q));
+    }
+  } else if (d.evidencias.length) {
+    for (const e of d.evidencias) {
+      base.append(el("div", { class: "cita" }, el("header", {}, e.norma + " · artículo " + e.articulo),
+        el("blockquote", {}, e.texto.length > 600 ? e.texto.slice(0, 600) + "…" : e.texto)));
+    }
+  } else {
+    base.append(el("p", { class: "razon" }, "No se recuperó ningún fragmento."));
+  }
+  r.append(base);
+
+  r.append(el("div", { class: "tarjeta" }, el("h2", {}, "Datos extraídos"), pintarCampos(d.campos)));
+  const traza = el("div", { class: "tarjeta" }, el("h2", {}, "Traza por etapas"), pintarTraza(d.trazas));
+  if (d.clasificacion) traza.prepend(el("p", { class: "razon" }, "Tipo clasificado: " + d.clasificacion));
+  r.append(traza);
+}
+
+function pintarError(msg) {
+  $("resultado").replaceChildren(el("div", { class: "alerta error", role: "alert" }, msg));
+}
+
+async function dictaminar(ev) {
+  ev.preventDefault();
+  const texto = $("texto").value.trim();
+  if (!texto) { pintarError("Escribe o elige una reclamación antes de dictaminar."); $("texto").focus(); return; }
+  const form = $("form");
+  form.classList.add("cargando"); $("enviar").disabled = true;
+  $("estado").textContent = "Analizando… puede tardar unos segundos.";
+  $("resultado").replaceChildren();
+  try {
+    const resp = await fetch("/dictamen", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reclamacion: texto }) });
+    if (!resp.ok) throw new Error("El servidor respondió " + resp.status + ".");
+    pintar(await resp.json());
+    $("estado").textContent = "Dictamen listo.";
+  } catch (e) {
+    pintarError("No se pudo obtener el dictamen. " + (e instanceof TypeError ? "No hay conexión con el servidor local." : e.message));
+    $("estado").textContent = "";
+  } finally {
+    form.classList.remove("cargando"); $("enviar").disabled = false;
+  }
+}
+
+async function iniciar() {
+  const actualizar = () => { $("contador").textContent = $("texto").value.length + " / 8000"; };
+  $("texto").addEventListener("input", actualizar);
+  $("form").addEventListener("submit", dictaminar);
+  try {
+    const ejemplos = await (await fetch("/ejemplos")).json();
+    for (const e of ejemplos) $("ejemplo").append(el("option", { value: e.id }, e.titulo));
+    $("ejemplo").addEventListener("change", () => {
+      const e = ejemplos.find((x) => x.id === $("ejemplo").value);
+      $("texto").value = e ? e.texto : ""; actualizar(); $("resultado").replaceChildren();
+    });
+  } catch (e) { $("ejemplo").disabled = true; }
+}
+iniciar();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Equivalente a Makefile en Windows: .\scripts\tareas.ps1 <setup|test|lint|corpus|ingest|retrieval|eval|tabla|search|dictamen|api> [args]
+# Equivalente a Makefile en Windows: .\scripts\tareas.ps1 <setup|test|lint|corpus|ingest|retrieval|eval|tabla|search|dictamen|api|ui> [args]
 param(
     [Parameter(Mandatory = $true)][string]$Tarea,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$Resto
@@ -23,6 +23,10 @@ switch ($Tarea) {
     "search" { & $py -m reclamaciones.cli search @Resto }
     "dictamen" { & $py -m reclamaciones.cli dictamen @Resto }
     "api" { & $py -m uvicorn reclamaciones.api:app --host 127.0.0.1 --port 8000 }
+    "ui" {
+        Write-Host "Interfaz en http://127.0.0.1:8000"
+        & $py -m uvicorn reclamaciones.api:app --host 127.0.0.1 --port 8000
+    }
     default { Write-Error "Tarea desconocida: $Tarea"; exit 2 }
 }
 exit $LASTEXITCODE

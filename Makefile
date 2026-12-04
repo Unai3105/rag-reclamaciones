@@ -30,6 +30,11 @@ eval:
 tabla:
 	$(PY) eval/tabla.py
 
-.PHONY: api
+.PHONY: api ui
 api:
+	$(PY) -m uvicorn reclamaciones.api:app --host 127.0.0.1 --port 8000
+
+# API + interfaz web en un comando: http://127.0.0.1:8000
+ui:
+	@echo Interfaz en http://127.0.0.1:8000
 	$(PY) -m uvicorn reclamaciones.api:app --host 127.0.0.1 --port 8000

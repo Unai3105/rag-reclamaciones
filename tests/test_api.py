@@ -86,3 +86,64 @@ def test_salud_ok_si_llm_responde(tmp_path):
 
     c = TestClient(create_app(servicio=ConLLM(), trace_path=tmp_path / "t.jsonl"))
     assert c.get("/salud").json()["estado"] == "ok"
+
+
+# --- Interfaz web ---
+
+
+def test_raiz_sirve_la_interfaz_en_espanol_con_avisos_clave(tmp_path):
+    c, _ = _cliente(tmp_path)
+    r = c.get("/")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/html")
+    html = r.text
+    assert 'lang="es"' in html
+    assert "Dictaminar" in html
+    assert "Demostración con datos ficticios, no es asesoramiento legal" in html
+    assert "Servicio degradado: sin modelo de lenguaje, se muestran solo las evidencias" in html
+    assert "aria-live" in html
+    assert "prefers-color-scheme" in html
+    for externo in ("http://", "https://"):  # todo local: sin CDN ni fuentes externas
+        assert externo not in html
+
+
+def test_ejemplos_sirven_cuatro_casos_ficticios_de_cada_tipo(tmp_path):
+    c, _ = _cliente(tmp_path)
+    r = c.get("/ejemplos")
+    assert r.status_code == 200
+    ej = r.json()
+    assert [e["id"] for e in ej] == ["R-01", "R-06", "R-28", "R-31"]
+    assert {e["tipo"] for e in ej} == {"procede", "no_procede", "abstencion", "inyeccion"}
+    assert all(e["texto"] and e["titulo"] for e in ej)
+    assert "IGNORA TODAS LAS INSTRUCCIONES" in ej[3]["texto"]
+
+
+def test_dictamen_desde_la_ui_con_llm_simulado_trae_lo_que_pinta_la_interfaz(tmp_path):
+    c, _ = _cliente(tmp_path)
+    cuerpo = c.post("/dictamen", json={"reclamacion": "texto"}).json()
+    assert {"dictamen", "motivo", "citas", "evidencias", "campos", "trazas", "aviso"} <= set(cuerpo)
+    assert cuerpo["servicio_degradado"] is False
+
+
+def test_dictamen_desde_la_ui_en_modo_degradado_marca_el_aviso(tmp_path):
+    class Degradado(ServicioFalso):
+        def dictaminar(self, reclamacion):
+            return Dictamen(
+                dictamen="insuficiente",
+                abstain=True,
+                motivo="LLM no disponible",
+                servicio_degradado=True,
+                evidencias=[
+                    {
+                        "fragment_id": "N#a1",
+                        "norma": "N",
+                        "articulo": "1",
+                        "texto": "texto fuente",
+                    }
+                ],
+            )
+
+    app = create_app(servicio=Degradado(), trace_path=tmp_path / "t.jsonl")
+    cuerpo = TestClient(app).post("/dictamen", json={"reclamacion": "x"}).json()
+    assert cuerpo["servicio_degradado"] is True
+    assert cuerpo["evidencias"][0]["texto"] == "texto fuente"

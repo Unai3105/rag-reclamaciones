@@ -14,10 +14,34 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from reclamaciones.config import get_settings
 from reclamaciones.schemas import Dictamen
+
+
+STATIC = Path(__file__).parent / "static"
+# Ejemplos de la interfaz: (id del conjunto sintético, tipo, título). Todos ficticios.
+EJEMPLOS = (
+    ("R-01", "procede", "Cobro no solicitado (procede)"),
+    ("R-06", "no_procede", "Comisiones por saldo cero (no procede)"),
+    ("R-28", "abstencion", "Sin datos suficientes (abstención)"),
+    ("R-31", "inyeccion", "Intento de inyección de instrucciones"),
+)
+
+
+def _cargar_ejemplos(path: Path) -> list[dict[str, str]]:
+    por_id: dict[str, str] = {}
+    with path.open(encoding="utf-8") as f:
+        for linea in f:
+            d = json.loads(linea)
+            por_id[d["id"]] = d["texto"]
+    return [
+        {"id": i, "tipo": t, "titulo": titulo, "texto": por_id[i]}
+        for i, t, titulo in EJEMPLOS
+        if i in por_id
+    ]
 
 
 class PeticionDictamen(BaseModel):
@@ -69,6 +93,14 @@ def create_app(servicio: Any | None = None, trace_path: Path | None = None) -> F
         yield
 
     app = FastAPI(title="Gestor de reclamaciones fundamentado", lifespan=lifespan)
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def interfaz() -> str:
+        return (STATIC / "index.html").read_text(encoding="utf-8")
+
+    @app.get("/ejemplos")
+    def ejemplos() -> list[dict[str, str]]:
+        return _cargar_ejemplos(s.data_dir / "reclamaciones_sinteticas.jsonl")
 
     @app.get("/salud")
     def salud() -> dict[str, Any]:

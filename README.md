@@ -98,6 +98,28 @@ orden, no el reloj: todo el trabajo ocurrió el 2026-12-04 de reloj real.
 revisados por una persona, con repeticiones. No se hizo: `test2` son 41 casos de un LLM, sin
 repeticiones de las ejecuciones y sin revisión humana. Queda en `docs/pendiente-unai.md`.
 
+## `test3`: comparación de dos variantes del prompt de extracción (2026-12-04)
+
+Conjunto nuevo de 40 casos sintéticos (textos de Gemini y de Unai), etiquetado a ciegas por dos
+etiquetadores (A Claude, B Gemini) con arbitraje de Unai en 8 casos; el gold es el consenso, no la
+especificación (`data/test3-erratas.md`). Se midieron una sola vez, con el mismo modelo y parámetros,
+`variante-sin-prompt-a3` (commit `107ae28`) y `variante-con-prompt-a3` (`50bc7fc`):
+
+| | sin-prompt-a3 | con-prompt-a3 |
+|---|---|---|
+| dictamen correcto (n=40) | 0,575 (23/40) | 0,550 (22/40) |
+| abstención correcta / indebida | 12/20 / 4/20 | 12/20 / 6/20 |
+| «no consta»: False espurios | 1 | 2 |
+
+McNemar exacto p = 1,000 (b=5, c=4); la regla pre-registrada (adoptar el prompt solo con mejora
+p < 0,10 y sin más False espurios) no se cumple: **queda `variante-sin-prompt-a3`**.
+**Desequilibrio de clases:** 50 % de los casos son `insuficiente` (baseline mayoritario 0,50; la
+variante elegida, 0,575 [0,42-0,72], no se separa de él), `procede` 12 y `no_procede` 8.
+**Baja potencia:** n=40, 9 casos discordantes, subclases de 3 a 9 casos; «sin diferencia
+significativa» no equivale a «equivalentes». Una ejecución por variante y gold sintético validado
+solo por dos etiquetadores y 8 arbitrajes. Detalle, límites y reproducción: `docs/test3-resultados.md`.
+Las cifras de las demás secciones no cambian.
+
 ## Medición anterior de `test` (2026-12-08, **sistema anterior**; histórico, métrica v1)
 
 36 casos sintéticos redactados por otro agente de Claude **sin ver los criterios ni el código** y
@@ -208,7 +230,7 @@ Invoke-RestMethod -Method Post http://127.0.0.1:8000/dictamen -ContentType "appl
 ```
 `/salud` devuelve `estado: degradado` si Ollama no responde o los modelos de recuperación no
 cargaron. Resto de tareas (`make <tarea>` fuera de Windows): `test`, `lint`, `corpus`, `ingest`,
-`retrieval`, `eval` (`--split desarrollo|ciego|test|test2` **obligatorio**; `--config ...`; `test` y `test2` verifican su hash; `test2` se niega a repetirse salvo `--forzar-remedicion`; `--con-cita-hechos` y `--sin-admisibilidad` para las ablaciones), `tabla --split
+`retrieval`, `eval` (`--split desarrollo|ciego|test|test2|test3` **obligatorio**; `--config ...`; `test`, `test2` y `test3` verifican su hash; `test2` y `test3` se niegan a repetirse salvo `--forzar-remedicion`; `--con-cita-hechos` y `--sin-admisibilidad` para las ablaciones), `tabla --split
 ...`, `search`, `dictamen`, `api`. Sin modelos el sistema degrada a BM25 y `insuficiente`.
 Docker: `Dockerfile` (sin Ollama dentro; `RECL_OLLAMA_URL`); nota en `docs/despliegue.md`. **No está
 desplegado en ninguna nube**, y el `Dockerfile` no se ha construido en este equipo (sin Docker).

@@ -99,7 +99,9 @@ def clasificar_motivo(c: dict) -> str | None:
     if motivo in _MOTIVOS_FIJOS:
         return _MOTIVOS_FIJOS[motivo]
     if motivo == _EVALUAR_0:
-        return "evaluar_json_invalido" if "evaluacion_no_valida" in alertas else "evaluar_0_relevantes"
+        return (
+            "evaluar_json_invalido" if "evaluacion_no_valida" in alertas else "evaluar_0_relevantes"
+        )
     return f"otro: {motivo}"
 
 
@@ -244,7 +246,9 @@ def md_tabla_t1(grupos: dict[str, list[dict]]) -> str:
         out.append(f"**{etiqueta}** (abstenciones: {len(filas)})\n")
         out.append("| Motivo técnico | n | % de abstenciones |\n|---|---:|---:|")
         for r in t:
-            out.append(f"| {DESCRIPCION.get(r['motivo'], r['motivo'])} | {r['n']} | {r['pct']:.0%} |")
+            out.append(
+                f"| {DESCRIPCION.get(r['motivo'], r['motivo'])} | {r['n']} | {r['pct']:.0%} |"
+            )
         out.append("")
     return "\n".join(out)
 
@@ -267,7 +271,16 @@ def md_tabla_t2(grupos: dict[str, list[dict]]) -> str:
                 f"| {r['indebidas']} | {r['ind_v2_true']} / {r['ind_v2_false']} "
                 f"| {r['ind_v1_true']} / {r['ind_v1_false']} | {r['ind_sin_busqueda']} |"
             )
-            for k in ("n", "correctas", "indebidas", "ind_v2_true", "ind_v2_false", "ind_v1_true", "ind_v1_false", "ind_sin_busqueda"):
+            for k in (
+                "n",
+                "correctas",
+                "indebidas",
+                "ind_v2_true",
+                "ind_v2_false",
+                "ind_v1_true",
+                "ind_v1_false",
+                "ind_sin_busqueda",
+            ):
                 tot[k] += r[k]
         out.append(
             f"| **Total** | **{tot['n']}** | **{tot['correctas']}** | **{tot['indebidas']}** "
@@ -323,7 +336,9 @@ def grupos_de(datos: dict) -> dict[str, list[dict]]:
 
 def seccion(datos: dict, titulo: str) -> str:
     g = grupos_de(datos)
-    srcs = "; ".join(f"`{d['fichero']}` (commit `{d['commit'][:7]}`)" for d in datos["splits"].values())
+    srcs = "; ".join(
+        f"`{d['fichero']}` (commit `{d['commit'][:7]}`)" for d in datos["splits"].values()
+    )
     return (
         f"## {titulo}\n\nFuente: {srcs} en `{datos['directorio']}`.\n\n"
         f"### Cuadre con lo publicado\n\n{md_cuadre(datos)}\n\n"
@@ -339,7 +354,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--remedicion", type=Path, default=None, help="dir con una remedición propia")
     ap.add_argument("--fecha-remedicion", default="2026-12-12")
     ap.add_argument("--md", type=Path, default=RAIZ / "docs" / "diagnostico-abstencion.md")
-    ap.add_argument("--json", type=Path, default=RAIZ / "eval" / "diagnostico" / "abstenciones_hibrida_rerank.json")
+    ap.add_argument(
+        "--json",
+        type=Path,
+        default=RAIZ / "eval" / "diagnostico" / "abstenciones_hibrida_rerank.json",
+    )
     args = ap.parse_args(argv)
 
     oficial = analizar(args.resultados, args.fecha)
@@ -347,13 +366,19 @@ def main(argv: list[str] | None = None) -> int:
     g = grupos_de(oficial)
     aqui = Path(__file__).parent
     texto = {
-        n: (aqui / f"abstenciones_{n}.md").read_text("utf-8") if (aqui / f"abstenciones_{n}.md").exists() else ""
+        n: (aqui / f"abstenciones_{n}.md").read_text("utf-8")
+        if (aqui / f"abstenciones_{n}.md").exists()
+        else ""
         for n in ("cabecera", "conclusion")
     }
     partes = [texto["cabecera"], seccion(oficial, "Resultados (mediciones oficiales)")]
-    partes.append(f"### T3. Tres ejemplos reales de `test` (abstención indebida con hit@5 v2 True)\n\n{md_t3(g['test'])}\n")
+    partes.append(
+        f"### T3. Tres ejemplos reales de `test` (abstención indebida con hit@5 v2 True)\n\n{md_t3(g['test'])}\n"
+    )
     if rem:
-        partes.append(seccion(rem, "Remedición con el código actual (resultado propio, no oficial)"))
+        partes.append(
+            seccion(rem, "Remedición con el código actual (resultado propio, no oficial)")
+        )
     partes.append(texto["conclusion"])
     args.md.write_text("\n".join(partes), encoding="utf-8")
     payload = {"oficial": oficial, "remedicion": rem}

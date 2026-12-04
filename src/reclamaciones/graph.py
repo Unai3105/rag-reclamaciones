@@ -74,7 +74,7 @@ class _BorradorDictamen(BaseModel):
 
 
 def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip().strip("\"'“”«».").casefold()
+    return re.sub(r"\s+", " ", s).strip().strip("\"'“”«».[]()").strip().casefold()
 
 
 def _norm_id(i: Any) -> str:

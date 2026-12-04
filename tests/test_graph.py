@@ -466,3 +466,25 @@ def test_dictamen_rechaza_un_id_inventado_con_corchetes():
     llm = llm_ok(dictamen=js(dictamen="procede", razonamiento="x", cita_hechos=HECHOS, citas=cita))
     out = run_graph(build_graph(llm, retriever()), RECLAMACION)
     assert out.abstain
+
+
+def test_verificar_citas_tolera_corchetes_comillas_y_saltos_de_linea_exteriores():
+    ev = [EV[0].model_copy(update={"texto": "El plazo máximo\nes de dos   meses."})]
+    for lit in [
+        "[El plazo máximo es de dos meses]",
+        "«El plazo máximo es de dos meses.»",
+        "[El plazo\nmáximo es de dos meses.",
+    ]:
+        ok, mal = verificar_citas([{"fragment_id": "N#a1.1", "cita_literal": lit}], ev)
+        assert len(ok) == 1 and not mal, lit
+
+
+def test_verificar_citas_sigue_exigiendo_palabras_literales():
+    ev = [EV[0].model_copy(update={"texto": "El plazo máximo es de dos meses."})]
+    for lit in [
+        "El plazo máximo es de tres meses",
+        "El plazo es de dos meses",
+        "[El plazo máximo de dos meses]",
+    ]:
+        ok, mal = verificar_citas([{"fragment_id": "N#a1.1", "cita_literal": lit}], ev)
+        assert not ok and len(mal) == 1, lit

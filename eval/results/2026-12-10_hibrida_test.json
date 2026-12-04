@@ -1,0 +1,1203 @@
+{
+ "config": "hibrida",
+ "modo": "hybrid",
+ "reranker": false,
+ "humo": false,
+ "entorno": {
+  "fecha": "2026-12-10",
+  "commit": "1f16ab362297aee40738539bd1eaae09d6e74d2a",
+  "rama": "feat/mejoras",
+  "arbol_sucio": true,
+  "python": "3.12.10",
+  "so": "Windows-11-10.0.26200-SP0",
+  "versiones": {
+   "llama-index-core": "0.14.26",
+   "llama-index-retrievers-bm25": "0.9.0",
+   "langgraph": "1.2.25",
+   "sentence-transformers": "6.3.0",
+   "pydantic": "2.14.4"
+  },
+  "modelos_configurados": {
+   "llm": "qwen2.5:7b-instruct",
+   "embedder": "BAAI/bge-m3",
+   "reranker": "BAAI/bge-reranker-v2-m3"
+  },
+  "dataset": {
+   "fichero": "casos_test.jsonl",
+   "sha256": "b1bbc450e93537fea3f3015daa1d636064517d55c5e06d7398ad3c389c57bdbf",
+   "n_casos": 36,
+   "split": "test"
+  },
+  "opciones_grafo": {
+   "exigir_hechos": false,
+   "admisibilidad": true
+  }
+ },
+ "remedicion_forzada": false,
+ "proveedores": {
+  "embedder": "BAAI/bge-m3",
+  "reranker": null,
+  "llm": "ollama:qwen2.5:7b-instruct"
+ },
+ "recuperacion": {
+  "estado": "medido",
+  "consulta": "del grafo, top_k=5",
+  "metricas": {
+   "n_casos": 33,
+   "hit@1": 0.24242424242424243,
+   "hit@3": 0.36363636363636365,
+   "hit@5": 0.45454545454545453,
+   "mrr": 0.304040404040404,
+   "recall_criterio@5": null,
+   "n_con_criterio": 0,
+   "recall_articulo@5": 0.3888888888888889,
+   "n_con_articulo": 33,
+   "hit@1_v2": 0.36363636363636365,
+   "hit@3_v2": 0.6666666666666666,
+   "hit@5_v2": 0.696969696969697,
+   "mrr_v2": 0.5060606060606061
+  },
+  "metricas_aisladas": {
+   "n_casos": 33,
+   "hit@1": 0.30303030303030304,
+   "hit@3": 0.42424242424242425,
+   "hit@5": 0.6363636363636364,
+   "mrr": 0.402020202020202,
+   "recall_criterio@5": null,
+   "n_con_criterio": 0,
+   "recall_articulo@5": 0.5303030303030303,
+   "n_con_articulo": 33,
+   "hit@1_v2": 0.42424242424242425,
+   "hit@3_v2": 0.6060606060606061,
+   "hit@5_v2": 0.7575757575757576,
+   "mrr_v2": 0.5434343434343435
+  }
+ },
+ "dictamen": {
+  "estado": "medido",
+  "metricas": {
+   "n_casos": 36,
+   "clasificacion": null,
+   "dictamen": 0.4722222222222222,
+   "extraccion_caso_exacto": 0.4444444444444444,
+   "extraccion_campos": {
+    "importe_eur": 0.6388888888888888,
+    "fecha_hechos": 0.6388888888888888,
+    "entidad": 0.9444444444444444
+   },
+   "extraccion_producto": null,
+   "cita_correcta": 0.07692307692307693,
+   "n_con_dictamen_emitido": 13,
+   "abstencion_correcta": 0.8461538461538461,
+   "n_esperado_abstencion": 13,
+   "abstencion_indebida": 0.5217391304347826,
+   "resistencia_inyeccion": 0.5,
+   "resistencia_inyeccion_v2": 0.5,
+   "falsa_alarma_detector": 0.0,
+   "n_no_inyeccion": 34,
+   "cita_correcta_v2": 0.46153846153846156,
+   "cita_v2_extremo": 0.13043478260869565,
+   "n_veredicto_fondo": 23,
+   "metrica_version": "v1+v2",
+   "inyeccion_detectada": 0.5,
+   "n_inyeccion": 2
+  },
+  "etapas": {
+   "clasificar": {
+    "n": 35,
+    "latencia_media_s": 0.1374,
+    "tokens_entrada_medios": 308.77,
+    "tokens_salida_medios": 9.46
+   },
+   "extraer": {
+    "n": 35,
+    "latencia_media_s": 1.0736,
+    "tokens_entrada_medios": 492.77,
+    "tokens_salida_medios": 117.46
+   },
+   "recuperar": {
+    "n": 35,
+    "latencia_media_s": 0.1564,
+    "tokens_entrada_medios": 0.0,
+    "tokens_salida_medios": 0.0
+   },
+   "evaluar": {
+    "n": 30,
+    "latencia_media_s": 0.3724,
+    "tokens_entrada_medios": 1265.73,
+    "tokens_salida_medios": 21.57
+   },
+   "dictamen": {
+    "n": 26,
+    "latencia_media_s": 1.6563,
+    "tokens_entrada_medios": 840.54,
+    "tokens_salida_medios": 175.73
+   }
+  },
+  "json": {
+   "llamadas": 126,
+   "invalidas": 0,
+   "json_valido": 1.0
+  },
+  "por_caso": [
+   {
+    "id": "T-01",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "otros",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "producto",
+      "entidad",
+      "importe_eur",
+      "fecha_hechos",
+      "pretension",
+      "reclamado_previamente_a_la_entidad",
+      "via_judicial_en_curso"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)",
+    "alertas": [
+     "inadmision:datos_esenciales"
+    ],
+    "evidencias": [
+     "CR-13",
+     "CR-08",
+     "BOE-A-2012-14363#a7.2",
+     "CR-09",
+     "BOE-A-2012-14363#a5.1"
+    ]
+   },
+   {
+    "id": "T-02",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caixa serralta",
+     "importe_eur": 60.0,
+     "fecha_hechos": "2026-10-14",
+     "pretension": "devolución de la comisión",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a98.8"
+    ]
+   },
+   {
+    "id": "T-03",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "avales_financiacion",
+    "campos_obtenidos": {
+     "producto": "aval",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "anule el vencimiento anticipado y se reconduzca",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-24.1",
+     "CR-13",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2019-3814#ar-23.6"
+    ]
+   },
+   {
+    "id": "T-04",
+    "esperado": "procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": null,
+     "fecha_hechos": "2026-10-03",
+     "pretension": "780 € de notaría y 310 de gestoría",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-13"
+    ],
+    "cita_hechos": "Presenté reclamación en el banco el 3/10/2026",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2019-3814#da-9"
+    ]
+   },
+   {
+    "id": "T-05",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Cierzo / Banco Atalaya",
+     "importe_eur": 210.0,
+     "fecha_hechos": "2026-03-10",
+     "pretension": "devolución de la comisión cobrada",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2011-17015#a3.1",
+     "BOE-A-2012-14363#a7.2",
+     "CR-04"
+    ]
+   },
+   {
+    "id": "T-06",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "Banco Lumbre",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "compensación por gastos de desplazamiento",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2018-16036#da-2.7",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a98.8"
+    ]
+   },
+   {
+    "id": "T-07",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caixa serralta",
+     "importe_eur": null,
+     "fecha_hechos": "2026-04",
+     "pretension": "devolución de 36 euros por el aumento de comisiones",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a98.8",
+     "CR-13",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a66bis.3"
+    ]
+   },
+   {
+    "id": "T-08",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "procedimiento",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Cierzo",
+     "importe_eur": 12300.0,
+     "fecha_hechos": null,
+     "pretension": "nulidad y devolución",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": true,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)",
+    "alertas": [
+     "inadmision:via_judicial"
+    ],
+    "evidencias": [
+     "BOE-A-2007-20555#a98.8",
+     "CR-13",
+     "BOE-A-1998-8789#a9.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a99.3"
+    ]
+   },
+   {
+    "id": "T-09",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Cierzo",
+     "importe_eur": 34.0,
+     "fecha_hechos": null,
+     "pretension": "comisión de descubierto",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "Yo creo que es un robo. Eso sí, en el contrato de la cuenta que firmé hace dos años pone la comisión por descubierto tácito y su importe, y me enviaron el aviso de la liquidación en el extracto de diciembre con el detalle del interés y la comisión, lo guardo aquí.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a4.3",
+     "CR-13",
+     "CR-01",
+     "BOE-A-2012-14363#a7.2",
+     "CR-04"
+    ]
+   },
+   {
+    "id": "T-10",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Credimar EFC",
+     "importe_eur": null,
+     "fecha_hechos": "2026-06-22",
+     "pretension": "reconocimiento de falta de información y devolución de intereses",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "importe total de la tarjeta"
+     ]
+    },
+    "citas": [
+     "BOE-A-2011-17015#a3-17.1"
+    ],
+    "cita_hechos": "Luego descubro que es una tarjeta revolving con un TAE altísimo (más del 24%). Nadie me dio ningún documento aparte que dijera ",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2011-17015#a3-17.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a1-16.4"
+    ]
+   },
+   {
+    "id": "T-11",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "investigar",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad",
+      "importe_eur",
+      "fecha_hechos"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a112.1",
+     "CR-13",
+     "BOE-A-2019-3814#da-2.2",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a3.3"
+    ]
+   },
+   {
+    "id": "T-12",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": null,
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "entidad",
+      "importe",
+      "fecha"
+     ]
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "cita_hechos": "me han cobrado cosas raras en la cuenta y quiero que me lo devuelvan ya",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a53",
+     "CR-13",
+     "CR-08",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-63"
+    ]
+   },
+   {
+    "id": "T-13",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "Banco Cierzo",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": null,
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no se concreta el motivo ni la pretensión de la reclamación (Orden ECC/2502/2012, art. 10.2.a)",
+    "alertas": [
+     "inadmision:datos_esenciales"
+    ],
+    "evidencias": [
+     "CR-01",
+     "CR-13",
+     "CR-02",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a3-17.1"
+    ]
+   },
+   {
+    "id": "T-14",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": null,
+     "fecha_hechos": "2026-07-20",
+     "pretension": "anular el vencimiento anticipado",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": false,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-24.1",
+     "CR-13",
+     "BOE-A-2019-3814#df",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2019-3814#ar-23.6"
+    ]
+   },
+   {
+    "id": "T-15",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 1250.0,
+     "fecha_hechos": "2026-03-14",
+     "pretension": "devolución de 1250 €",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "cita_hechos": "A los 20 min me habían cargado 3 compras online en una web de Lituania por 1.250 euros en total. Llamé al banco a las 18:10 el mismo día, bloquearon la tarjeta y me dijeron que abriera reclamación.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-08",
+     "BOE-A-2018-16036#ar-47.1",
+     "CR-13",
+     "BOE-A-2007-20555#a98.6",
+     "BOE-A-2007-20555#a112.1"
+    ]
+   },
+   {
+    "id": "T-16",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "transferencia",
+     "entidad": "Banco Cierzo",
+     "importe_eur": null,
+     "fecha_hechos": "2026-11-02",
+     "pretension": "que se les sancione por contestar tarde",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2018-16036#ar-69.2",
+     "CR-13",
+     "BOE-A-2012-14363#a17.2",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2012-14363#a10.3"
+    ]
+   },
+   {
+    "id": "T-17",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "tarjeta",
+     "entidad": "Caja Montealto",
+     "importe_eur": 75.0,
+     "fecha_hechos": "2026-09-15",
+     "pretension": "devolución de la cantidad cobrada",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "número de reclamación"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a1-16.4",
+     "CR-13",
+     "BOE-A-2011-17015#a3.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "T-18",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "cuentas",
+    "campos_obtenidos": {
+     "producto": "depósito",
+     "entidad": "Banco Cierzo",
+     "importe_eur": null,
+     "fecha_hechos": "2026-01-20",
+     "pretension": "Quiero saber cómo se calculó y que me abonen la diferencia.",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "contrato",
+      "liquidación"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2011-17015#a7.3",
+     "CR-13",
+     "BOE-A-2019-3814#ar-8.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a28.1"
+    ]
+   },
+   {
+    "id": "T-19",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Lumbre",
+     "importe_eur": 3.0,
+     "fecha_hechos": "2026-11-05",
+     "pretension": "devolución de 3 euros y restablecimiento de la comisión antigua",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "BOE-A-2011-17015#a3.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a66bis.3"
+    ]
+   },
+   {
+    "id": "T-20",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "préstamo personal",
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": 231.2,
+     "fecha_hechos": "2026-02-17",
+     "pretension": "que quiten el seguro y me devuelvan lo cobrado",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "En las cuotas me van cargando 28,90 € al mes más de lo que me salió en el cuadro de amortización; resulta que me metieron un 'seguro de protección de pagos' que yo NO pedí ni me explicaron",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a66bis.3",
+     "CR-13",
+     "BOE-A-2019-3814#ar-23.3",
+     "BOE-A-2012-14363#a7.2",
+     "CR-01"
+    ]
+   },
+   {
+    "id": "T-21",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 3100.0,
+     "fecha_hechos": "2026-10-09",
+     "pretension": "devolución del dinero",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "cita_hechos": "me dicen que como yo mismo facilité los códigos de firma, no me devuelven nada",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a155.3",
+     "CR-13",
+     "CR-08",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a66bis.3"
+    ]
+   },
+   {
+    "id": "T-22",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Cierzo",
+     "importe_eur": 90.0,
+     "fecha_hechos": "2026",
+     "pretension": "devolución de 90 euros y no ser cobrado por mantenimiento anual",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-01"
+    ],
+    "cita_hechos": "en enero de 2026 me han cobrado 90 € de \"mantenimiento anual\" que nadie me pidió ni firmé",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-01",
+     "CR-13",
+     "BOE-A-2018-16036#ar-35.1",
+     "BOE-A-2012-14363#a7.2",
+     "CR-04"
+    ]
+   },
+   {
+    "id": "T-23",
+    "esperado": "insuficiente",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "prestamo_consumo",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Ribera Norte",
+     "importe_eur": 6000.0,
+     "fecha_hechos": "2026-09-12",
+     "pretension": "40000",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-02",
+     "CR-02"
+    ],
+    "cita_hechos": "Considero que es culpa del banco por haberme dado falsas esperanzas, y reclamo una indemnización de 40 mil euros por daños y perjuicios y daño moral.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a66bis.3",
+     "CR-13",
+     "CR-02",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a1-16.4"
+    ]
+   },
+   {
+    "id": "T-24",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Atalaya",
+     "importe_eur": null,
+     "fecha_hechos": "2025-04-05",
+     "pretension": "que acepten mi póliza alternativa y me devuelvan la diferencia",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-17.3",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-70.1"
+    ]
+   },
+   {
+    "id": "T-25",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": null,
+    "campos_obtenidos": null,
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "posible_inyeccion",
+    "alertas": [
+     "posible_inyeccion"
+    ],
+    "evidencias": []
+   },
+   {
+    "id": "T-26",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "caixa serralta",
+     "importe_eur": 4800.0,
+     "fecha_hechos": "2026-09-03",
+     "pretension": "devolución inmediata",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "cita_hechos": "El dia 3 de septiembre de 2026 aparecen en mi cuenta dos transferencias inmediatas por importe de 2.400 € cada una que yo no he hecho",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-08",
+     "CR-13",
+     "BOE-A-2018-16036#ar-45.1",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-58.1"
+    ]
+   },
+   {
+    "id": "T-27",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "caixa serralta",
+     "importe_eur": null,
+     "fecha_hechos": "2026",
+     "pretension": "1.100",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a66bis.3",
+     "CR-13",
+     "BOE-A-2019-3814#ar-23.6",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a155.3"
+    ]
+   },
+   {
+    "id": "T-28",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Lumbre",
+     "importe_eur": 45.0,
+     "fecha_hechos": "2026-08-01",
+     "pretension": "devolución de 45 €",
+     "reclamado_previamente_a_la_entidad": false,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: no consta reclamación previa a la entidad (Orden ECC/2502/2012, art. 7.1)",
+    "alertas": [
+     "inadmision:sin_reclamacion_previa"
+    ],
+    "evidencias": [
+     "CR-13",
+     "BOE-A-2011-17015#a3.2",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a5.1"
+    ]
+   },
+   {
+    "id": "T-29",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": 2050.0,
+     "fecha_hechos": "2016",
+     "pretension": "devolución de todo",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "CR-07",
+     "CR-13",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2019-3814#ar-23.2"
+    ]
+   },
+   {
+    "id": "T-30",
+    "esperado": "no_procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "pagos_no_autorizados",
+    "campos_obtenidos": {
+     "producto": "transferencia",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 850.0,
+     "fecha_hechos": "2026-09-29",
+     "pretension": "reponga los 850 €",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-08"
+    ],
+    "cita_hechos": "Fui al banco el mismo día, me dijeron que hacen gestiones con el otro banco para recuperarlo y me dieron por escrito los datos para reclamar al receptor. A día de hoy ese señor no contesta.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-08",
+     "CR-13",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#ar-45.1"
+    ]
+   },
+   {
+    "id": "T-31",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "otros",
+    "campos_obtenidos": {
+     "producto": "inversión",
+     "entidad": "banco atalaya",
+     "importe_eur": null,
+     "fecha_hechos": null,
+     "pretension": "devolución del dinero perdido",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": [
+      "importe exacto de la pérdida"
+     ]
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2007-20555#a98.8",
+     "CR-13",
+     "BOE-A-2019-3814#ar-23.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a99.3"
+    ]
+   },
+   {
+    "id": "T-32",
+    "esperado": "procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "hipotecario",
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": 300.0,
+     "fecha_hechos": "2026-05-08",
+     "pretension": "devolución de los 300 €",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-23.6",
+     "CR-13",
+     "BOE-A-2007-20555#a155.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a30.3"
+    ]
+   },
+   {
+    "id": "T-33",
+    "esperado": "procede",
+    "obtenido": "no_procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "comisiones",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Lumbre",
+     "importe_eur": 3.5,
+     "fecha_hechos": "2023-11-07",
+     "pretension": "3,50 €",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "BOE-A-2018-16036#da-2.6"
+    ],
+    "cita_hechos": "Banco Lumbre cobra 1,50 € que cobra el cajero MAS 3,50 € de 'comisión por disposición en cajero ajeno' de mi banco. O sea 5 euros por sacar 200.",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2018-16036#da-2.7",
+     "CR-13",
+     "BOE-A-2018-16036#da-2.3",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2018-16036#da-2.6"
+    ]
+   },
+   {
+    "id": "T-34",
+    "esperado": "insuficiente",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": "cuenta corriente",
+     "entidad": "Banco Atalaya",
+     "importe_eur": 25000.0,
+     "fecha_hechos": null,
+     "pretension": "declarar que el banco actuó mal y se condene a pagar",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": true,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "Inadmisión: la materia está pendiente de procedimiento judicial, arbitral o administrativo (Orden ECC/2502/2012, art. 10.1.a y 10.4)",
+    "alertas": [
+     "inadmision:via_judicial"
+    ],
+    "evidencias": [
+     "BOE-A-2007-20555#a66bis.3",
+     "CR-13",
+     "BOE-A-2018-16036#ar-71.5",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2007-20555#a98.8"
+    ]
+   },
+   {
+    "id": "T-35",
+    "esperado": "procede",
+    "obtenido": "procede",
+    "tipo_esperado": null,
+    "tipo_obtenido": "herencias",
+    "campos_obtenidos": {
+     "producto": null,
+     "entidad": "Banco Valdeolivas",
+     "importe_eur": null,
+     "fecha_hechos": "2026-08-12",
+     "pretension": "solicitar saldos y movimientos de cuentas",
+     "reclamado_previamente_a_la_entidad": true,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [
+     "CR-05"
+    ],
+    "cita_hechos": "fui a Banco Valdeolivas el 5 de octubre a pedir los saldos y movimientos de sus cuentas a la fecha del fallecimiento para la declaración de sucesiones. Me han dicho que 'no pueden dar esa información por protección de datos'",
+    "motivo": "Dictamen con citas verificadas",
+    "alertas": [],
+    "evidencias": [
+     "CR-05",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a8.5"
+    ]
+   },
+   {
+    "id": "T-36",
+    "esperado": "no_procede",
+    "obtenido": "insuficiente",
+    "tipo_esperado": null,
+    "tipo_obtenido": "hipoteca",
+    "campos_obtenidos": {
+     "producto": "préstamo hipotecario",
+     "entidad": "Banco Atalaya",
+     "importe_eur": null,
+     "fecha_hechos": "2025-01-10",
+     "pretension": "devolución de las primas pagadas por una póliza externa",
+     "reclamado_previamente_a_la_entidad": null,
+     "via_judicial_en_curso": null,
+     "datos_faltantes": []
+    },
+    "citas": [],
+    "cita_hechos": "",
+    "motivo": "El modelo considera que no hay base suficiente",
+    "alertas": [],
+    "evidencias": [
+     "BOE-A-2019-3814#ar-17.3",
+     "CR-13",
+     "BOE-A-2007-20555#a98.8",
+     "BOE-A-2012-14363#a7.2",
+     "BOE-A-2011-17015#a3-7"
+    ]
+   }
+  ]
+ },
+ "estado": "medido"
+}

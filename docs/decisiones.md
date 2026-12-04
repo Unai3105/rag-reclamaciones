@@ -156,3 +156,49 @@ Ollama: hasta 2 reintentos con espera exponencial solo ante 5xx, cortes de conex
 de espera; el 404 no se reintenta. Respuesta con forma inválida: 1 reintento por etapa y luego
 abstención. Trazas JSONL por etapa y petición con códigos de motivo fijos: no incluyen el texto
 de la reclamación ni el razonamiento del modelo.
+
+## Correcciones tras la caída a `test` (rama `feat/mejoras`, 2026-12-09/10)
+Contexto: dictamen de desarrollo 0,81 -> `test` 0,39. Dos pasadas de especialistas
+(`docs/contraste-pasadas.md`) coinciden en que parte es artefacto de medición y parte es un
+sistema peor de lo que parecía. `test` está consumido (los agentes leyeron sus casos): **todas las
+decisiones de abajo se tomaron con desarrollo (26 casos), nunca con `test` ni `test2`**. La
+medición de desarrollo con el LLM local varía de una ejecución a otra: el mismo código dio 0,81 y
+0,77 en dos ejecuciones (un caso). Diferencias de 1-2 casos son ruido.
+
+Tabla de desarrollo, híbrida + reranker (`eval/results/mejoras/v2_*`; dictamen / abstención
+correcta (n=8) / abstención indebida (n=18) / hit@5 v2):
+
+| Paso | Dictamen | Abst. correcta | Abst. indebida | hit@5 v2 |
+|---|---|---|---|---|
+| Base (código anterior) | 0,77 | 0,50 | 0,06 | 0,86 |
+| + C1 consulta conservadora | 0,69 | 0,38 | 0,11 | 0,95 |
+| + C2 `cita_hechos` obligatoria (ablación: solo pedirla, sin exigirla: 0,69 / 0,50 / 0,17) | 0,58 | 0,50 | 0,33 | 0,95 |
+| + C3 admisibilidad | 0,58 | 0,63 | 0,39 | 0,95 |
+| **Final: C1 + C3, C2 apagada** (ejecución aislada) | 0,73 | 0,62 | 0,11 | 0,95 |
+| Final, ejecución de las 4 configuraciones (2026-12-10) | 0,77 | 0,62 | 0,11 | 0,95 |
+
+- **C1 (conservada):** corrige un bug real (el saludo vaciaba la consulta en 4/36 de `test`),
+  y sube hit@5 v2 de 0,86 a 0,95. El dictamen baja 2 casos, de los cuales 3 de 4 cambios son
+  casos de abstención esperada; dentro del ruido de la medición. Se quita además la eliminación de
+  la entidad, de los nombres propios y de las cifras: «solo ruido estructural».
+- **C2 (descartada como valor por defecto):** exigir `cita_hechos` hace caer el dictamen de 0,69
+  a 0,58 y sube la abstención indebida de 0,17 a 0,33 (3 de 18 casos más). Hay que reconocer que
+  desarrollo se escribió desde los criterios, así que sus premisas se cumplen por construcción y
+  el coste se ve aquí y el beneficio posible (frenar el veredicto copiado del criterio) solo
+  aparecería fuera de desarrollo, que no podemos medir sin consumir `test2`. La regla fijada
+  (descartar si empeora desarrollo de forma apreciable sin justificación) manda: queda
+  implementada y probada (`build_graph(exigir_hechos=True)`, `--con-cita-hechos`), apagada.
+  Dos defectos encontrados al medirla: con `cita_hechos` antes de `citas` en el esquema el modelo
+  copiaba párrafos enteros y se quedaba sin citas (arreglado: orden y tope de 300 caracteres), y
+  una generación desbocada (> 6000 tokens) agotaba el timeout y dejaba el caso en «LLM no
+  disponible» (arreglado: `num_predict` = 1024).
+- **C3 (conservada):** reglas generales de la Orden ECC/2502/2012 (art. 7.1, 10.1.a, 10.4,
+  10.2.a) sobre campos ya extraídos; solo un «no» o «en curso» explícitos abstienen. Sube la
+  abstención correcta (0,50 -> 0,63 sobre C2) a costa de una abstención indebida más (1 caso).
+  Añade el campo tri-estado `via_judicial_en_curso`.
+- **Reranker por defecto:** se mantiene activado. Su efecto sobre la abstención es dudoso: en
+  `test` abstención correcta 0,31 con él frente a 0,69 sin él, pero abstención indebida 0,30
+  frente a 0,61 (n = 13 y 23, intervalos solapados). No se cambia mirando `test`.
+- **Métrica v2** (criterio CR-xx = sus artículos BOE) y cita de extremo a extremo: reanálisis
+  posterior a la medición de `test`, publicado siempre junto a la v1 estricta.
+- **Hoja de ruta** (no implementado): ver README, «Siguiente iteración».

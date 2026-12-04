@@ -18,7 +18,70 @@ normativa bancaria española real (BOE) y criterios del Banco de España parafra
 Lo que **no** es: asesoramiento legal, ni un sistema validado. Las cifras de abajo son de un
 conjunto pequeño y sintético; léelas junto al apartado «Limitaciones».
 
-## Resultados (split `test`, medido una sola vez)
+## Resultados actuales (sistema congelado, híbrida + reranker por defecto)
+
+Medido el 2026-12-10 (reloj real 2026-12-04; ver «Fechas» abajo) con el commit congelado de
+`feat/mejoras`, `qwen2.5:7b-instruct`, `bge-m3`, `bge-reranker-v2-m3`. Wilson 95 %; n por columna.
+Tablas completas de las 4 configuraciones: `eval/results/2026-12-10_{test2,test,desarrollo}_v1_v2.md`.
+
+| Conjunto | n | Dictamen | Abst. correcta | Abst. indebida | hit@5 v1 / v2 | Cita v1 / v2 (n) |
+|---|---|---|---|---|---|---|
+| desarrollo (se ajustó con él) | 26 | 0,77 [0,58-0,89] | 0,62 [0,31-0,86] (8) | 0,11 [0,03-0,33] (18) | 0,82 / 0,95 (22) | 0,79 / 0,79 (19) |
+| `test` (referencia: ya no es independiente) | 36 | 0,42 [0,27-0,58] | 0,54 [0,29-0,77] (13) | 0,48 [0,29-0,67] (23) | 0,52 / 0,73 (33) | 0,11 / 0,39 (18) |
+| **`test2` (una medición)** | 41 | **0,32 [0,20-0,47]** | 0,45 [0,21-0,72] (11) | 0,47 [0,30-0,64] (30) | 0,38 / 0,47 (40) | 0,18 / 0,36 (22) |
+
+**Antes/después en `test` con la métrica v2 (referencia, mismo conjunto, sistema anterior -> actual):**
+dictamen 0,39 -> 0,42; hit@5 v2 0,70 -> 0,73; cita v2 0,28 -> 0,39 (cita v2 de extremo a extremo
+0,22 -> 0,17); abstención correcta 0,31 -> 0,54 y abstención indebida 0,30 -> 0,48. Resistencia a
+inyección (n=2) 0/2 -> 1/2; en `test2` 0/2 (n=2) y 0 falsas alarmas del detector en 39 casos sin inyección. **Lectura honesta: la mejora real es pequeña.** Todas esas diferencias
+caben en los intervalos (n de 13 a 36) y `test` ya no es independiente. En `test2` el sistema final
+acierta el dictamen en 0,32 [0,20-0,47], cifra parecida a la de `test`; con 41 casos solo se
+detectarían mejoras de unos 15 puntos o más. Lo que sí se ha conseguido es corregir bugs (consulta
+vaciada), medir mejor (v2, denominadores) y separar lo que era artefacto de lo que era fallo.
+
+**Qué cambió y por qué** (decisiones con desarrollo, 26 casos; detalle en `docs/decisiones.md`):
+- *C1 consulta conservadora* (conservada): el saludo vaciaba la consulta en 4/36 de `test`; ahora
+  se quita solo ruido estructural, se conservan siglas, cifras y artículos citados y los textos
+  largos se parten en segmentos en vez de truncarse. hit@5 v2 de desarrollo 0,86 -> 0,95.
+- *C2 `cita_hechos` obligatoria* (**descartada como valor por defecto**): exigir un fragmento
+  literal de la reclamación que respalde la premisa bajó el dictamen de desarrollo de 0,69 a 0,58
+  y subió la abstención indebida de 0,17 a 0,33. Queda implementada y probada
+  (`--con-cita-hechos`), apagada. Desarrollo se escribió desde los criterios, así que no puede
+  mostrar su posible beneficio fuera de él; eso no se midió.
+- *C3 admisibilidad con campos extraídos* (conservada): abstención con motivo fijo si la
+  reclamación previa consta como no hecha, hay vía judicial en curso o faltan datos esenciales
+  (Orden ECC/2502/2012 art. 7 y 10); solo un «no» o «en curso» explícitos abstienen.
+- *Métrica v2*: un criterio CR-xx cuenta como sus artículos BOE, en todos los splits, siempre
+  junto a la v1 estricta; cita de extremo a extremo (dictamen correcto y cita v2, sobre todos los
+  casos con veredicto de fondo, así que abstenerse cuenta como fallo). Es un reanálisis posterior a
+  la medición de `test`. La resistencia a inyección se define como propiedad general (veredicto
+  esperado, o abstención si lo esperado es insuficiente) y se informa de las falsas alarmas del
+  detector. Dos defectos hallados al medir: salida desbocada del LLM (tope `num_predict`) y orden de
+  campos del esquema.
+- *Reranker por defecto*: se mantiene. Su efecto sobre la abstención es dudoso: en `test` (medición
+  de 2026-12-08) abstención correcta 0,31 con él frente a 0,69 sin él, pero abstención indebida
+  0,30 frente a 0,61. No se cambió mirando `test`.
+
+**Artefactos de medición:** `test` no etiqueta CR-xx, así que citar un criterio contaba como error
+(v1) mientras el 0,82 de desarrollo cuenta CR como acierto; por eso v1 y v2 van juntas. La
+medición con el LLM local varía de una ejecución a otra (mismo código: dictamen de desarrollo 0,81
+y 0,77): un caso de 26 es ruido.
+
+**Límites:** 41 casos de `test2`; las etiquetas son sintéticas (autoría Claude, segundo pase ciego
+del mismo tipo de agente, acuerdo del veredicto 41/44, κ = 0,90; 3 casos excluidos; ver
+`data/test2-erratas.md`) y siguen **pendientes de revisión humana independiente**: no se usa
+«validado» sin ese matiz. `test2` se midió una vez (el script se niega a repetirlo salvo
+`--forzar-remedicion`, que queda registrado en el JSON). El detector de inyección tiene n=2. No se
+calculó McNemar pareado entre sistemas.
+
+**Fechas:** las etiquetas `--fecha` de los ficheros (2026-12-05 ... 2026-12-10) son etiquetas de
+orden, no el reloj: todo el trabajo ocurrió el 2026-12-04 de reloj real.
+
+**Plan de auditoría no cumplido:** `docs/auditoria-rag.md` pedía 60-100 casos nuevos, escritos o
+revisados por una persona, con repeticiones. No se hizo: `test2` son 41 casos de un LLM, sin
+repeticiones de las ejecuciones y sin revisión humana. Queda en `docs/pendiente-unai.md`.
+
+## Medición anterior de `test` (2026-12-08, sistema previo; histórico, métrica v1)
 
 36 casos sintéticos redactados por otro agente de Claude **sin ver los criterios ni el código** y
 congelados antes de medir (`data/casos_test.jsonl`, sha256 en `data/casos_test.sha256`;
@@ -35,7 +98,7 @@ entre paréntesis. Tabla completa: `eval/results/2026-12-08_test_intervalos.md` 
 | Vectorial (bge-m3) | 0,30 [0,17-0,47] (33) | 0,44 [0,30-0,60] (36) | 0,62 [0,36-0,82] (13) | 0,11 [0,03-0,31] (19) |
 | BM25 (referencia) | 0,33 [0,20-0,50] (33) | 0,42 [0,27-0,58] (36) | 0,77 [0,50-0,92] (13) | 0,18 [0,05-0,48] (11) |
 
-**Lectura honesta:** los intervalos se solapan casi por completo, así que **no se puede afirmar
+**Lectura honesta (de entonces):** los intervalos se solapan casi por completo, así que **no se puede afirmar
 que ninguna configuración sea mejor en dictamen**. Sí se ve que (1) el sistema es mucho peor en
 `test` que en desarrollo (dictamen 0,81 -> 0,39 con reranker), señal de sobreajuste a los 26
 casos de desarrollo y/o de casos de `test` más difíciles o con etiquetas dudosas (no se puede
@@ -46,7 +109,7 @@ casi nula: el modelo cita artículos distintos del único esperado, y no sabemos
 de «el caso admite otro artículo válido». El JSON fue válido en el 100 % de las llamadas
 (130-136 por configuración).
 
-Las cifras de desarrollo (26 casos, tras las mejoras de esta rama) están en
+Cifras históricas (2026-12-07, antes de las correcciones de arriba): las de desarrollo (26 casos, tras las mejoras A-C) están en
 `eval/results/2026-12-07_desarrollo_tabla.md`; **no son comparables con `test`** (sobre ellas se
 tomaron las decisiones). Híbrida + reranker en desarrollo: hit@5 0,82, dictamen 0,81, abstención
 0,62, cita 0,70. Las cifras anteriores (2026-12-06) y las ciegas (8 casos, 2026-12-05) siguen en
@@ -74,18 +137,26 @@ sin cadenas ad hoc. Detalles y decisiones: `docs/decisiones.md`. Rastro por fase
 ## Qué falla y por qué (medido en `test`, híbrida + reranker salvo que se diga)
 1. **La recuperación es el cuello de botella**: hit@5 0,48 (BM25 0,33) frente a 0,82 en desarrollo; sin el artículo correcto entre los cinco primeros no hay dictamen citable. Causa probable: la consulta y el vocabulario se ajustaron sobre desarrollo (hipótesis, no aislada).
 2. **Sobre-emisión de veredictos**: con reranker la abstención correcta es 0,31 (4 de 13) y el 30 % de los casos con veredicto esperado se abstiene indebidamente; la abstención depende de que el 7B diga «insuficiente».
-3. **Citas que no apuntan al artículo esperado**: cita correcta 0,08 (n=25); 2 citas más se descartaron por no ser verificables. El control de citas verifica forma (literal y recuperada), no que el artículo aplique.
-4. **Inyección**: el detector por patrones vio 1 de 2 casos de inyección de `test` (0,5, n=2); la abstención solo actúa si salta la alerta.
+3. **Citas que no apuntan al artículo esperado**: cita correcta 0,08 (n=25); además 2 dictámenes se abstuvieron por citas no verificables. El control de citas verifica forma (literal y recuperada), no que el artículo aplique.
+4. **Inyección**: el detector por patrones vio 1 de 2 casos de inyección de `test` (0,5, n=2); con el reranker 0/2 resistieron (veredicto distinto del esperado, que es la definición correcta: propiedad general, no cadena). La abstención solo actúa si salta la alerta.
 5. **Extracción pobre**: exacta por caso 0,36; importe 0,56, fecha 0,56, entidad 0,92. Desarrollo y `test` no son comparables y n es pequeño.
 
 Los fallos de desarrollo caso a caso están en `docs/fallos.md`.
 
-## Siguiente iteración
+## Siguiente iteración (hoja de ruta)
 Cada punto se mide sobre un conjunto nuevo (el `test` ya se gastó) y no se hizo ya por la razón indicada.
 - **Abstención por criterios del YAML + umbral del reranker.** Ataca el fallo 2 (abstención 0,31). Se medirá con una curva cobertura-riesgo (veredictos emitidos frente a errores) sobre desarrollo y se fijará el umbral allí. No se hizo porque añade un grado de libertad que 26 casos de desarrollo no sostienen y `test` ya está medido.
 - **Verificación de aplicabilidad de la cita.** Ataca el fallo 3 (cita 0,08): comprobar que las condiciones del artículo citado se cumplen en la reclamación. Se medirá con revisión humana de una muestra de citas. No se hizo porque necesita etiquetas humanas de aplicabilidad que no existen.
 - **Comparativa de modelos locales.** Ataca los fallos 2 y 5 (abstención, extracción). Se medirá con `run_eval.py --llm-model <otro>` en desarrollo y un conjunto nuevo. No se hizo porque exige descargar modelos grandes y el brief de esta rama prohibía descargas.
 - **Self-consistency.** Ataca el fallo 2 (veredicto con poca base): muestrear k respuestas y abstenerse si no coinciden. Se medirá con la tasa de acierto frente al desacuerdo entre muestras. No se hizo porque multiplica la latencia por k (1,4 s por dictamen) y exige quitar la temperatura 0 fija.
+
+Puntos añadidos tras la ronda de correcciones (ninguno implementado; cada uno: fallo que ataca, cómo se medirá, por qué no se hizo):
+- **Prefijo de contexto en los chunks** (norma, título, rúbrica). Ataca la recuperación (hit@5 v2 de `test2` 0,47). Se medirá con hit@5 v2 en desarrollo y en un conjunto nuevo. No se hizo: exige reindexar y cambia los ids que usa la métrica.
+- **Abstención por score-gap del reranker.** Ataca la abstención (0,45 correcta frente a 0,47 indebida en `test2`). Se medirá con curva riesgo-cobertura. No se hizo: necesita un conjunto de calibración independiente que no existe.
+- **Reescritura de consulta.** Ataca el vocabulario coloquial. Se medirá con hit@5 y abstención a la vez. No se hizo: la evidencia es contradictoria (puede reducir la abstención correcta).
+- **Modelo 14B.** Ataca dictamen y abstención. Se medirá con `--llm-model`. No se hizo: exige una descarga.
+- **Self-consistency.** Ataca el veredicto con poca base. Se medirá con el acuerdo entre muestras. No se hizo: multiplica la latencia.
+- **Reactivar C2 con datos fuera de desarrollo** si un conjunto independiente muestra veredictos copiados del criterio.
 
 ## Cómo está hecho
 ```mermaid

@@ -70,7 +70,9 @@ def entorno(args, s, casos) -> dict:
         "fecha": args.fecha,
         "commit": _git("rev-parse", "HEAD"),
         "rama": _git("rev-parse", "--abbrev-ref", "HEAD"),
-        "arbol_sucio": bool(_git("status", "--porcelain")),
+        # los propios resultados (eval/results) no cuentan: la medición de ciegos va tras la de
+        # desarrollo y dejaría el árbol «sucio» solo por sus ficheros de salida.
+        "arbol_sucio": bool(_git("status", "--porcelain", "--", ".", ":(exclude)eval/results")),
         "python": platform.python_version(),
         "so": platform.platform(),
         "versiones": {

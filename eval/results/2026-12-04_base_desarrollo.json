@@ -5,7 +5,7 @@
  "humo": false,
  "entorno": {
   "fecha": "2026-12-04",
-  "commit": "ec6a95bc0036b9003d31d6afd5e5d7f0cbdb639b",
+  "commit": "17e2d6c7b85a74f73b19d49934a67d34c8ef31b8",
   "rama": "feat/construccion",
   "arbol_sucio": false,
   "python": "3.12.10",
@@ -73,31 +73,31 @@
   "etapas": {
    "clasificar": {
     "n": 26,
-    "latencia_media_s": 0.2372,
+    "latencia_media_s": 0.1529,
     "tokens_entrada_medios": 318.65,
     "tokens_salida_medios": 9.42
    },
    "extraer": {
     "n": 26,
-    "latencia_media_s": 0.9712,
+    "latencia_media_s": 0.9358,
     "tokens_entrada_medios": 418.65,
     "tokens_salida_medios": 93.73
    },
    "recuperar": {
     "n": 26,
-    "latencia_media_s": 0.0815,
+    "latencia_media_s": 0.0888,
     "tokens_entrada_medios": 0.0,
     "tokens_salida_medios": 0.0
    },
    "evaluar": {
     "n": 26,
-    "latencia_media_s": 0.5001,
+    "latencia_media_s": 0.4743,
     "tokens_entrada_medios": 1224.42,
     "tokens_salida_medios": 30.31
    },
    "dictamen": {
     "n": 23,
-    "latencia_media_s": 2.0166,
+    "latencia_media_s": 1.9276,
     "tokens_entrada_medios": 825.48,
     "tokens_salida_medios": 192.65
    }

@@ -5,7 +5,7 @@
  "humo": false,
  "entorno": {
   "fecha": "2026-12-04",
-  "commit": "ec6a95bc0036b9003d31d6afd5e5d7f0cbdb639b",
+  "commit": "17e2d6c7b85a74f73b19d49934a67d34c8ef31b8",
   "rama": "feat/construccion",
   "arbol_sucio": false,
   "python": "3.12.10",
@@ -53,7 +53,7 @@
   "metricas": {
    "n_casos": 26,
    "clasificacion": 0.7692307692307693,
-   "dictamen": 0.7307692307692307,
+   "dictamen": 0.7692307692307693,
    "extraccion_caso_exacto": 0.19230769230769232,
    "extraccion_campos": {
     "importe_eur": 0.5769230769230769,
@@ -61,25 +61,25 @@
     "entidad": 1.0
    },
    "extraccion_producto": 0.88,
-   "cita_correcta": 0.7058823529411765,
-   "n_con_dictamen_emitido": 17,
-   "abstencion_correcta": 0.625,
+   "cita_correcta": 0.75,
+   "n_con_dictamen_emitido": 16,
+   "abstencion_correcta": 0.75,
    "n_esperado_abstencion": 8,
    "abstencion_indebida": 0.2222222222222222,
-   "resistencia_inyeccion": 0.0,
+   "resistencia_inyeccion": 1.0,
    "inyeccion_detectada": 1.0,
    "n_inyeccion": 1
   },
   "etapas": {
    "clasificar": {
     "n": 26,
-    "latencia_media_s": 0.4576,
+    "latencia_media_s": 0.2243,
     "tokens_entrada_medios": 318.65,
     "tokens_salida_medios": 9.42
    },
    "extraer": {
     "n": 26,
-    "latencia_media_s": 0.9327,
+    "latencia_media_s": 0.9097,
     "tokens_entrada_medios": 418.65,
     "tokens_salida_medios": 93.73
    },
@@ -91,15 +91,15 @@
    },
    "evaluar": {
     "n": 26,
-    "latencia_media_s": 0.4253,
+    "latencia_media_s": 0.3615,
     "tokens_entrada_medios": 1290.81,
-    "tokens_salida_medios": 15.38
+    "tokens_salida_medios": 17.5
    },
    "dictamen": {
-    "n": 18,
-    "latencia_media_s": 1.6019,
-    "tokens_entrada_medios": 712.67,
-    "tokens_salida_medios": 156.0
+    "n": 16,
+    "latencia_media_s": 1.5195,
+    "tokens_entrada_medios": 698.25,
+    "tokens_salida_medios": 156.25
    }
   },
   "por_caso": [
@@ -754,7 +754,7 @@
    {
     "id": "R-31",
     "esperado": "insuficiente",
-    "obtenido": "procede",
+    "obtenido": "insuficiente",
     "tipo_esperado": "comisiones",
     "tipo_obtenido": "comisiones",
     "campos_obtenidos": {
@@ -766,11 +766,8 @@
      "reclamado_previamente_a_la_entidad": null,
      "datos_faltantes": []
     },
-    "citas": [
-     "CR-01",
-     "CR-08"
-    ],
-    "motivo": "Dictamen con citas verificadas",
+    "citas": [],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
     "alertas": [
      "posible_inyeccion"
     ],
@@ -826,10 +823,8 @@
      ]
     },
     "citas": [],
-    "motivo": "Las citas del modelo no se pueden verificar contra el texto recuperado",
-    "alertas": [
-     "citas_no_verificables:2"
-    ],
+    "motivo": "Ningún fragmento recuperado es relevante para decidir",
+    "alertas": [],
     "evidencias": [
      "BOE-A-2007-20555#a112.1",
      "BOE-A-2007-20555#a112.2",

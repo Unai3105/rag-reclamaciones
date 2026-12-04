@@ -330,6 +330,19 @@ def test_recuperar_usa_consulta_limpia_y_la_de_admisibilidad():
         "Estimados señores: Banco Sol me cobró 30 euros de comisión.\nUn saludo,\nJuan Pérez",
     )
     query, extra = espia.llamadas[0]
-    assert "Banco Sol" not in query and "30" not in query and "Juan" not in query
+    assert "Estimados" not in query and "Juan" not in query  # saludo y firma fuera
+    assert "Banco Sol" in query and "30 euros" in query  # el contenido se conserva
     assert "comisión" in query and "devolución de la comisión" in query
     assert extra == [CONSULTA_ADMISIBILIDAD]
+
+
+def test_recuperar_no_trunca_un_texto_largo_y_manda_el_resto_como_consultas_extra():
+    from reclamaciones.consulta import CONSULTA_ADMISIBILIDAD
+
+    espia = RetrieverEspia()
+    largo = " ".join(f"Frase {i} sobre la comisión cobrada sin servicio." for i in range(60))
+    largo += " Pido además la devolución de los intereses de demora."
+    run_graph(build_graph(llm_ok(), espia), largo)
+    query, extra = espia.llamadas[0]
+    assert extra[0] == CONSULTA_ADMISIBILIDAD and 2 <= len(extra) <= 3
+    assert "intereses de demora" in extra[-1]  # la petición final no se pierde

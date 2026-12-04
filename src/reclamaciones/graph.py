@@ -14,7 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ValidationError
 
 from reclamaciones import prompts
-from reclamaciones.consulta import CONSULTA_ADMISIBILIDAD, limpiar_consulta
+from reclamaciones.consulta import CONSULTA_ADMISIBILIDAD, limpiar_consulta, segmentar
 from reclamaciones.errors import LLMUnavailable
 from reclamaciones.llm import LLM
 from reclamaciones.schemas import (
@@ -31,6 +31,8 @@ from reclamaciones.seguridad import detectar_inyeccion, sanitizar
 
 MIN_CITA_CHARS = 15
 MAX_INTENTOS_JSON = 2
+MAX_CHARS_CONSULTA = 600
+MAX_SEGMENTOS = 3
 
 
 class Estado(TypedDict, total=False):
@@ -182,13 +184,15 @@ def build_graph(llm: LLM, retriever: Any, top_k: int = 5, filters: dict | None =
     def recuperar(s: Estado) -> Estado:
         t0 = time.perf_counter()
         campos = s.get("campos") or Campos()
-        limpio = limpiar_consulta(s["texto"], campos.entidad)[:600]
-        query = f"{s.get('clasificacion', '')} {campos.pretension or ''} {limpio}"
+        # sin truncar: el primer segmento (≤600 car.) es la consulta principal (la que lee el
+        # reranker); el resto del texto va como consultas extra fusionadas por RRF.
+        primero, *resto = segmentar(limpiar_consulta(s["texto"]), MAX_CHARS_CONSULTA, MAX_SEGMENTOS)
+        query = f"{s.get('clasificacion', '')} {campos.pretension or ''} {primero}"
         hits = retriever.retrieve(
             query.strip(),
             top_k=top_k,
             filters=filters,
-            extra_queries=[CONSULTA_ADMISIBILIDAD],
+            extra_queries=[CONSULTA_ADMISIBILIDAD, *resto],
         )
         evid = [
             Evidencia(

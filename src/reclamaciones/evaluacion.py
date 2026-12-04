@@ -65,6 +65,19 @@ def metricas_recuperacion(ranked: list[list[str]], casos: list[dict]) -> dict:
     return out
 
 
+def ranked_desde_dictamenes(dictamenes: list[Dictamen]) -> list[list[str]]:
+    """Ids de artículo (sin repetir, en orden) de las evidencias que vio realmente el grafo."""
+    out = []
+    for d in dictamenes:
+        vistos: list[str] = []
+        for e in d.evidencias:
+            a = articulo_de(e.fragment_id)
+            if a not in vistos:
+                vistos.append(a)
+        out.append(vistos)
+    return out
+
+
 def permitidos(caso: dict, articulos_por_criterio: dict[str, set[str]]) -> set[str]:
     """Citas aceptables: lo esperado más los artículos que el criterio esperado referencia."""
     out = relevantes(caso)

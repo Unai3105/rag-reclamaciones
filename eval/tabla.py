@@ -20,8 +20,9 @@ DIC = (
     "abstencion_correcta",
 )
 CAB = [
-    "Configuración", "Estado", "hit@1", "hit@3", "hit@5", "MRR", "recall crit.@5", "recall art.@5",
-    "Clasificación", "Extracción", "Dictamen", "Cita", "Abstención",
+    "Configuración", "Estado", "n recup.", "n dict.", "hit@1", "hit@3", "hit@5", "MRR",
+    "recall crit.@5 (n)", "recall art.@5 (n)",
+    "Clasificación", "Extracción", "Dictamen", "Cita (n)", "Abstención (n)",
 ]  # fmt: skip
 
 
@@ -34,13 +35,21 @@ def _fila(r: dict) -> str:
     rec, dic = r["recuperacion"], r["dictamen"]
     if rec["estado"] == "medido":
         a = [_f(rec["metricas"][k]) for k in REC]
+        for i, clave in ((4, "n_con_criterio"), (5, "n_con_articulo")):
+            if clave in rec["metricas"]:
+                a[i] += f" ({rec['metricas'][clave]})"
     else:
         a = ["no disponible"] * len(REC)
     if dic["estado"] == "medido":
-        b = [_f(dic["metricas"][k]) for k in DIC]
+        m = dic["metricas"]
+        b = [_f(m[k]) for k in DIC]
+        b[3] += f" ({m['n_con_dictamen_emitido']})"
+        b[4] += f" ({m['n_esperado_abstencion']})"
     else:
         b = ["no disponible"] * len(DIC)
-    return "| " + " | ".join([r["config"], estado, *a, *b]) + " |"
+    n_rec = str(rec["metricas"]["n_casos"]) if rec["estado"] == "medido" else "n/d"
+    n_dic = str(dic["metricas"]["n_casos"]) if dic["estado"] == "medido" else "n/d"
+    return "| " + " | ".join([r["config"], estado, n_rec, n_dic, *a, *b]) + " |"
 
 
 def generar(paths: list[Path]) -> str:

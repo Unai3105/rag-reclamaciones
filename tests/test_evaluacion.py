@@ -208,6 +208,8 @@ def test_tabla_markdown_desde_json(tmp_path):
                 "recall_criterio@5": 0.65,
                 "recall_articulo@5": 0.7,
                 "n_casos": 28,
+                "n_con_criterio": 20,
+                "n_con_articulo": 16,
             },
         },
         "dictamen": {"estado": "no_disponible", "motivo": "Ollama no responde"},
@@ -224,7 +226,10 @@ def test_tabla_markdown_desde_json(tmp_path):
     md = tabla.generar([tmp_path / "2026-12-03_bm25.json", tmp_path / "2026-12-03_base.json"])
     lineas = md.splitlines()
     assert lineas[0].startswith("| Configuración |")
-    assert "| bm25 | parcial | 0.500 | 0.600 | 0.700 | 0.550 | 0.650 | 0.700 |" in md
+    assert (
+        "| bm25 | parcial | 28 | n/d | 0.500 | 0.600 | 0.700 | 0.550 | 0.650 (20) | 0.700 (16) |"
+        in md
+    )
     assert "| base | no disponible |" in md
     assert "0.0" not in md.split("| base |")[1]  # sin cifras inventadas para lo no disponible
 
@@ -291,3 +296,44 @@ def test_tabla_elige_por_split(tmp_path):
         (tmp_path / f"2026-12-04_bm25_{split}.json").write_text(json.dumps(r), encoding="utf-8")
     assert [p.name for p in tabla.elegir(tmp_path, None, "ciego")] == ["2026-12-04_bm25_ciego.json"]
     assert len(tabla.elegir(tmp_path, None, "desarrollo")) == 1
+
+
+def test_recuperacion_en_grafo_usa_las_evidencias_que_vio_el_grafo():
+    casos = [{"esperado": {"criterios": ["CR-01"], "articulos": ["B#a1"]}}]
+    d = _dict("insuficiente", citas=("B#a1.2", "B#a1.3", "CR-01"))
+    d2 = Dictamen(dictamen="insuficiente", abstain=True, motivo="m")  # sin evidencias
+    m = ev.metricas_recuperacion(ev.ranked_desde_dictamenes([d]), casos)
+    assert m["hit@1"] == 1.0 and m["recall_criterio@5"] == 1.0 and m["recall_articulo@5"] == 1.0
+    assert ev.ranked_desde_dictamenes([d])[0] == ["B#a1", "CRITERIOS#CR-01"]  # colapsa apartados
+    assert ev.ranked_desde_dictamenes([d2]) == [[]]
+
+
+def test_tabla_muestra_n_de_cita_y_abstencion():
+    tabla = _cargar_tabla()
+    r = {
+        "config": "hibrida",
+        "estado": "medido",
+        "humo": False,
+        "recuperacion": {"estado": "no_disponible", "motivo": "x"},
+        "dictamen": {
+            "estado": "medido",
+            "metricas": {
+                "n_casos": 26,
+                "clasificacion": 0.7,
+                "extraccion_caso_exacto": 0.2,
+                "dictamen": 0.7,
+                "cita_correcta": 0.722,
+                "n_con_dictamen_emitido": 18,
+                "abstencion_correcta": 0.625,
+                "n_esperado_abstencion": 8,
+            },
+        },
+    }
+    import pathlib
+    import tempfile
+
+    d = pathlib.Path(tempfile.mkdtemp()) / "r.json"
+    d.write_text(json.dumps(r), encoding="utf-8")
+    md = tabla.generar([d])
+    assert "0.722 (18)" in md and "0.625 (8)" in md
+    assert "| hibrida | medido | n/d | 26 |" in md

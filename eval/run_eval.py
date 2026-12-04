@@ -215,12 +215,25 @@ def main(argv: list[str] | None = None) -> int:
             res["recuperacion"] = {
                 "estado": "medido",
                 "metricas": medir_recuperacion(retriever, casos),
+                "consulta": "aislada: texto[:600], top_k=20, sin LLM",
             }
         if retriever is None or llm is None:
             res["dictamen"] = no_disp(motivo or motivo_llm or "LLM no disponible")
         else:
             grafo = build_graph(llm, retriever, top_k=s.top_k)
             dictamenes = [run_graph(grafo, c["texto"]) for c in casos]
+            # Recuperación tal como la ve el grafo: misma consulta (tipo + pretensión + texto) y
+            # top_k=5. Es la cifra principal; la aislada queda en `metricas_aisladas`.
+            con = [i for i, c in enumerate(casos) if ev.relevantes(c)]
+            ranked = ev.ranked_desde_dictamenes(dictamenes)
+            res["recuperacion"] = {
+                "estado": "medido",
+                "consulta": f"del grafo, top_k={s.top_k}",
+                "metricas": ev.metricas_recuperacion(
+                    [ranked[i] for i in con], [casos[i] for i in con]
+                ),
+                "metricas_aisladas": res["recuperacion"]["metricas"],
+            }
             res["dictamen"] = {
                 "estado": "medido",
                 "metricas": ev.metricas_dictamen(casos, dictamenes, por_criterio),

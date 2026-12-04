@@ -149,3 +149,15 @@ def test_modelos_hf_usan_fp16_solo_con_gpu(monkeypatch):
     assert kwargs_dispositivo() == {}
     monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
     assert kwargs_dispositivo() == {"dtype": torch.float16}
+
+
+def test_filtro_sin_nodos_devuelve_vacio_en_vez_de_fallar():
+    for modo in ("bm25", "hybrid"):
+        r = HybridRetriever(NODES, VecStub(), mode=modo)
+        assert r.retrieve("plazo coche", top_k=3, filters={"norma": "No existe"}) == []
+
+
+def test_filtro_con_valor_no_hashable_no_rompe():
+    r = HybridRetriever(NODES, VecStub(), mode="bm25")
+    hits = r.retrieve("plazo coche", top_k=3, filters={"norma": ["Orden B"]})
+    assert hits == []  # una lista no es un valor de metadato válido: nada coincide

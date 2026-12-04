@@ -73,12 +73,14 @@ class HybridRetriever:
             else None
         )
 
-    def _bm25(self, k: int, filters: dict[str, Any] | None) -> BM25Retriever:
-        key = tuple(sorted((filters or {}).items()))
+    def _bm25(self, k: int, filters: dict[str, Any] | None) -> BM25Retriever | None:
+        key = tuple(sorted((k, repr(v)) for k, v in (filters or {}).items()))
         if key not in self._bm25_cache:  # el índice se construye una vez por combinación de filtros
             # Se indexan solo los nodos que cumplen el filtro: la máscara de pesos de BM25
             # devolvería nodos filtrados con puntuación 0 al rellenar el top-k.
-            subset = [n for n in self._nodes if all(n.metadata.get(a) == v for a, v in key)]
+            subset = [n for n in self._nodes if all(repr(n.metadata.get(a)) == v for a, v in key)]
+            if not subset:
+                return None
             self._bm25_cache[key] = BM25Retriever(
                 nodes=subset, stemmer=self._stemmer, language="spanish", similarity_top_k=1
             )
@@ -93,15 +95,22 @@ class HybridRetriever:
         self, query: str, top_k: int = 5, filters: dict[str, Any] | None = None
     ) -> list[Hit]:
         mf = _filters(filters)
+        bm25 = (
+            None
+            if self.mode == "vector"
+            else self._bm25(max(self.candidate_k if self._postproc else top_k, top_k), filters)
+        )
+        if self.mode != "vector" and bm25 is None:  # ningún nodo cumple el filtro
+            return []
         k = self.candidate_k if self._postproc else top_k
         k = max(k, top_k)
         if self.mode == "bm25":
-            found = self._bm25(k, filters).retrieve(query)
+            found = bm25.retrieve(query)
         elif self.mode == "vector":
             found = self._vector(k, mf).retrieve(query)
         else:
             fusion = QueryFusionRetriever(
-                [self._bm25(k, filters), self._vector(k, mf)],
+                [bm25, self._vector(k, mf)],
                 similarity_top_k=k,
                 num_queries=1,
                 mode="reciprocal_rerank",

@@ -60,6 +60,9 @@ def test_ollama_envia_temperatura_0_y_devuelve_tokens():
     assert seen["url"].endswith("/api/chat")
     assert seen["body"]["model"] == "qwen2.5:7b-instruct"
     assert seen["body"]["options"]["temperature"] == 0
+    # tope de generación: una salida desbocada (>6000 tokens, observada con el esquema del
+    # dictamen) agota el tiempo de espera y tumba el caso como «LLM no disponible»
+    assert 0 < seen["body"]["options"]["num_predict"] <= 2048
     assert seen["body"]["format"] == "json" and seen["body"]["stream"] is False
 
 

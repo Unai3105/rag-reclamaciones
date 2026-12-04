@@ -10,6 +10,8 @@ import httpx
 from reclamaciones.config import Settings
 from reclamaciones.errors import LLMUnavailable
 
+MAX_TOKENS_SALIDA = 1024  # las salidas JSON de este sistema caben de sobra en ~400 tokens
+
 
 @dataclass
 class LLMResponse:
@@ -51,7 +53,7 @@ class OllamaLLM:
             "model": self.model,
             "stream": False,
             "format": schema or "json",  # con esquema, decodificación restringida
-            "options": {"temperature": 0, "seed": 0},
+            "options": {"temperature": 0, "seed": 0, "num_predict": MAX_TOKENS_SALIDA},
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},

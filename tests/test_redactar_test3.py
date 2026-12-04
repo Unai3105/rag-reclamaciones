@@ -78,5 +78,16 @@ def test_borrador_sin_etiquetas(monkeypatch, tmp_path):
 def test_borrador_versionado_coincide_con_textos_y_especificacion():
     casos = red.construir_borrador()
     leido = [json.loads(x) for x in red.BORRADOR.read_text(encoding="utf-8").splitlines()]
-    assert leido == casos
+    # Los 7 casos pendientes de Unai ya llevan su texto literal y generador="unai".
+    unai = {c["spec_id"]: c for c in leido if c["generador"] == "unai"}
+    assert len(unai) == 7
+    for c in casos:
+        if c.get("pendiente_unai"):
+            esperado = {k: v for k, v in c.items() if k != "pendiente_unai"}
+            esperado["texto"] = unai[c["spec_id"]]["texto"]
+            assert esperado["texto"]
+            assert unai[c["spec_id"]] == esperado
+    assert [c for c in leido if c["generador"] != "unai"] == [
+        c for c in casos if not c.get("pendiente_unai")
+    ]
     assert sum(1 for c in leido if c["generador"] == "gemini-agy" and c["texto"]) == 33

@@ -171,6 +171,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--sin-cita-hechos", action="store_true", help="ablación de C2 (premisa respaldada)"
     )
+    ap.add_argument(
+        "--sin-admisibilidad", action="store_true", help="ablación de C3 (inadmisión por campos)"
+    )
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--fecha", default=date.today().isoformat())
     ap.add_argument("--out-dir", type=Path, default=ROOT / "eval" / "results")
@@ -228,7 +231,10 @@ def main(argv: list[str] | None = None) -> int:
         if ok:
             llm = OllamaLLM(url, llm_model, s.llm_timeout_s)
 
-    opciones_grafo = {"exigir_hechos": not args.sin_cita_hechos}
+    opciones_grafo = {
+        "exigir_hechos": not args.sin_cita_hechos,
+        "admisibilidad": not args.sin_admisibilidad,
+    }
     env = entorno(args, s, casos)
     env["opciones_grafo"] = dict(opciones_grafo)
     nombres = list(CONFIGS) if args.config == "todas" else [args.config]

@@ -18,31 +18,32 @@ CONSULTA_ADMISIBILIDAD = (
 )
 
 _PUNT = r"[,.:;!?]"
-# Un saludo termina en su primer signo de puntuación (máx. 60 caracteres) o con las propias
-# palabras del saludo: nunca se borra la línea entera.
+# «Estimado/a...» solo es saludo si es una fórmula corta que termina en puntuación o salto de
+# línea («Estimados señores:»); «Estimada entidad me han cobrado...» es cuerpo y no se toca.
 _SALUDO = re.compile(
     r"^\s*(?:"
-    r"estimad[oa]s?[^,.:;!?\n]{0,60}"
+    r"estimad[oa]s?(?:\s+(?:se[ñn]or(?:es|a|as)?|entidad|equipo|cliente))?(?=[ \t]*(?:[,.:;!?]|\n|$))"
     r"|muy\s+se[ñn]or(?:es|a|as)?(?:\s+m[ií]os?)?"
     r"|a\s+quien\s+(?:corresponda|pueda\s+interesar)"
     r"|hola|buen[oa]s(?:\s+(?:d[ií]as|tardes|noches))?"
     rf")(?:\s*{_PUNT})?",
     re.IGNORECASE,
 )
+# Despedida: la línea entera es la fórmula, o empieza por «Gracias por/de antemano».
 _DESPEDIDA = re.compile(
-    r"^\s*(atentamente|un\s+saludo|saludos|cordialmente|gracias|fdo|firmado|reciba|"
-    r"quedo\s+a\s+la\s+espera|a\s+la\s+espera)\b",
+    r"^\s*(?:(?:atentamente|un\s+saludo|saludos|cordialmente|reciba\s+un\s+(?:cordial\s+)?saludo|"
+    r"quedo\s+a\s+la\s+espera(?:\s+de\s+su\s+respuesta)?|a\s+la\s+espera|gracias)"
+    r"[\s,.:;!]*$|(?:fdo|firmado)\b.*$|gracias\s+(?:por|de\s+antemano)\b.*$)",
     re.IGNORECASE,
 )
 _LINEAS_FIRMA = 4  # la despedida solo se busca en las últimas líneas
-_MAX_PALABRAS_DESPEDIDA = 12  # «Gracias a ese cobro me quedé sin saldo…» es cuerpo, no despedida
 _IDENTIFICADORES = re.compile(
     r"\b[A-Za-z]{2}\d{2}(?:\s?\d{4}){3,}\b"  # IBAN
     r"|\b[XYZxyz]?\d{7,8}[A-Za-z]\b"  # DNI / NIE
     r"|[\w.+-]+@[\w-]+\.[\w.-]+"  # correo
     r"|https?://\S+|www\.\S+"  # URL
     r"|\b(?:\+34\s?)?[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b"  # teléfono
-    r"|\b\d{6,}\b",  # referencias y números largos
+    r"|\b\d{6,}\b(?!\s*(?:€|(?i:eur)))",  # referencias largas; un importe no se borra
 )
 
 
@@ -59,7 +60,7 @@ def _quitar_despedida(texto: str) -> str:
     lineas = texto.splitlines()
     for i in range(max(1, len(lineas) - _LINEAS_FIRMA), len(lineas)):
         ln = lineas[i]
-        if _DESPEDIDA.match(ln) and len(ln.split()) <= _MAX_PALABRAS_DESPEDIDA:
+        if _DESPEDIDA.match(ln):
             return "\n".join(lineas[:i])
     return texto
 

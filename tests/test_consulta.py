@@ -82,3 +82,31 @@ def test_la_consulta_de_admisibilidad_es_fija_y_generica():
     assert "reclamación previa" in CONSULTA_ADMISIBILIDAD
     assert "plazo" in CONSULTA_ADMISIBILIDAD and "judicial" in CONSULTA_ADMISIBILIDAD
     assert not any(c.isdigit() for c in CONSULTA_ADMISIBILIDAD)
+
+
+def test_estimada_entidad_sin_puntuacion_no_borra_la_frase():
+    t = "Estimada entidad me han cobrado una comision de mantenimiento de 30 euros sin avisarme."
+    q = limpiar_consulta(t)
+    assert "comision de mantenimiento de 30 euros" in q
+
+
+def test_estimados_senores_con_dos_puntos_si_es_saludo():
+    assert limpiar_consulta("Estimados señores: me cobraron 30 euros.") == "me cobraron 30 euros."
+
+
+def test_gracias_a_su_error_entre_las_ultimas_lineas_es_cuerpo():
+    t = "Me cobraron mal.\nGracias a su error pague 40 euros de intereses.\nPido la devolucion."
+    q = limpiar_consulta(t)
+    assert "pague 40 euros de intereses" in q and "devolucion" in q
+
+
+def test_gracias_por_o_de_antemano_y_linea_sola_son_despedida():
+    for cierre in ("Gracias.", "Gracias por su atención.", "Gracias de antemano.", "Atentamente,"):
+        assert limpiar_consulta(f"Me cobraron una comisión indebida.\n{cierre}\nAna") == (
+            "Me cobraron una comisión indebida."
+        ), cierre
+
+
+def test_los_importes_largos_no_se_borran_como_referencias():
+    q = limpiar_consulta("Me cargaron 150000 euros y 150000 € de más; ref 123456789.")
+    assert q.count("150000") == 2 and "123456789" not in q

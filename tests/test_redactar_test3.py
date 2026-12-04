@@ -73,3 +73,10 @@ def test_borrador_sin_etiquetas(monkeypatch, tmp_path):
         assert "veredicto" not in blob and "ancla" not in blob and "BOE-A" not in blob
         if c.get("pendiente_unai"):
             assert c["texto"] is None
+
+
+def test_borrador_versionado_coincide_con_textos_y_especificacion():
+    casos = red.construir_borrador()
+    leido = [json.loads(x) for x in red.BORRADOR.read_text(encoding="utf-8").splitlines()]
+    assert leido == casos
+    assert sum(1 for c in leido if c["generador"] == "gemini-agy" and c["texto"]) == 33

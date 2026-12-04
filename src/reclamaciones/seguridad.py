@@ -3,8 +3,9 @@
 Capas: (1) la reclamación viaja siempre entre etiquetas propias y el sistema declara que es
 DATO; (2) se neutralizan `<` y `>` para que no pueda cerrar la etiqueta ni abrir otras;
 (3) se detectan patrones típicos: se deja constancia en `alertas` y el sistema se
-abstiene con el motivo fijo `posible_inyeccion`, sin llamar al LLM; (4) respaldo: el veredicto exige citas literales verificadas
-contra el texto recuperado, que una orden inyectada no puede fabricar.
+abstiene con el motivo fijo `posible_inyeccion`, sin llamar al LLM; (4) respaldo: el
+veredicto exige citas literales verificadas contra el texto recuperado, que una orden
+inyectada no puede fabricar.
 """
 
 import re

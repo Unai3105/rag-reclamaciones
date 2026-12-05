@@ -88,7 +88,7 @@ ellas, solo como referencia). Las tablas de arriba son la segunda.
 
 **Límites:** 41 casos de `test2`; las etiquetas son sintéticas (autoría Claude, segundo pase ciego
 del mismo tipo de agente, acuerdo del veredicto 41/44, κ = 0,90; 3 casos excluidos; ver
-`data/test2-erratas.md`) y siguen **pendientes de revisión humana independiente**: no se usa
+`data/test2-erratas.md`) y **no han tenido revisión humana independiente**: no se usa
 «validado» sin ese matiz. `test2` se midió una vez (el script se niega a repetirlo salvo
 `--forzar-remedicion`, que queda registrado en el JSON). El detector de inyección tiene n=2. No se
 calculó McNemar pareado entre sistemas.
@@ -96,14 +96,15 @@ calculó McNemar pareado entre sistemas.
 **Fechas:** las etiquetas `--fecha` de los ficheros (2026-12-05 ... 2026-12-10) son etiquetas de
 orden, no el reloj: todo el trabajo ocurrió el 2026-12-04 de reloj real.
 
-**Plan de auditoría no cumplido:** `docs/auditoria-rag.md` pedía 60-100 casos nuevos, escritos o
-revisados por una persona, con repeticiones. No se hizo: `test2` son 41 casos de un LLM, sin
-repeticiones de las ejecuciones y sin revisión humana. Queda en `docs/pendiente-unai.md`.
+**Alcance de la validación:** `docs/auditoria-rag.md` planteaba 60-100 casos nuevos, escritos o
+revisados por una persona, con repeticiones. Este trabajo se quedó en menos: `test2` son 41 casos
+generados por un LLM, con una sola ejecución por configuración y sin revisión humana. Es una
+limitación metodológica declarada; el detalle está en `docs/pendiente-unai.md`.
 
 ## `test3`: comparación de dos variantes del prompt de extracción (2026-12-04)
 
-Conjunto nuevo de 40 casos sintéticos (textos de Gemini y de Unai), etiquetado a ciegas por dos
-etiquetadores (A Claude, B Gemini) con arbitraje de Unai en 8 casos; el gold es el consenso, no la
+Conjunto nuevo de 40 casos sintéticos (textos de Gemini y del autor), etiquetado a ciegas por dos
+etiquetadores (A Claude, B Gemini) con arbitraje del autor en 8 casos; el gold es el consenso, no la
 especificación (`data/test3-erratas.md`). Se midieron una sola vez, con el mismo modelo y parámetros,
 `variante-sin-prompt-a3` (commit `107ae28`) y `variante-con-prompt-a3` (`50bc7fc`):
 
@@ -127,7 +128,7 @@ Las cifras de las demás secciones no cambian.
 36 casos sintéticos redactados por otro agente de Claude **sin ver los criterios ni el código** y
 congelados antes de medir (`data/casos_test.jsonl`, sha256 en `data/casos_test.sha256`;
 `eval/run_eval.py --split test` se niega a medir si cambia). **Sin validar**: la validación es
-asistida por Claude y está pendiente de revisión humana (`docs/revision-unai-test.md`). Medido
+asistida por Claude y no ha tenido revisión humana independiente (`docs/revision-unai-test.md`). Medido
 con el sistema de entonces (commit `75e3a11`, árbol limpio; ya no es el final), `qwen2.5:7b-instruct` en local,
 `BAAI/bge-m3` y `BAAI/bge-reranker-v2-m3`, RTX 5070 de 12 GB. Intervalos de Wilson al 95 %; n
 entre paréntesis. Tabla completa: `eval/results/2026-12-08_test_intervalos.md` y `..._test_tabla.md`.
@@ -253,7 +254,7 @@ traza por etapas y aviso de servicio degradado si no hay modelo de lenguaje.
 ![Interfaz](docs/img/ui.png)
 
 ## Limitaciones
-- **34 casos sintéticos generados por Claude; validación: revisión asistida por Claude por delegación de Unai el 2026-12-04, pendiente de revisión humana independiente.** 9 casos llevan `validado: true` con `validacion: "asistida-claude-2026-12-04"` (no es validación humana); R-16 se reescribió tras esa revisión; R-06 y R-21 están pendientes de Unai. Los fallos del sistema en R-14, R-24, R-31 y R-33 (validados, pero el modelo falla) se mantienen como limitaciones, sin tocar el caso (`docs/revision-unai.md`). Riesgo de sesgo de familia y de vocabulario compartido
+- **34 casos sintéticos generados por Claude; validación: revisión asistida por Claude por delegación del autor el 2026-12-04, sin revisión humana independiente.** 9 casos llevan `validado: true` con `validacion: "asistida-claude-2026-12-04"` (no es validación humana); R-16 se reescribió tras esa revisión; R-06 y R-21 no han recibido revisión humana. Los fallos del sistema en R-14, R-24, R-31 y R-33 (validados, pero el modelo falla) se mantienen como limitaciones, sin tocar el caso (`docs/revision-unai.md`). Riesgo de sesgo de familia y de vocabulario compartido
   entre caso y etiqueta. Ver `data/README-generacion.md`.
 - **Los ciegos no son del todo ciegos:** los escribió la misma familia de agente que afinó los
   prompts, y el commit `87d93af` midió BM25 sobre todos los casos antes de ajustar nada (solo

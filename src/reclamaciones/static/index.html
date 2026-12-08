@@ -91,8 +91,12 @@ dialog::backdrop{background:#0006}
 dialog p{margin:.75rem 0;color:var(--mute);font-size:.9375rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:1199px){
- html{font-size:15px}.app{height:auto;min-height:100vh}.cols{grid-template-columns:minmax(0,1fr);row-gap:1rem}
- .track,#wire{display:none}.steps{flex-wrap:wrap}.step{min-width:9rem}.body{overflow:visible}section.dim{opacity:1}
+ html{font-size:14px}.app{height:auto;min-height:100vh}.body{overflow:visible}section.dim{opacity:1}#wire{display:none}
+ main.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}#c2{order:-1;grid-column:1/-1}
+ .group h2{padding:0 .6rem}.step b{font-size:.8125rem}.step span{font-size:.6875rem;white-space:normal;line-height:1.3}
+}
+@media (max-width:759px){
+ .cols,main.cols{grid-template-columns:minmax(0,1fr);row-gap:1rem}.track{display:none}.step span{display:none}.step b{font-size:.75rem;white-space:normal}
 }
 @media (max-width:599px){.app{padding:1rem}.seg{border-radius:1rem}footer{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

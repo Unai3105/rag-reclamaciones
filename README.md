@@ -243,9 +243,12 @@ Config por variables `RECL_*` (`.env.example`, sin secretos). CI en `.github/wor
 
 ## Interfaz
 
-Mini interfaz web local, servida por la propia API (sin build ni CDN): ejemplos ficticios
-precargados, dictamen con color e icono, cita resaltada en su fragmento, datos extraídos,
-traza por etapas y aviso de servicio degradado si no hay modelo de lenguaje.
+Interfaz web local, servida por la propia API (sin build ni CDN). Cada ejecución es real: la
+página recibe por `POST /dictamen/stream` (Server-Sent Events) el inicio y el fin de cada etapa del
+grafo, y muestra los datos extraídos, las fuentes recuperadas, el recuento de citas verificadas y la
+cita resaltada. Hay cuatro ejemplos ficticios del conjunto de desarrollo (procede, no procede, sin
+base, inyección) y un campo para escribir la tuya. Los eventos van solo al navegador; la traza en
+disco sigue sin el texto de la reclamación. `POST /dictamen` no cambia.
 
 ```powershell
 .\scripts\tareas.ps1 ui   # o: make ui  -> http://127.0.0.1:8000

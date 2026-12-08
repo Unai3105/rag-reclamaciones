@@ -17,7 +17,6 @@ from reclamaciones.seguridad import tramos_inyeccion
 log = logging.getLogger(__name__)
 
 _ENVOLTORIO = " \t\r\n\"'“”«».[]()"
-LLM_STAGES = ("clasificar", "extraer", "evaluar", "dictamen")
 
 
 def resaltar(texto: str, cita: str) -> list[str] | None:
@@ -112,10 +111,6 @@ def emitir(servicio: Any, reclamacion: str, id_peticion: str) -> Iterator[dict[s
                 ),
                 "datos": datos,
             }
-            if trazas and etapa in LLM_STAGES:
-                evento["tokens"] = sum(
-                    t["tokens_entrada"] + t["tokens_salida"] for t in trazas
-                )
             yield evento
             anterior = etapa
             if verificacion:

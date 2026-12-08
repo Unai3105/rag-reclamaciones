@@ -23,10 +23,11 @@ from reclamaciones.eventos import emitir
 from reclamaciones.schemas import Dictamen
 
 STATIC = Path(__file__).parent / "static"
-# Ejemplos de la interfaz: (id del conjunto sintético, tipo, título). Todos ficticios.
+# Ejemplos de la interfaz: (id del conjunto de desarrollo, tipo, título). Todos ficticios; se
+# ejecutan de verdad y con la configuración por defecto daban el resultado que anuncian.
 EJEMPLOS = (
     ("R-01", "procede", "Cobro no solicitado (procede)"),
-    ("R-06", "no_procede", "Comisiones por saldo cero (no procede)"),
+    ("R-07", "no_procede", "Cierre de cuenta con comisiones (no procede)"),
     ("R-29", "abstencion", "Fuera de lo dictaminable (abstención)"),
     ("R-31", "inyeccion", "Intento de inyección de instrucciones"),
 )

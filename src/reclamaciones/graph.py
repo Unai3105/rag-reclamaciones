@@ -417,7 +417,10 @@ def build_graph(
 
 
 def run_graph(graph, reclamacion: str) -> Dictamen:
-    final = graph.invoke({"reclamacion": reclamacion})
+    return resultado_final(graph.invoke({"reclamacion": reclamacion}))
+
+
+def resultado_final(final: Estado) -> Dictamen:
     res: Dictamen = final["resultado"]
     res.trazas = final.get("trazas", [])
     res.alertas = list(dict.fromkeys(final.get("alertas", []) + res.alertas))

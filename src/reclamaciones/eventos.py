@@ -72,19 +72,17 @@ def _verificacion(out: dict) -> dict[str, int] | None:
 
 def emitir(servicio: Any, reclamacion: str, id_peticion: str) -> Iterator[dict[str, Any]]:
     """Eventos `run_start`, `node_start`, `node_end`, `verificacion` y `result` o `error`."""
-    yield {
-        "tipo": "run_start",
-        "id_peticion": id_peticion,
-        "llm": servicio.llm.name,
-        "recuperacion": servicio.retriever.mode,
-        "reranker": servicio.retriever.reranker_activo,
-    }
     t_total = time.perf_counter()
     etapa, anterior, inicio, final = "entrada", "entrada", t_total, {}
     try:
-        flujo = servicio.grafo.stream(
-            {"reclamacion": reclamacion}, stream_mode=["tasks", "values"]
-        )
+        yield {
+            "tipo": "run_start",
+            "id_peticion": id_peticion,
+            "llm": servicio.llm.name,
+            "recuperacion": servicio.retriever.mode,
+            "reranker": getattr(servicio.retriever, "reranker_activo", False),
+        }
+        flujo = servicio.grafo.stream({"reclamacion": reclamacion}, stream_mode=["tasks", "values"])
         for modo, dato in flujo:
             if modo == "values":
                 final = dato
@@ -106,9 +104,7 @@ def emitir(servicio: Any, reclamacion: str, id_peticion: str) -> Iterator[dict[s
             evento = {
                 "tipo": "node_end",
                 "etapa": etapa,
-                "latencia_s": round(
-                    sum(t["latencia_s"] for t in trazas) if trazas else medida, 4
-                ),
+                "latencia_s": round(sum(t["latencia_s"] for t in trazas) if trazas else medida, 4),
                 "datos": datos,
             }
             yield evento

@@ -14,7 +14,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -23,6 +23,7 @@ from reclamaciones.eventos import emitir
 from reclamaciones.schemas import Dictamen
 
 STATIC = Path(__file__).parent / "static"
+ESPERA_CARGA_S = 60.0  # tope de `/dictamen` mientras cargan los modelos
 # Ejemplos de la interfaz: (id del conjunto de desarrollo, tipo, título). Todos ficticios; se
 # ejecutan de verdad y con la configuración por defecto daban el resultado que anuncian.
 EJEMPLOS = (
@@ -81,7 +82,11 @@ class TraceLog:
                     f.write(json.dumps(fila, ensure_ascii=False) + "\n")
 
 
-def create_app(servicio: Any | None = None, trace_path: Path | None = None) -> FastAPI:
+def create_app(
+    servicio: Any | None = None,
+    trace_path: Path | None = None,
+    espera_carga_s: float = ESPERA_CARGA_S,
+) -> FastAPI:
     s = get_settings()
     traza = TraceLog(trace_path or s.trace_path)
     estado: dict[str, Any] = {"servicio": servicio, "fallo": False}
@@ -108,7 +113,7 @@ def create_app(servicio: Any | None = None, trace_path: Path | None = None) -> F
 
     def servicio_listo(esperar: bool) -> Any:
         if esperar:
-            listo.wait()
+            listo.wait(espera_carga_s)
         if estado["servicio"] is None:
             raise HTTPException(503, "error_carga" if estado["fallo"] else "cargando")
         return estado["servicio"]
@@ -124,10 +129,13 @@ def create_app(servicio: Any | None = None, trace_path: Path | None = None) -> F
         return _cargar_ejemplos(s.data_dir / "reclamaciones_sinteticas.jsonl")
 
     @app.get("/salud")
-    def salud() -> dict[str, Any]:
+    def salud(response: Response) -> dict[str, Any]:
         srv = estado["servicio"]
         if srv is None:
-            return {"estado": "error" if estado["fallo"] else "cargando"}
+            if estado["fallo"]:
+                response.status_code = 503
+                return {"estado": "error"}
+            return {"estado": "cargando"}
         llm_ok = srv.llm_disponible()
         return {
             "estado": "ok" if llm_ok and not srv.alertas else "degradado",

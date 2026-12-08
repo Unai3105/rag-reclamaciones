@@ -44,4 +44,23 @@ def test_si_la_carga_falla_salud_lo_dice_y_dictamen_responde_503(tmp_path, monke
     monkeypatch.setattr(Servicio, "desde_settings", rota)
     with TestClient(create_app(trace_path=tmp_path / "t.jsonl")) as c:
         _esperar(c, "error")
+        r = c.get("/salud")  # el HEALTHCHECK del Dockerfile no puede darlo por sano
+        assert r.status_code == 503 and r.json() == {"estado": "error"}
         assert c.post("/dictamen", json={"reclamacion": "x"}).status_code == 503
+
+
+def test_dictamen_no_espera_sin_limite_a_la_carga(tmp_path, monkeypatch):
+    soltar = threading.Event()
+
+    def colgada(s):
+        soltar.wait(5)
+        return ServicioFalso()
+
+    monkeypatch.setattr(Servicio, "desde_settings", colgada)
+    app = create_app(trace_path=tmp_path / "t.jsonl", espera_carga_s=0.05)
+    with TestClient(app) as c:
+        t0 = time.perf_counter()
+        r = c.post("/dictamen", json={"reclamacion": "x"})
+        assert r.status_code == 503 and r.json()["detail"] == "cargando"
+        assert time.perf_counter() - t0 < 2
+        soltar.set()

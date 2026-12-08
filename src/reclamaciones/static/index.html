@@ -419,7 +419,9 @@ async function start(){
    const parts=buffer.split("\n\n");buffer=parts.pop();
    for(const p of parts){
     if(!p.startsWith("data: ")||run!==r)continue;
-    apply(r,JSON.parse(p.slice(6)));
+    let event;
+    try{event=JSON.parse(p.slice(6))}catch{r.abort.abort();fail(r,"Error","La API envió una respuesta que no se puede leer.","Revisa la consola de la API y repite.");return}
+    apply(r,event);
     if(r.result||r.error)r.running=false;
     render();
    }
@@ -441,7 +443,7 @@ function select(n){
 }
 async function poll(){
  let h;
- try{const r=await fetch("/salud");if(!r.ok)throw new Error();h=await r.json()}catch{h={estado:"sin_conexion"}}
+ try{const r=await fetch("/salud");if(!r.ok&&r.status!==503)throw new Error();h=await r.json()}catch{h={estado:"sin_conexion"}}
  const changed=JSON.stringify(h)!==JSON.stringify(health);
  health=h;
  if(!examples.length){

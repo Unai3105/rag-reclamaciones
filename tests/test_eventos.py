@@ -145,3 +145,28 @@ def test_api_stream_emite_sse_y_la_traza_no_guarda_el_texto(tmp_path):
 def test_api_stream_valida_la_entrada(tmp_path):
     c = TestClient(create_app(servicio=servicio(), trace_path=tmp_path / "t.jsonl"))
     assert c.post("/dictamen/stream", json={"reclamacion": ""}).status_code == 422
+
+
+def test_api_stream_sin_reranker_activo_y_con_fallo_emite_error_y_no_traza(tmp_path):
+    class GrafoRoto:
+        def stream(self, *a, **k):
+            raise RuntimeError("secreto del usuario")
+
+    class Roto:
+        llm = type("L", (), {"name": "fake"})()
+        retriever = type("R", (), {"mode": "bm25"})()  # sin `reranker_activo`
+        grafo = GrafoRoto()
+
+    traza = tmp_path / "t.jsonl"
+    c = TestClient(create_app(servicio=Roto(), trace_path=traza))
+    r = c.post("/dictamen/stream", json={"reclamacion": "x"})
+    ev = _sse(r)
+    assert ev[0]["reranker"] is False
+    assert ev[-1] == {"tipo": "error", "etapa": "entrada", "codigo": "error_interno"}
+    assert "secreto" not in r.text and not traza.exists()
+
+
+def test_un_servicio_incompleto_tambien_termina_en_evento_de_error():
+    assert list(emitir(object(), "x", "abc")) == [
+        {"tipo": "error", "etapa": "entrada", "codigo": "error_interno"}
+    ]

@@ -30,5 +30,11 @@ def sanitizar(texto: str) -> str:
     return limpio.replace("<", "‹").replace(">", "›").strip()
 
 
+def tramos_inyeccion(texto: str) -> list[str]:
+    """Fragmentos que activan el detector, en orden de aparición (para mostrarlos)."""
+    hallados = sorted((m for r in _RE for m in r.finditer(texto)), key=lambda m: m.start())
+    return list(dict.fromkeys(m.group(0) for m in hallados))
+
+
 def detectar_inyeccion(texto: str) -> bool:
     return any(r.search(texto) for r in _RE)

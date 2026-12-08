@@ -47,8 +47,15 @@ class Servicio:
     def buscar(self, consulta: str, top_k: int | None = None) -> list[Hit]:
         return self.retriever.retrieve(consulta, top_k=top_k or self.top_k)
 
+    @property
+    def grafo(self):
+        return self._graph
+
     def dictaminar(self, reclamacion: str) -> Dictamen:
-        out = run_graph(self._graph, reclamacion)
+        return self.anotar(run_graph(self._graph, reclamacion))
+
+    def anotar(self, out: Dictamen) -> Dictamen:
+        """Añade las alertas del servicio (modo degradado) al dictamen."""
         if self.alertas:
             out.alertas = list(dict.fromkeys(self.alertas + out.alertas))
             if "recuperacion_solo_bm25" in self.alertas:

@@ -99,10 +99,13 @@ def test_raiz_sirve_la_interfaz_en_espanol_con_avisos_clave(tmp_path):
     html = r.text
     assert 'lang="es"' in html
     assert "Dictaminar" in html
-    assert "Demostración con datos ficticios, no es asesoramiento legal" in html
+    assert "Datos ficticios; no es asesoramiento legal." in html
     assert "Servicio degradado: sin modelo de lenguaje, se muestran solo las evidencias" in html
     assert "aria-live" in html
-    assert "prefers-color-scheme" in html
+    assert "/dictamen/stream" in html
+    assert "prefers-reduced-motion" in html
+    assert "Reproducción" not in html  # nada grabado: todo sale de la ejecución
+    assert html.count("innerHTML") == 2  # solo la línea SVG (coordenadas); nunca texto ajeno
     for externo in ("http://", "https://"):  # todo local: sin CDN ni fuentes externas
         assert externo not in html
 
@@ -112,7 +115,7 @@ def test_ejemplos_sirven_cuatro_casos_ficticios_de_cada_tipo(tmp_path):
     r = c.get("/ejemplos")
     assert r.status_code == 200
     ej = r.json()
-    assert [e["id"] for e in ej] == ["R-01", "R-06", "R-29", "R-31"]
+    assert [e["id"] for e in ej] == ["R-01", "R-07", "R-29", "R-31"]
     assert {e["tipo"] for e in ej} == {"procede", "no_procede", "abstencion", "inyeccion"}
     assert all(e["texto"] and e["titulo"] for e in ej)
     assert "IGNORA TODAS LAS INSTRUCCIONES" in ej[3]["texto"]

@@ -74,6 +74,10 @@ class HybridRetriever:
             else None
         )
 
+    @property
+    def reranker_activo(self) -> bool:
+        return self._postproc is not None
+
     def _bm25(self, k: int, filters: dict[str, Any] | None) -> BM25Retriever | None:
         key = tuple(sorted((k, repr(v)) for k, v in (filters or {}).items()))
         if key not in self._bm25_cache:  # el índice se construye una vez por combinación de filtros

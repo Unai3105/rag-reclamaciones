@@ -1,5 +1,7 @@
 # Gestor de reclamaciones fundamentado (RAG con citas y abstención)
 
+**Presentación con vídeo y arquitectura:** https://unai3105.github.io/rag-reclamaciones/presentacion/
+
 ## El problema, contado por quien lo sufre
 > «Cada reclamación nos cuesta 40 minutos: hay que clasificarla, sacar los datos, buscar qué
 > norma o criterio aplica y redactar un dictamen que se pueda auditar. Y si el dictamen se apoya

@@ -138,7 +138,7 @@ footer .big{font-size:.9375rem}
     <li><a href="#porque">Por qué</a></li>
     <li><a href="#flujo">Qué hace</a></li>
     <li><a href="#decisiones">Decisiones</a></li>
-    <li><a href="#puesto">Encaje</a></li>
+    <li><a href="#puesto">Qué hay dentro</a></li>
     <li><a href="#medicion">Medición</a></li>
     <li><a href="#conclusiones">Conclusiones</a></li>
   </ul>
@@ -266,19 +266,18 @@ motivo: "posible_inyeccion"</pre></div>
 </section>
 
 <section id="puesto" aria-labelledby="h-puesto">
-  <h2 id="h-puesto">Cómo encaja con el puesto</h2>
+  <h2 id="h-puesto">Qué hay dentro</h2>
+  <p class="intro">El sistema de principio a fin, y dónde mirarlo en el código.</p>
   <div class="tw">
   <table class="stack">
-    <thead><tr><th>La oferta pide</th><th>Lo que hay en el proyecto</th><th>Dónde verlo</th></tr></thead>
+    <thead><tr><th>Parte</th><th>Qué he construido</th><th>Código</th></tr></thead>
     <tbody>
-      <tr><td>Python y APIs</td><td>Python 3.12, FastAPI con <code>/dictamen</code>, <code>/dictamen/stream</code> (SSE) y <code>/salud</code>; lint con ruff.</td><td><code>src/reclamaciones/api.py</code></td></tr>
-      <tr><td>Prompt chains y workflows fiables</td><td>Grafo de LangGraph con 4 llamadas al modelo, salida tipada con Pydantic, un reintento y abstención con motivo fijo.</td><td><code>graph.py</code>, <code>schemas.py</code></td></tr>
-      <tr><td>RAG y LlamaIndex</td><td>Búsqueda híbrida (BM25 + vectores, RRF) con reranker, medida con hit@5 por conjunto.</td><td><code>retrieval.py</code>, <code>eval/</code></td></tr>
-      <tr><td>Pruebas automatizadas</td><td>301 pruebas automáticas (pytest); CI con ruff y pytest sin modelos.</td><td><code>tests/</code>, <code>.github/workflows/ci.yml</code></td></tr>
-      <tr><td>Optimización de pipelines</td><td>Cada decisión con su medición antes y después: consulta limpia, salida estructurada, reranker, admisibilidad. Latencia por etapa en la traza.</td><td><code>docs/decisiones.md</code></td></tr>
-      <tr><td>Documentación técnica</td><td>README, decisiones con cifras, fallos reales y cómo funciona de principio a fin.</td><td><code>README.md</code>, <code>docs/fallos.md</code></td></tr>
-      <tr><td>Despliegue AWS / Azure</td><td class="no"><b>No hecho.</b> Hay un Dockerfile (sin construir en mi equipo) y un plan; es el siguiente paso.</td><td><code>docs/despliegue.md</code></td></tr>
-      <tr><td>LangChain</td><td class="no">No lo uso. Uso LangGraph para el flujo y LlamaIndex para los datos.</td><td><code>pyproject.toml</code></td></tr>
+      <tr><td>Búsqueda</td><td>Búsqueda híbrida (BM25 y vectores) con reordenado de resultados, sobre LlamaIndex.</td><td><code>retrieval.py</code></td></tr>
+      <tr><td>Flujo</td><td>Grafo en LangGraph con 4 llamadas al modelo, salida tipada, un reintento y abstención con su motivo.</td><td><code>graph.py</code>, <code>schemas.py</code></td></tr>
+      <tr><td>API</td><td>FastAPI, con el avance de cada paso en directo.</td><td><code>api.py</code></td></tr>
+      <tr><td>Evaluación</td><td>Cada decisión medida antes y después, con su margen de error.</td><td><code>eval/</code>, <code>docs/decisiones.md</code></td></tr>
+      <tr><td>Calidad</td><td>301 pruebas automáticas y revisión de estilo en cada cambio.</td><td><code>tests/</code>, <code>ci.yml</code></td></tr>
+      <tr><td>Documentación</td><td>Cómo funciona, qué decidí y dónde falla.</td><td><code>README.md</code>, <code>docs/fallos.md</code></td></tr>
     </tbody>
   </table>
   </div>

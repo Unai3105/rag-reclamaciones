@@ -102,8 +102,9 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 .1em}
 .verdict{margin-top:1rem;font-weight:500}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem}
-.two ul{padding-left:1.1rem;font-size:.9375rem;color:var(--mute)}
-.two li{margin-bottom:.5rem}
+.two ul,.read{padding-left:1.1rem;font-size:.9375rem;color:var(--mute)}
+.two li,.read li{margin-bottom:.5rem}
+.two li b,.read li b{color:var(--fg)}
 .two b{color:var(--fg);font-weight:650}
 .prio{list-style:none;counter-reset:p}
 .prio li{counter-increment:p;position:relative;padding:.9rem 0 .9rem 2rem;border-top:1px solid var(--line);font-size:.9375rem}
@@ -305,10 +306,10 @@ motivo: "posible_inyeccion"</pre></div>
     <div class="row scale-row" aria-hidden="true"><span></span><div class="scale"><span>0</span><span>0,50</span><span>1</span></div><span></span></div>
   </div>
   <h3 class="sp">Cómo leerlo</h3>
-  <ul>
-    <li>Con los casos de desarrollo sale alto porque ajusté el sistema con ellos.</li>
-    <li>Con casos nuevos baja bastante. Eso es lo que importa, y por eso no me fío del 0,77.</li>
-    <li>Con la versión final, 23 de 40 queda dentro del margen de la referencia trivial (0,50). No puedo afirmar que acierte más que contestar siempre «insuficiente».</li>
+  <ul class="read">
+    <li><b>En desarrollo sale alto:</b> ajusté el sistema con esos casos.</li>
+    <li><b>Con casos nuevos baja bastante:</b> es lo que importa, y por eso no me fío del 0,77.</li>
+    <li><b>La versión final no se distingue de la referencia:</b> 23 de 40 deja el 0,50 dentro del margen. No puedo afirmar que acierte más que contestar siempre «insuficiente».</li>
   </ul>
   <p class="verdict">Lo que sí puedo decir es que las citas de cada veredicto las comprueba el código y que, cuando no hay base, el sistema se abstiene.</p>
 </section>

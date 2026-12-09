@@ -88,7 +88,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 .1em}
 .rank li{display:flex;justify-content:space-between;gap:1rem;padding:.1rem 0}
 .note{font-size:.8125rem;color:var(--mute);margin-top:.7rem}
 
-.row{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 4.2rem;gap:1.25rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:12.5rem minmax(0,1fr) 5.4rem;gap:1.25rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--line)}
 .row b{font-weight:650;display:block;font-size:.9375rem}
 .row small{display:block;color:var(--mute);font-size:.8125rem;line-height:1.4}
 .axis{position:relative;height:1.75rem}
@@ -286,26 +286,32 @@ motivo: "posible_inyeccion"</pre></div>
 
 <section id="medicion" aria-labelledby="h-med">
   <h2 id="h-med">Cómo lo mido, y por qué aún no me fío</h2>
-  <p class="intro">Proporción de dictámenes correctos con intervalo de confianza al 95&nbsp;% (Wilson). Son conjuntos y versiones del sistema distintos: no es una serie de progreso.</p>
+  <p class="intro">Mido cuántos dictámenes son correctos sobre reclamaciones ficticias, en tres grupos de casos. La barra es el margen de error al 95&nbsp;% (Wilson), y cuanto más ancha, menos seguro es el número. La línea discontinua es la referencia trivial, lo que acertaría un sistema que contestara siempre «insuficiente».</p>
   <div class="chart">
     <div class="row">
-      <div><b>Desarrollo</b><small>26 casos. Ajusté con ellos: optimista.</small></div>
-      <div class="axis" role="img" aria-label="0,77; intervalo de 0,58 a 0,89"><i class="ci" style="left:58%;width:31%"></i><i class="pt" style="left:77%"></i></div>
-      <div class="val">0,77</div>
+      <div><b>1. Casos de desarrollo</b><small>26 casos con los que fui ajustando el sistema. Es la medición optimista.</small></div>
+      <div class="axis" role="img" aria-label="20 de 26 (0,77); intervalo de 0,58 a 0,89; referencia 8 de 26"><i class="base" style="left:30.8%"></i><i class="ci" style="left:58%;width:31%"></i><i class="pt" style="left:77%"></i></div>
+      <div class="val">20 de 26</div>
     </div>
     <div class="row">
-      <div><b>test2</b><small>41 casos nuevos, medidos una vez.</small></div>
-      <div class="axis" role="img" aria-label="0,32; intervalo de 0,20 a 0,47"><i class="ci" style="left:20%;width:27%"></i><i class="pt" style="left:32%"></i></div>
-      <div class="val">0,32</div>
+      <div><b>2. Casos nuevos, versión previa</b><small>41 casos que el sistema no había visto, medidos una vez. Versión anterior, con un defecto que arreglé después.</small></div>
+      <div class="axis" role="img" aria-label="13 de 41 (0,32); intervalo de 0,20 a 0,47; referencia 11 de 41"><i class="base" style="left:26.8%"></i><i class="ci" style="left:20%;width:27%"></i><i class="pt" style="left:32%"></i></div>
+      <div class="val">13 de 41</div>
     </div>
     <div class="row">
-      <div><b>test3</b><small>40 casos, configuración final. Línea discontinua: responder siempre «insuficiente».</small></div>
-      <div class="axis" role="img" aria-label="0,575, 23 de 40; intervalo de 0,42 a 0,72, que incluye la referencia de 0,50"><i class="base"></i><i class="ci" style="left:42%;width:30%"></i><i class="pt" style="left:57.5%"></i></div>
-      <div class="val">23/40</div>
+      <div><b>3. Casos nuevos, versión final</b><small>40 casos nuevos con la configuración que entrego. Etiquetados por dos personas y con mi arbitraje en los desacuerdos.</small></div>
+      <div class="axis" role="img" aria-label="23 de 40 (0,575); intervalo de 0,42 a 0,72, que incluye la referencia de 0,50"><i class="base" style="left:50%"></i><i class="ci" style="left:42%;width:30%"></i><i class="pt" style="left:57.5%"></i></div>
+      <div class="val">23 de 40</div>
     </div>
     <div class="row scale-row" aria-hidden="true"><span></span><div class="scale"><span>0</span><span>0,50</span><span>1</span></div><span></span></div>
   </div>
-  <p class="verdict">En <code>test3</code> acierta 23 de 40 (0,575) y la referencia trivial 0,50. El intervalo la incluye: no puedo afirmar que el sistema la supere.</p>
+  <h3 class="sp">Cómo leerlo</h3>
+  <ul>
+    <li>Con los casos de desarrollo sale alto porque ajusté el sistema con ellos.</li>
+    <li>Con casos nuevos baja bastante. Eso es lo que importa, y por eso no me fío del 0,77.</li>
+    <li>Con la versión final, 23 de 40 queda dentro del margen de la referencia trivial (0,50). No puedo afirmar que acierte más que contestar siempre «insuficiente».</li>
+  </ul>
+  <p class="verdict">Lo que sí puedo decir es que las citas de cada veredicto las comprueba el código y que, cuando no hay base, el sistema se abstiene.</p>
 </section>
 
 <section id="conclusiones" aria-labelledby="h-conc">
